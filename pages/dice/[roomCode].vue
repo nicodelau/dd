@@ -4,7 +4,7 @@
     <div v-if="isLoading" class="min-h-screen bg-zinc-950 flex items-center justify-center">
       <div class="text-center">
         <UIcon name="i-heroicons-cube" class="w-16 h-16 text-red-500 mx-auto mb-4 animate-spin" />
-        <h2 class="text-xl font-semibold text-white mb-2">Connecting to Room {{ roomCode.value }}</h2>
+        <h2 class="text-xl font-semibold text-white mb-2">Connecting to Room {{ roomCode }}</h2>
         <p class="text-zinc-400">Please wait while we connect you to the dice room...</p>
       </div>
     </div>
@@ -14,7 +14,7 @@
       <div class="text-center max-w-md">
         <UIcon name="i-heroicons-exclamation-triangle" class="w-16 h-16 text-yellow-500 mx-auto mb-4" />
         <h2 class="text-xl font-semibold text-white mb-2">Room Not Found</h2>
-        <p class="text-zinc-400 mb-6">The room "{{ roomCode.value }}" doesn't exist or is no longer available.</p>
+        <p class="text-zinc-400 mb-6">The room "{{ roomCode }}" doesn't exist or is no longer available.</p>
         <UButton color="red" variant="solid" @click="$router.push('/dice')">
           Return to Dice Rooms
         </UButton>
@@ -22,7 +22,7 @@
     </div>
 
     <!-- Render the main dice component when ready -->
-    <DiceRoom v-else :room-code="roomCode.value" :auto-join="true" />
+    <DiceRoom v-else :room-code="roomCode" :auto-join="true" />
   </div>
 </template>
 

@@ -272,6 +272,8 @@ model DiceRoom {
   users             User              @relation(fields: [createdBy], references: [id])
   music_tracks      music_tracks[]
   room_participants RoomParticipant[]
+  vtt_scenes        VttScene[]
+  room_handouts     RoomHandout[]
 
   @@map("dice_rooms")
 }
@@ -305,21 +307,31 @@ model DiceRoll {
 }
 
 model battle_participants {
-  id              String          @id
-  battleId        String
-  userId          String?
-  characterId     String?
-  name            String
-  isEnemy         Boolean         @default(false)
-  initiative      Int             @default(0)
-  initiativeRoll  Int             @default(0)
-  hpCurrent       Int
-  hpMax           Int
-  armorClass      Int
-  status          String?
-  battle_sessions battle_sessions @relation(fields: [battleId], references: [id], onDelete: Cascade)
-  characters      Character?      @relation(fields: [characterId], references: [id])
-  users           User?           @relation(fields: [userId], references: [id])
+  id                  String          @id
+  battleId            String
+  userId              String?
+  characterId         String?
+  name                String
+  isEnemy             Boolean         @default(false)
+  initiative          Int             @default(0)
+  initiativeRoll      Int             @default(0)
+  hasRolledInitiative Boolean         @default(false)
+  hpCurrent           Int
+  hpMax               Int
+  tempHp              Int             @default(0)
+  armorClass          Int
+  status              String?
+  isHidden            Boolean         @default(false)
+  avatar              String?
+  conditions          Json            @default("[]")
+  resistances         Json            @default("[]")
+  vulnerabilities     Json            @default("[]")
+  immunities          Json            @default("[]")
+  tokenColor          String?
+  tokenSize           Int             @default(1)
+  battle_sessions     battle_sessions @relation(fields: [battleId], references: [id], onDelete: Cascade)
+  characters          Character?      @relation(fields: [characterId], references: [id])
+  users               User?           @relation(fields: [userId], references: [id])
 }
 
 model battle_sessions {
@@ -327,7 +339,11 @@ model battle_sessions {
   roomId              String                @unique
   isActive            Boolean               @default(false)
   round               Int                   @default(0)
+  currentTurnIndex    Int                   @default(0)
   phase               String                @default("setup")
+  hideEnemyAc         Boolean               @default(true)
+  hideEnemyHpNumbers  Boolean               @default(false)
+  combatLog           Json                  @default("[]")
   battle_participants battle_participants[]
   dice_rooms          DiceRoom              @relation(fields: [roomId], references: [id], onDelete: Cascade)
 }
@@ -337,6 +353,9 @@ model music_tracks {
   roomId        String
   addedBy       String
   url           String
+  videoId       String?
+  playlistId    String?
+  category      String?  @default("custom")
   title         String
   artist        String?
   thumbnail     String?
@@ -345,6 +364,42 @@ model music_tracks {
   addedAt       DateTime @default(now())
   users         User     @relation(fields: [addedBy], references: [id])
   dice_rooms    DiceRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+}
+
+model VttScene {
+  id             String   @id @default(cuid())
+  roomId         String
+  name           String
+  mapImageUrl    String?
+  mapWidth       Int      @default(1920)
+  mapHeight      Int      @default(1080)
+  gridConfig     Json     @default("{}")
+  fogEnabled     Boolean  @default(false)
+  fogBaseCovered Boolean  @default(false)
+  fogShapes      Json     @default("[]")
+  tokens         Json     @default("[]")
+  drawings       Json     @default("[]")
+  templates      Json     @default("[]")
+  isActive       Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  dice_rooms     DiceRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@map("vtt_scenes")
+}
+
+model RoomHandout {
+  id             String   @id @default(cuid())
+  roomId         String
+  title          String
+  imageUrl       String
+  caption        String?
+  sharedBy       String
+  isVisibleToAll Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  dice_rooms     DiceRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@map("room_handouts")
 }
 
 model Friendship {

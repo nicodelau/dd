@@ -1,142 +1,122 @@
 <template>
-  <UCard class="hover:shadow-lg transition-shadow duration-200">
-    <!-- Character Header -->
-    <div class="flex items-start justify-between mb-4">
-      <div class="flex items-center space-x-3">
-        <UAvatar
-          :src="character.avatar || '/placeholder-character.png'"
-          :alt="character.characterName"
-          size="lg"
-        />
-        <div>
-          <h3 class="text-lg font-semibold text-white text-white">
-            {{ character.characterName }}
-          </h3>
-          <p class="text-sm text-zinc-400 text-zinc-400">
-            {{ character.race }} {{ character.className || character.characterClass }}
-          </p>
+  <div class="group rounded-lg border border-zinc-800/90 bg-zinc-950/85 backdrop-blur-md hover:border-amber-500/50 transition-all duration-300 p-5 flex flex-col justify-between shadow-lg">
+    <div>
+      <!-- Character Header -->
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-zinc-800/80 mb-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="h-12 w-12 rounded-full overflow-hidden border border-zinc-700 group-hover:border-amber-500/70 transition-colors bg-zinc-900 shrink-0 flex items-center justify-center">
+            <img
+              v-if="character.avatar"
+              :src="character.avatar"
+              :alt="character.characterName"
+              class="w-full h-full object-cover object-top"
+            />
+            <span v-else class="font-display text-lg text-amber-300">
+              {{ character.characterName?.charAt(0) || '?' }}
+            </span>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-display text-lg text-zinc-50 group-hover:text-amber-200 transition-colors truncate">
+              {{ character.characterName }}
+            </h3>
+            <p class="font-mono text-[11px] text-zinc-400 truncate">
+              {{ character.race }} · {{ character.className || character.characterClass }}
+            </p>
+          </div>
         </div>
-      </div>
-      
-      <div class="flex items-center space-x-2">
-        <!-- DM Quick View Button -->
-        <UButton
-          v-if="isDM"
-          color="red"
-          variant="ghost"
-          icon="i-heroicons-eye"
-          size="sm"
-          @click="showDetailModal = true"
-          class="hover:bg-zinc-800 hover:bg-zinc-800"
-        />
-        
-        <UDropdown :items="menuItems" :popper="{ placement: 'bottom-end' }">
+
+        <div class="flex items-center gap-1 shrink-0">
           <UButton
-            color="gray"
+            v-if="isDM"
+            color="rose"
             variant="ghost"
-            icon="i-heroicons-ellipsis-vertical"
-            size="sm"
+            icon="i-heroicons-eye"
+            size="xs"
+            @click="showDetailModal = true"
           />
-        </UDropdown>
+          <UDropdown :items="menuItems" :popper="{ placement: 'bottom-end' }">
+            <UButton
+              color="gray"
+              variant="ghost"
+              icon="i-heroicons-ellipsis-vertical"
+              size="xs"
+            />
+          </UDropdown>
+        </div>
+      </div>
+
+      <!-- Core Stats Strip -->
+      <div class="space-y-3 mb-4 font-mono">
+        <div class="flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-wider">
+          <span
+            v-if="character.race"
+            class="px-2 py-0.5 rounded border border-rose-900/70 bg-rose-950/40 text-rose-200"
+          >
+            {{ character.race }}
+          </span>
+          <span
+            v-if="character.className || character.characterClass"
+            class="px-2 py-0.5 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 tabular-nums"
+          >
+            {{ character.className || character.characterClass }} Nv.{{ character.classLevel || character.level || 1 }}
+          </span>
+        </div>
+
+        <div v-if="character.background" class="flex justify-between text-xs">
+          <span class="text-zinc-500">{{ t('background') }}</span>
+          <span class="text-zinc-200 truncate max-w-[60%] text-right">{{ character.background }}</span>
+        </div>
+
+        <!-- HP & AC -->
+        <div v-if="character.currentHp !== undefined && character.maxHp" class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between text-xs tabular-nums">
+            <span class="flex items-center gap-1.5 text-zinc-300">
+              <UIcon name="i-heroicons-heart" class="h-3.5 w-3.5 text-rose-500" />
+              {{ character.currentHp }}/{{ character.maxHp }} HP
+            </span>
+            <span v-if="character.armorClass" class="flex items-center gap-1 text-zinc-300">
+              <UIcon name="i-heroicons-shield-check" class="h-3.5 w-3.5 text-amber-400" />
+              CA {{ character.armorClass }}
+            </span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800/80">
+            <div
+              class="h-full transition-all duration-300"
+              :class="healthPercentage <= 25 ? 'bg-rose-500' : healthPercentage <= 50 ? 'bg-amber-500' : 'bg-emerald-500'"
+              :style="{ width: `${Math.max(0, Math.min(100, healthPercentage))}%` }"
+            />
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Character Info -->
-    <div class="space-y-3 mb-4">
-      <!-- Race and Class -->
-      <div class="flex items-center space-x-2">
-        <UBadge
-          v-if="character.race"
-          color="red"
-          variant="soft"
-          size="sm"
-        >
-          {{ character.race }}
-        </UBadge>
-        <UBadge
-          v-if="character.className || character.characterClass"
-          color="gray"
-          variant="soft"
-          size="sm"
-        >
-          {{ character.className || character.characterClass }} {{ character.classLevel || character.level || 1 }}
-        </UBadge>
-      </div>
-
-      <!-- Level and Background -->
-      <div class="space-y-2">
-        <div class="flex justify-between text-sm">
-          <span class="text-zinc-400 text-zinc-400">{{ t('level') }}:</span>
-          <span class="font-medium text-white text-white">{{ character.classLevel || character.level || 1 }}</span>
-        </div>
-        <div v-if="character.background" class="flex justify-between text-sm">
-          <span class="text-zinc-400 text-zinc-400">{{ t('background') }}:</span>
-          <span class="font-medium text-white text-white">{{ character.background }}</span>
-        </div>
-      </div>
-
-      <!-- Health and AC if available -->
-      <div v-if="character.currentHp !== undefined && character.maxHp" class="grid grid-cols-2 gap-4">
-        <div class="flex items-center space-x-2">
-          <UIcon name="i-heroicons-heart" class="h-4 w-4 text-red-500" />
-          <span class="text-sm text-zinc-400 text-zinc-300">
-            {{ character.currentHp }}/{{ character.maxHp }} HP
+    <div>
+      <!-- Assignment Status -->
+      <div class="flex items-center justify-between pt-3 border-t border-zinc-800/70 mb-4 font-mono text-[11px]">
+        <div v-if="character.user" class="flex items-center gap-2 min-w-0">
+          <span class="h-1.5 w-1.5 bg-emerald-400 rounded-full shrink-0" />
+          <span class="text-zinc-400 truncate">
+            {{ t('assignedTo') }} <span class="text-zinc-100">{{ character.user.username }}</span>
           </span>
         </div>
-        
-        <div v-if="character.armorClass" class="flex items-center space-x-2">
-          <UIcon name="i-heroicons-shield-check" class="h-4 w-4 text-zinc-400" />
-          <span class="text-sm text-zinc-400 text-zinc-300">
-            {{ character.armorClass }} {{ t('ac') }}
-          </span>
+        <div v-else class="flex items-center gap-2">
+          <span class="h-1.5 w-1.5 bg-amber-400 rounded-full shrink-0" />
+          <span class="text-zinc-500">{{ t('unassigned') }}</span>
         </div>
-      </div>
 
-      <!-- Health Bar if HP data available -->
-      <div v-if="character.currentHp !== undefined && character.maxHp" class="w-full">
-        <div class="flex justify-between items-center mb-1">
-          <span class="text-xs text-zinc-400 text-zinc-400">{{ t('health') }}</span>
-          <span class="text-xs text-zinc-400 text-zinc-400">
-            {{ healthPercentage }}%
-          </span>
-        </div>
-        <UProgress
-          :value="healthPercentage"
-          :color="healthColor"
-          size="sm"
-        />
-      </div>
-    </div>
-
-    <!-- Assignment Status -->
-    <div class="flex items-center justify-between mb-4">
-      <div v-if="character.user" class="flex items-center space-x-2">
-        <div class="h-2 w-2 bg-green-500 rounded-full"></div>
-        <span class="text-sm text-zinc-400 text-zinc-400">
-          {{ t('assignedTo') }} <span class="font-medium text-white text-white">{{ character.user.username }}</span>
+        <span v-if="character.createdAt" class="text-[10px] text-zinc-600 shrink-0">
+          {{ formatDate(character.createdAt) }}
         </span>
       </div>
-      <div v-else class="flex items-center space-x-2">
-        <div class="h-2 w-2 bg-yellow-500 rounded-full"></div>
-        <span class="text-sm text-zinc-400 text-zinc-400">{{ t('unassigned') }}</span>
-      </div>
-      
-      <span v-if="character.createdAt" class="text-xs text-gray-400">
-        {{ t('created') }} {{ formatDate(character.createdAt) }}
-      </span>
-    </div>
 
-    <!-- Action Buttons -->
-    <div class="flex space-x-2">
-      <UButton
-        color="primary"
-        variant="soft"
-        size="sm"
-        block
+      <!-- Action Button -->
+      <button
+        type="button"
+        class="w-full py-2 px-3 rounded border border-zinc-800 bg-zinc-900/75 hover:border-amber-500/70 hover:text-amber-200 font-mono text-xs uppercase tracking-[0.16em] text-zinc-200 transition-colors"
         @click="$emit('view', character)"
       >
-        {{ t('viewSheet') }}
-      </UButton>
+        {{ t('viewSheet') }} →
+      </button>
     </div>
 
     <!-- Character Detail Modal -->
@@ -144,7 +124,7 @@
       v-model="showDetailModal"
       :character="character"
     />
-  </UCard>
+  </div>
 </template>
 
 <script setup lang="ts">

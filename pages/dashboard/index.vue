@@ -1,87 +1,120 @@
 <template>
-  <div class="min-h-screen bg-zinc-950 text-zinc-100">
-    <div class="container mx-auto px-4 py-8">
-      <!-- Header -->
-      <div class="flex items-center justify-between mb-8 pb-4 border-b border-zinc-800">
-        <div class="flex items-center space-x-4">
-          <div class="h-10 w-10 bg-zinc-800 border border-zinc-700 rounded flex items-center justify-center font-mono">
-            <span class="text-zinc-200 font-bold text-base">{{ userInitials }}</span>
+  <div class="min-h-screen nocturnal-canvas text-zinc-100">
+    <!-- Frosted Nocturnal Header -->
+    <header class="sticky top-0 z-30 h-14 border-b border-zinc-800/75 bg-zinc-950/75 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="h-8 w-8 rounded-full border border-rose-700/70 bg-rose-950/50 flex items-center justify-center font-display text-xs text-rose-200 shrink-0">
+            {{ userInitials }}
           </div>
-          <div>
-            <h1 class="text-2xl font-bold text-zinc-100">
-              {{ t('dmDashboard') }}
-            </h1>
-            <p class="text-xs text-zinc-400">
-              {{ t('playerManagement') }}
-            </p>
-          </div>
+          <span class="font-display text-sm sm:text-base tracking-[0.14em] text-zinc-100 truncate">
+            {{ t('dmDashboard') }}
+          </span>
         </div>
-        
-        <div class="flex space-x-2">
+
+        <div class="flex items-center gap-2 shrink-0">
+          <UButton
+            to="/cronicas"
+            color="gray"
+            variant="ghost"
+            size="xs"
+            icon="i-heroicons-book-open"
+          >
+            Crónicas
+          </UButton>
+          <UButton
+            to="/dice"
+            color="gray"
+            variant="ghost"
+            size="xs"
+            icon="i-heroicons-map"
+          >
+            Mesa VTT
+          </UButton>
+          <UButton
+            to="/"
+            color="gray"
+            variant="outline"
+            size="xs"
+          >
+            {{ t('backToHome') }}
+          </UButton>
           <UButton
             color="gray"
             variant="ghost"
-            size="sm"
+            size="xs"
             icon="i-heroicons-language"
             @click="toggleLanguage"
           >
             {{ language === 'en' ? 'ES' : 'EN' }}
           </UButton>
           <UButton
-            to="/"
-            color="gray"
-            variant="outline"
-            size="sm"
-          >
-            {{ t('backToHome') }}
-          </UButton>
-          <UButton
-            color="red"
-            size="sm"
+            color="rose"
+            size="xs"
+            icon="i-heroicons-plus"
             @click="showCreateModal = true"
           >
             {{ t('createCharacter') }}
           </UButton>
         </div>
       </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <!-- Editorial Heading -->
+      <div class="pb-6 border-b border-zinc-800/80 space-y-2">
+        <div class="nocturnal-eyebrow flex items-center gap-2.5">
+          <span class="w-6 h-px bg-rose-500/70" />
+          <span>Dirección de Campaña · Pilotes</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl text-zinc-50 tracking-wide">
+          {{ t('dmDashboard') }}
+        </h1>
+        <p class="font-editorial text-lg text-zinc-400">
+          {{ t('playerManagement') }}
+        </p>
+      </div>
 
       <!-- Stats Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-        <div class="bg-zinc-900/60 border border-zinc-800 rounded p-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="nocturnal-panel p-4">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-mono uppercase tracking-wider text-zinc-400">{{ t('totalCharacters') }}</span>
-            <span class="text-xl font-mono font-bold tabular-nums text-zinc-100">{{ characters.length }}</span>
+            <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">{{ t('totalCharacters') }}</span>
+            <span class="text-2xl font-mono font-bold tabular-nums text-zinc-50">{{ characters.length }}</span>
           </div>
         </div>
-        
-        <div class="bg-zinc-900/60 border border-zinc-800 rounded p-4">
+
+        <div class="nocturnal-panel p-4">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-mono uppercase tracking-wider text-emerald-400/80">{{ t('assigned') }}</span>
-            <span class="text-xl font-mono font-bold tabular-nums text-emerald-400">{{ assignedCount }}</span>
+            <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-400/90">{{ t('assigned') }}</span>
+            <span class="text-2xl font-mono font-bold tabular-nums text-emerald-400">{{ assignedCount }}</span>
           </div>
         </div>
-        
-        <div class="bg-zinc-900/60 border border-zinc-800 rounded p-4">
+
+        <div class="nocturnal-panel p-4">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-mono uppercase tracking-wider text-amber-400/80">{{ t('unassigned') }}</span>
-            <span class="text-xl font-mono font-bold tabular-nums text-amber-400">{{ unassignedCount }}</span>
+            <span class="text-[11px] font-mono uppercase tracking-wider text-amber-400/90">{{ t('unassigned') }}</span>
+            <span class="text-2xl font-mono font-bold tabular-nums text-amber-400">{{ unassignedCount }}</span>
           </div>
         </div>
-        
-        <div class="bg-zinc-900/60 border border-zinc-800 rounded p-4">
+
+        <div class="nocturnal-panel p-4">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-mono uppercase tracking-wider text-sky-400/80">{{ t('activePlayers') }}</span>
-            <span class="text-xl font-mono font-bold tabular-nums text-sky-400">{{ activePlayers.length }}</span>
+            <span class="text-[11px] font-mono uppercase tracking-wider text-sky-400/90">{{ t('activePlayers') }}</span>
+            <span class="text-2xl font-mono font-bold tabular-nums text-sky-400">{{ activePlayers.length }}</span>
           </div>
         </div>
       </div>
 
       <!-- Characters Grid -->
-      <div class="bg-zinc-900/40 border border-zinc-800 rounded">
-        <div class="px-5 py-3 border-b border-zinc-800">
+      <div class="nocturnal-panel overflow-hidden">
+        <div class="px-5 py-4 border-b border-zinc-800/80">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-300">{{ t('characters') }}</h2>
-            <div class="flex space-x-3">
+            <div>
+              <span class="nocturnal-eyebrow">Registro</span>
+              <h2 class="font-display text-lg text-zinc-100">{{ t('characters') }}</h2>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
               <UInput
                 v-model="searchQuery"
                 icon="i-heroicons-magnifying-glass"

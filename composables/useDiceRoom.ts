@@ -43,16 +43,20 @@ export const useDiceRoom = () => {
    * Auto-detect user role based on characters
    */
   const loadUserCharacters = async () => {
-    if (!(user.value as any)?.id) {
+    const authUser = user.value as any
+    if (!authUser?.id) {
       userRole.value = 'Player'
       return
     }
 
+    if (authUser.role === 'DM' || authUser.role === 'ADMIN') {
+      userRole.value = 'DM'
+      return
+    }
+
     try {
-      const response = await $fetch(`/api/users/${(user.value as any).id}/characters`) as any
+      const response = await $fetch(`/api/characters?player=${encodeURIComponent(authUser.id)}`) as any
       const characters = response.data || []
-      
-      // Auto-detect role: Players have assigned characters, DMs typically don't
       userRole.value = characters.length > 0 ? 'Player' : 'DM'
     } catch (error) {
       console.error('Failed to load user characters:', error)

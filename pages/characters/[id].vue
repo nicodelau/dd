@@ -1,10 +1,10 @@
 <template>
-  <div class="min-h-screen bg-zinc-950 text-zinc-100">
-    <!-- Navigation Bar -->
-    <nav class="border-b border-zinc-800 bg-zinc-900/90 backdrop-blur sticky top-0 z-30">
+  <div class="min-h-screen nocturnal-canvas text-zinc-100">
+    <!-- Frosted Nocturnal Navigation Bar -->
+    <nav class="border-b border-zinc-800/80 bg-zinc-950/75 backdrop-blur-md sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-14">
-          <div class="flex items-center space-x-3">
+          <div class="flex items-center space-x-3 min-w-0">
             <UButton
               :to="(user?.role === 'DM' || user?.role === 'ADMIN') ? '/dashboard' : '/'"
               color="gray"
@@ -14,15 +14,25 @@
             >
               {{ (user?.role === 'DM' || user?.role === 'ADMIN') ? t('backToDashboard') : t('backToHome') }}
             </UButton>
-            
+
             <div class="h-4 border-l border-zinc-800"></div>
-            
-            <span class="text-sm font-mono font-bold tracking-tight text-zinc-100 truncate max-w-[200px] sm:max-w-sm">
+
+            <span class="font-display text-base tracking-wide text-zinc-100 truncate max-w-[200px] sm:max-w-sm">
               {{ character?.characterName || t('characterSheet') }}
             </span>
           </div>
-          
+
           <div class="flex items-center space-x-2 font-mono">
+            <UButton
+              to="/cronicas"
+              color="gray"
+              variant="ghost"
+              size="xs"
+              icon="i-heroicons-book-open"
+              class="hidden sm:inline-flex"
+            >
+              Crónicas
+            </UButton>
             <UButton
               color="gray"
               variant="ghost"
@@ -43,10 +53,10 @@
             >
               {{ editMode ? t('cancel') : t('edit') }}
             </UButton>
-            
+
             <UButton
               v-if="editMode && canEdit"
-              color="red"
+              color="rose"
               size="xs"
               icon="i-heroicons-check"
               :loading="isSaving"
@@ -63,9 +73,9 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <!-- Loading State -->
       <div v-if="isLoading" class="flex justify-center py-20">
-        <div class="animate-spin rounded-full h-8 w-8 border-2 border-zinc-700 border-t-zinc-200"></div>
+        <div class="animate-spin rounded-full h-8 w-8 border-2 border-zinc-700 border-t-amber-400"></div>
       </div>
-      
+
       <!-- Error State -->
       <div v-else-if="error" class="text-center py-20 font-mono">
         <div class="mx-auto h-12 w-12 text-rose-500 mb-3">
@@ -73,7 +83,7 @@
             <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
           </svg>
         </div>
-        <h3 class="text-base font-bold text-zinc-200 mb-1">
+        <h3 class="font-display text-lg text-zinc-200 mb-1">
           {{ t('characterNotFound') }}
         </h3>
         <p class="text-xs text-rose-400 mb-6">{{ error }}</p>
@@ -81,16 +91,16 @@
           {{ canEdit ? t('backToDashboard') : t('backToHome') }}
         </UButton>
       </div>
-      
+
       <!-- Character Loaded State -->
       <div v-else-if="character" class="space-y-6">
         <!-- Navigation Tabs (General, Atributos, Combate, Inventario, Magia) -->
-        <div class="flex items-center gap-1.5 border-b border-zinc-800 pb-2 overflow-x-auto scrollbar-none font-mono text-xs">
+        <div class="flex items-center gap-1.5 border-b border-zinc-800/80 pb-2.5 overflow-x-auto scrollbar-none font-mono text-xs">
           <button
             v-for="tab in availableTabs"
             :key="tab.id"
-            class="px-3 py-1.5 rounded transition-colors flex items-center gap-2 whitespace-nowrap"
-            :class="activeTab === tab.id ? 'bg-zinc-800 text-zinc-100 font-semibold border border-zinc-700' : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900'"
+            class="px-3.5 py-1.5 rounded transition-colors flex items-center gap-2 whitespace-nowrap border"
+            :class="activeTab === tab.id ? 'bg-amber-950/35 text-amber-200 font-semibold border-amber-500/60' : 'border-transparent text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/80'"
             @click="activeTab = tab.id"
           >
             <UIcon :name="tab.icon" class="text-xs" />

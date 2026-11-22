@@ -5,8 +5,9 @@
 
 import type { PlayerStats } from '~/types/dice'
 
-export const useCharacter = (userId: string) => {
+export const useCharacter = (userId?: string) => {
   const { t } = useTranslations()
+  const authUser = useState<any>('user')
   
   // Character state
   const userCharacters = ref<any[]>([])
@@ -47,27 +48,41 @@ export const useCharacter = (userId: string) => {
     isRefreshingUserData.value = true
     
     try {
-      const response = await $fetch('/api/characters', {
+      const resolvedUserId = userId || authUser.value?.id
+      const isDmAccount = authUser.value?.role === 'DM' || authUser.value?.role === 'ADMIN'
+      const endpoint = !isDmAccount && resolvedUserId
+        ? `/api/characters?player=${encodeURIComponent(resolvedUserId)}`
+        : '/api/characters'
+
+      const response = await $fetch(endpoint, {
         method: 'GET',
         headers: { 'Accept': 'application/json' }
       }) as any
 
       if (response.success) {
-        userCharacters.value = response.data
-        
+        userCharacters.value = response.data || []
+
+        if (isDmAccount) {
+          // Do NOT silently bind the DM to the first player character (e.g. Sieghart)
+          if (activeCharacterId.value && !userCharacters.value.some(c => c.id === activeCharacterId.value)) {
+            activeCharacterId.value = null
+          }
+          return 'DM'
+        }
+
         if (userCharacters.value.length > 0) {
-          if (!activeCharacterId.value && userCharacters.value.length > 0) {
-            activeCharacterId.value = userCharacters.value[0].id
+          const ownChar = resolvedUserId
+            ? userCharacters.value.find(c => c.userId === resolvedUserId) || userCharacters.value[0]
+            : userCharacters.value[0]
+          if (!activeCharacterId.value || !userCharacters.value.some(c => c.id === activeCharacterId.value)) {
+            activeCharacterId.value = ownChar.id
             await loadCharacterStats()
           }
-          
-          console.log(`🎭 Auto-detected role: Player (${userCharacters.value.length} characters found)`)
           return 'Player'
         } else {
           playerStats.value = null
           activeCharacterId.value = null
           activeCharacterAttacks.value = []
-          console.log('🎭 Auto-detected role: DM (no characters found)')
           return 'DM'
         }
       } else {

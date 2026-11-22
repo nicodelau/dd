@@ -25,9 +25,11 @@
   - `pages/characters/[id].vue`: Reducido de 2.786 líneas a 593 líneas delegando en `components/character/` y `utils/characterConstants.ts`.
 
 - **2026-11-15 - DM Combat & Tools Unblocking**: Eliminación de restricciones de sala `'default'`, habilitación de tracker de combate DM en tiempo real, daño/cura a participantes, navegación de turnos (`nextTurn`/`previousTurn`), y persistencia de `skills` en creación de personaje vía transacción de Prisma.
+- **2026-11-22 - Rediseño Completo Arena Táctica VTT**: Reemplazo de `owlbear.rodeo` con tablero táctico full-viewport (`components/vtt/`): mapas persistentes, pack de escenarios de Pilotes, grilla métrica con snap, tokens de jugadores auto-ubicados en vivo, regla métrica, pings, Fog of War con oclusión real, plantillas AoE, dibujo libre y escenas (`VttScene`, `RoomHandout`). Combate autónomo para jugadores (`utils/combatEngine.ts`, `utils/diceFormula.ts`, `server/utils/vttBattleStore.ts`). Dados 3D Three.js con 6 skins configurables y preview 3D (`utils/threeDiceFactory.ts`). Reproductor sincronizado de YouTube sin API key (`utils/youtubeUrl.ts`).
+- **2026-11-22 - Crónicas de Pilotes (`/cronicas`) + Diseño Nocturno Unificado + Ingesta por Mail**: Experiencia de scrollytelling nocturno con Three.js WebGL (`components/chronicle/`), showcase en scroll de *El Equipo Creativo* y Atlas de NPCs/Reinos (`data/pilotesChronicle.ts`). Estética nocturna editorial (`#070609`, `Cinzel`, `Cormorant Garamond`, `font-mono tabular-nums`, `.nocturnal-canvas`/`.nocturnal-panel`) unificada en toda la web. Ingesta de sesiones en formato mail `[Sesion N][Título]` (`SESION/TITULO/ACCION/INFORMACION DE LA SESION/CAMBIOS/IMAGENES`) vía `utils/sessionMailParser.ts`, `server/utils/chronicleSessionStore.ts`, `POST /api/chronicle/sessions` (DM o header `x-chronicle-secret`) y `SessionMailImportModal.vue`.
 
 ## 4. Estado Actual y Foco
-- **Foco Actual:** Revamp, debloating y estabilización completados al 100%. 0 anti-patrones en `npx impeccable detect`, 15 unit tests en verde.
+- **Foco Actual:** Arena VTT + `/cronicas` con ingesta por mail y diseño nocturno unificado en verde. Pendiente aplicar migración SQL `20261122000000_vtt_battle_redesign` en Neon PostgreSQL (`npx prisma migrate deploy`).
 - **Bloqueantes:** Ninguno.
 
 ## 5. Próximos Pasos (Roadmap Inmediato)

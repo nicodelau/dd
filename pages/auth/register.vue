@@ -1,69 +1,65 @@
 <template>
-  <div class="min-h-screen flex">
-    <!-- Left side - Hero section with D&D theme -->
-    <div class="hidden lg:flex lg:w-1/2 bg-zinc-950 relative overflow-hidden">
-      <!-- Background pattern -->
-      <div class="absolute inset-0 opacity-10">
-        <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=60 height=60 viewBox=0 0 60 60 xmlns=http://www.w3.org/2000/svg%3E%3Cg fill=none fill-rule=evenodd%3E%3Cg fill=%23ffffff fill-opacity=0.1%3E%3Cpath d=M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"></div>
-      </div>
-      
+  <div class="min-h-screen flex nocturnal-canvas text-zinc-100">
+    <!-- Left side - Nocturnal Pilotes Cinematic Backdrop -->
+    <div class="hidden lg:flex lg:w-1/2 relative overflow-hidden border-r border-zinc-800/80">
+      <img
+        src="/assets/lore/18_reino_enano.webp"
+        alt="Reino Enano"
+        class="absolute inset-0 w-full h-full object-cover opacity-40"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#070609] via-[#070609]/65 to-[#070609]/35" />
+
       <!-- Content -->
-      <div class="relative z-10 flex flex-col justify-center px-12 py-12 text-white">
-        <div class="mb-8">
-          <!-- D&D Logo/Icon -->
-          <div class="w-16 h-16 bg-red-700 rounded-xl flex items-center justify-center mb-6 shadow-2xl">
-            <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-            </svg>
+      <div class="relative z-10 flex flex-col justify-end px-14 py-16 text-zinc-100 max-w-xl">
+        <div class="space-y-5">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full border border-amber-800/70 bg-amber-950/35 font-mono text-[10px] uppercase tracking-[0.24em] text-amber-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400" />
+            <span>Unirse a la Campaña</span>
           </div>
-          
-          <h1 class="text-4xl font-bold leading-tight mb-4">
+
+          <h1 class="font-display text-5xl leading-tight text-zinc-50 tracking-wide">
             {{ t('beginJourney') }}
           </h1>
-          
-          <p class="text-xl text-zinc-400 leading-relaxed mb-8">
+
+          <p class="font-editorial text-2xl text-zinc-300/95 leading-relaxed">
             {{ t('journeyDescription') }}
           </p>
-          
-          <div class="space-y-4">
-            <div class="flex items-center space-x-3">
-              <div class="w-2 h-2 bg-red-500 rounded-full"></div>
-              <span class="text-zinc-400">{{ t('featureRole') }}</span>
+
+          <div class="pt-4 border-t border-zinc-800/80 space-y-2.5 font-mono text-xs text-zinc-300">
+            <div class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 bg-rose-500 rounded-full" />
+              <span>{{ t('featureRole') }}</span>
             </div>
-            <div class="flex items-center space-x-3">
-              <div class="w-2 h-2 bg-zinc-500 rounded-full"></div>
-              <span class="text-zinc-400">{{ t('featureUnlimited') }}</span>
+            <div class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 bg-amber-400 rounded-full" />
+              <span>{{ t('featureUnlimited') }}</span>
             </div>
-            <div class="flex items-center space-x-3">
-              <div class="w-2 h-2 bg-zinc-500 rounded-full"></div>
-              <span class="text-zinc-400">{{ t('featureJoin') }}</span>
+            <div class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 bg-sky-400 rounded-full" />
+              <span>{{ t('featureJoin') }}</span>
             </div>
           </div>
         </div>
       </div>
-      
     </div>
-    
-    <!-- Right side - Register form -->
-    <div class="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-20 xl:px-24 bg-zinc-900 border-l border-zinc-800">
+
+    <!-- Right side - Frosted Nocturnal Register Form -->
+    <div class="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-20 xl:px-24 bg-[#09080c]/95 backdrop-blur-md">
       <div class="mx-auto w-full max-w-sm lg:w-96">
         <!-- Mobile hero header -->
-        <div class="lg:hidden mb-8 text-center">
-          <div class="w-12 h-12 bg-red-700 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-            </svg>
-          </div>
-          <h2 class="text-2xl font-bold text-white">{{ t('joinAdventure') }}</h2>
+        <div class="lg:hidden mb-8 text-center space-y-2">
+          <span class="nocturnal-eyebrow">Pilotes VTT</span>
+          <h2 class="font-display text-3xl text-zinc-50">{{ t('joinAdventure') }}</h2>
         </div>
-        
-        <div class="hidden lg:block">
-          <h2 class="text-3xl font-bold text-white">
+
+        <div class="hidden lg:block space-y-2">
+          <span class="nocturnal-eyebrow">Nuevo Registro</span>
+          <h2 class="font-display text-3xl text-zinc-50">
             {{ t('createAccountTitle') }}
           </h2>
-          <p class="mt-2 text-sm text-zinc-400">
+          <p class="text-sm text-zinc-400">
             {{ t('or') }}
-            <NuxtLink to="/auth/login" class="font-medium text-red-500 hover:text-red-400 transition-colors">
+            <NuxtLink to="/auth/login" class="font-medium text-amber-300 hover:text-amber-200 transition-colors">
               {{ t('signInExisting') }}
             </NuxtLink>
           </p>

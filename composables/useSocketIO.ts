@@ -9,6 +9,7 @@ export interface ConnectionState {
 
 // Module-level shared singleton state
 let sharedSocket: Socket | null = null
+const registeredListeners = new Map<string, Set<(...args: any[]) => void>>()
 
 const connectionState = ref<ConnectionState>({
   status: 'disconnected',
@@ -45,6 +46,13 @@ export const useSocketIO = () => {
       reconnectionDelay: 1000,
       reconnectionDelayMax: 30000
     })
+
+    // Attach all listeners registered prior to connect()
+    for (const [event, handlers] of registeredListeners.entries()) {
+      for (const handler of handlers) {
+        sharedSocket.on(event, handler)
+      }
+    }
 
     sharedSocket.on('connect', () => {
       connectionState.value.status = 'connected'
@@ -97,13 +105,23 @@ export const useSocketIO = () => {
   const getSocket = (): Socket | null => sharedSocket
 
   const on = (event: string, handler: (...args: any[]) => void) => {
-    sharedSocket?.on(event, handler)
+    let set = registeredListeners.get(event)
+    if (!set) {
+      set = new Set()
+      registeredListeners.set(event, set)
+    }
+    if (!set.has(handler)) {
+      set.add(handler)
+      sharedSocket?.on(event, handler)
+    }
   }
 
   const off = (event: string, handler?: (...args: any[]) => void) => {
     if (handler) {
+      registeredListeners.get(event)?.delete(handler)
       sharedSocket?.off(event, handler)
     } else {
+      registeredListeners.delete(event)
       sharedSocket?.off(event)
     }
   }

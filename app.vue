@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-zinc-950 text-zinc-200 selection:bg-red-500 selection:text-white">
+  <div class="min-h-screen bg-[#070609] text-zinc-200 selection:bg-rose-700 selection:text-white">
     <!-- Auth Loading Overlay -->
     <AuthLoading 
       v-if="authLoading" 
@@ -25,7 +25,7 @@ const authLoadingMessage = useState('authLoadingMessage', () => 'Verifying authe
 // User state for conditional rendering
 const user = useState('user')
 
-// Global app configuration
+// Global app configuration (including Cinzel & Cormorant Garamond for the unified Nocturnal Pilotes design)
 useHead({
   titleTemplate: (title) => title ? `${title} - ${t('appTitle')}` : t('appTitle'),
   meta: [
@@ -34,10 +34,16 @@ useHead({
     { name: 'description', content: computed(() => t('appDesc')) }
   ],
   link: [
-    { rel: 'icon', type: 'image/png', href: '/favicon.png' }
+    { rel: 'icon', type: 'image/png', href: '/favicon.png' },
+    { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+    { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+    {
+      rel: 'stylesheet',
+      href: 'https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap'
+    }
   ],
   bodyAttrs: {
-    class: 'bg-zinc-950 text-zinc-200'
+    class: 'bg-[#070609] text-zinc-200 antialiased'
   }
 })
 
