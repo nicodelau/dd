@@ -63,7 +63,10 @@
                     class="w-full h-full"
                     :class="activeBeat.imageFit === 'contain'
                       ? 'object-contain p-8 pb-32 drop-shadow-[0_24px_48px_rgba(0,0,0,0.9)]'
-                      : 'object-cover chronicle-ken-burns'"
+                      : [
+                          'object-cover chronicle-ken-burns',
+                          activeBeat.imagePosition === 'top' ? 'object-top' : 'object-center'
+                        ]"
                   />
                   <!-- Dark editorial gradient overlay for legibility -->
                   <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/30 to-zinc-950/20" />
@@ -163,7 +166,9 @@
                   :src="beat.image"
                   :alt="beat.title"
                   class="w-full h-full"
-                  :class="beat.imageFit === 'contain' ? 'object-contain p-4 pb-10' : 'object-cover'"
+                  :class="beat.imageFit === 'contain'
+                    ? 'object-contain p-4 pb-10'
+                    : ['object-cover', beat.imagePosition === 'top' ? 'object-top' : 'object-center']"
                   loading="lazy"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent" />

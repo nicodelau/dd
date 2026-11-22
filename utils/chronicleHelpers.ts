@@ -51,6 +51,31 @@ export function matchPlayableCharacterId(
   return found?.id || null
 }
 
+export interface HorizontalScrollCenterInput {
+  currentScrollLeft: number
+  containerLeft: number
+  containerWidth: number
+  containerScrollWidth: number
+  itemLeft: number
+  itemWidth: number
+}
+
+/**
+ * Computes the clamped horizontal `scrollLeft` needed to center an active pill
+ * inside a horizontally scrollable strip without disturbing vertical page scroll.
+ * Returns `null` when the strip does not overflow horizontally.
+ */
+export function computeCenteredHorizontalScrollLeft(
+  input: HorizontalScrollCenterInput
+): number | null {
+  const maxScrollLeft = input.containerScrollWidth - input.containerWidth
+  if (maxScrollLeft <= 0) return null
+
+  const itemCenterRelativeToContainer = (input.itemLeft - input.containerLeft) + (input.itemWidth / 2)
+  const desired = input.currentScrollLeft + itemCenterRelativeToContainer - (input.containerWidth / 2)
+  return Math.max(0, Math.min(maxScrollLeft, Math.round(desired)))
+}
+
 /**
  * Validates referential integrity across all chronicle entities, sessions, beats, and places.
  */

@@ -10,10 +10,45 @@
       </div>
 
       <div class="p-4 space-y-4 text-xs">
+        <!-- Quick Pilotes Bestiary Presets -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+            <span>Bestiario de Pilotes (Presets 1-click)</span>
+            <button
+              v-if="form.avatar"
+              type="button"
+              class="text-zinc-400 hover:text-rose-300"
+              @click="form.avatar = ''"
+            >
+              Quitar token
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button
+              v-for="preset in pilotesBestiary"
+              :key="preset.name"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-2 py-1 rounded border text-[11px] font-mono transition-colors"
+              :class="form.name === preset.name
+                ? 'border-rose-500/80 bg-rose-950/50 text-rose-100'
+                : 'border-zinc-800 bg-zinc-900/70 text-zinc-300 hover:border-amber-500/60 hover:text-amber-200'"
+              @click="applyPreset(preset)"
+            >
+              <img
+                v-if="preset.avatar"
+                :src="preset.avatar"
+                :alt="preset.name"
+                class="w-4 h-4 rounded-full object-cover border border-zinc-700"
+              />
+              <span>{{ preset.label }}</span>
+            </button>
+          </div>
+        </div>
+
         <div class="grid grid-cols-3 gap-3">
           <div class="col-span-2">
             <label class="block text-zinc-400 mb-1">Nombre del enemigo</label>
-            <UInput v-model="form.name" placeholder="Ej. Goblin Arquero, Ogro..." size="sm" />
+            <UInput v-model="form.name" placeholder="Ej. El Coco, Duende del Bosque, Guardia Real..." size="sm" />
           </div>
           <div>
             <label class="block text-zinc-400 mb-1">Cantidad</label>
@@ -117,6 +152,85 @@ const open = computed({
 
 const tokenColors = ['#f43f5e', '#ea580c', '#eab308', '#8b5cf6', '#06b6d4', '#71717a']
 
+interface BestiaryPreset {
+  label: string
+  name: string
+  hpMax: number
+  armorClass: number
+  initiative: number
+  tokenSize: number
+  tokenColor: string
+  avatar?: string
+  resistances?: string[]
+  vulnerabilities?: string[]
+}
+
+const pilotesBestiary: BestiaryPreset[] = [
+  {
+    label: 'El Coco (2×2)',
+    name: 'El Coco',
+    hpMax: 55,
+    armorClass: 15,
+    initiative: 2,
+    tokenSize: 2,
+    tokenColor: '#ea580c',
+    avatar: '/assets/lore/sessions/s02/coco.png'
+  },
+  {
+    label: 'Duende del Bosque',
+    name: 'Duende del Bosque',
+    hpMax: 11,
+    armorClass: 13,
+    initiative: 2,
+    tokenSize: 1,
+    tokenColor: '#65a30d',
+    avatar: '/assets/lore/sessions/s02/micho-tito.png'
+  },
+  {
+    label: 'Guardia Real',
+    name: 'Guardia Real de Bennardi',
+    hpMax: 26,
+    armorClass: 16,
+    initiative: 1,
+    tokenSize: 1,
+    tokenColor: '#e11d48'
+  },
+  {
+    label: 'Zombie de Lafe',
+    name: 'Zombie de Lafe',
+    hpMax: 22,
+    armorClass: 10,
+    initiative: -2,
+    tokenSize: 1,
+    tokenColor: '#10b981',
+    avatar: '/assets/lore/sessions/s01/zombies.webp',
+    resistances: ['veneno']
+  },
+  {
+    label: 'Mirno Mutado (2×2)',
+    name: 'Mirno Transformado',
+    hpMax: 68,
+    armorClass: 15,
+    initiative: 3,
+    tokenSize: 2,
+    tokenColor: '#8b5cf6',
+    avatar: '/assets/lore/sessions/s01/mirno_convertido.webp',
+    resistances: ['veneno']
+  },
+  {
+    label: 'Gruta Helado (2×2)',
+    name: 'Gruta',
+    hpMax: 84,
+    armorClass: 17,
+    initiative: 2,
+    tokenSize: 2,
+    tokenColor: '#06b6d4',
+    avatar: '/assets/lore/21_gruta.webp',
+    resistances: ['frio', 'cortante', 'perforante', 'contundente'],
+    vulnerabilities: ['winterflame']
+  }
+]
+
 const form = reactive({
   name: '',
   count: 1,
@@ -125,11 +239,24 @@ const form = reactive({
   initiative: 1,
   tokenSize: 1,
   tokenColor: '#f43f5e',
+  avatar: '',
   isHiddenFromPlayers: false
 })
 
 const resistancesText = ref('')
 const vulnerabilitiesText = ref('')
+
+function applyPreset(preset: BestiaryPreset) {
+  form.name = preset.name
+  form.hpMax = preset.hpMax
+  form.armorClass = preset.armorClass
+  form.initiative = preset.initiative
+  form.tokenSize = preset.tokenSize
+  form.tokenColor = preset.tokenColor
+  form.avatar = preset.avatar || ''
+  resistancesText.value = (preset.resistances || []).join(', ')
+  vulnerabilitiesText.value = (preset.vulnerabilities || []).join(', ')
+}
 
 function parseList(raw: string): string[] {
   return raw
@@ -142,11 +269,13 @@ function submit() {
   if (!form.name.trim()) return
   emit('addEnemy', {
     ...form,
+    avatar: form.avatar || undefined,
     resistances: parseList(resistancesText.value),
     vulnerabilities: parseList(vulnerabilitiesText.value)
   })
   form.name = ''
   form.count = 1
+  form.avatar = ''
   resistancesText.value = ''
   vulnerabilitiesText.value = ''
   open.value = false

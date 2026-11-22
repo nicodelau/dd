@@ -94,10 +94,49 @@ IMAGENES:
   it('infers mood and mentioned entities accurately and rejects empty requests', () => {
     expect(inferAtmosphereMood('Ventisca y nieve en el castillo enano contra los grutas')).toBe('frost')
     expect(inferAtmosphereMood('Ceniza volcánica en Puente Gris y La Institución')).toBe('ash')
-    expect(detectMentionedEntityIds('Oliver y Siegert hablaron con Pablo y Marnie')).toEqual(
-      expect.arrayContaining(['olivar', 'sieghart', 'pablo', 'marnie'])
+    expect(detectMentionedEntityIds('Oliver y Siegert hablaron con Pablo, Marnie, Carlitos, Micho, Tito y el Coco')).toEqual(
+      expect.arrayContaining(['olivar', 'sieghart', 'pablo', 'marnie', 'carlitos', 'micho-tito', 'el-coco'])
     )
 
     expect(() => parseSessionMail({ subject: '', body: '' })).toThrow()
+  })
+
+  it('extracts inline image bullets inside INFORMACION DE LA SESION and resolves mismatched extensions / typos', () => {
+    const parsed = parseSessionMail({
+      subject: '[Sesion 2][Sangre, traición y rebelión]',
+      body: `SESION: 2
+TITULO: Sangre, traición y rebelión
+ACCION: nueva
+
+INFORMACION DE LA SESION:
+Un mensajero se acercó a Timor con una carta de la Iglesia de Maro.
+
+   - mensajero.jpg: mensajero que entrega la carta a Timor
+
+En el claro del bosque encontraron a la señora de la cabaña junto a Velira y Chiflo.
+
+   - señora-cabana.jpg: señora de la cabaña en el claro del bosque
+
+Apareció el Coco frente al fuerte del rey Pacheco.
+
+   - coco.png: el Coco, gran bestia del bosque`
+    })
+
+    expect(parsed.images).toHaveLength(3)
+    expect(parsed.paragraphs.some(p => p.includes('mensajero.jpg'))).toBe(false)
+    expect(parsed.paragraphs.some(p => p.includes('señora-cabana.jpg'))).toBe(false)
+
+    const session = buildChronicleSessionFromMail(parsed, {
+      imageUrlMap: {
+        'menajero.jpg': '/assets/lore/sessions/s02/menajero.jpg',
+        'señora-cabana.png': '/assets/lore/sessions/s02/señora-cabana.png',
+        'coco.png': '/assets/lore/sessions/s02/coco.png'
+      }
+    })
+
+    const beatImages = session.beats.map(b => b.image)
+    expect(beatImages).toContain('/assets/lore/sessions/s02/menajero.jpg')
+    expect(beatImages).toContain('/assets/lore/sessions/s02/señora-cabana.png')
+    expect(beatImages).toContain('/assets/lore/sessions/s02/coco.png')
   })
 })

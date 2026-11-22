@@ -5,6 +5,8 @@ export interface ParsedMailImage {
   fileName: string
   caption: string
   isCoverHint: boolean
+  /** Paragraph index after which this image appeared inline inside INFORMACION DE LA SESION */
+  anchorParagraphIndex?: number
 }
 
 export interface ParsedSessionMail {
@@ -92,6 +94,10 @@ export function detectMentionedEntityIds(text: string): string[] {
     luckra: ['luckra'],
     leo: ['leo', 'paredes'],
     'rey-pacheco': ['pacheco'],
+    'micho-tito': ['micho', 'tito'],
+    'el-coco': ['el coco', 'coco'],
+    'senora-cabana': ['señora de la cabaña', 'senora de la cabana', 'señora de la cabana'],
+    carlitos: ['carlitos'],
     'rey-milei': ['milei'],
     'capitan-scaloni': ['scaloni'],
     'sargento-gimenez': ['gimenez', 'giménez', 'la mona'],
@@ -160,6 +166,9 @@ export function parseSessionMail(input: { subject?: string; body: string }): Par
   const infoLines: string[] = []
   const changeLines: string[] = []
   const imageLines: string[] = []
+  const inlineImages: ParsedMailImage[] = []
+
+  const inlineImgRx = /^[-*•]\s*([^\s:]+\.(?:png|jpe?g|webp|gif|avif))\s*:\s*(.+)$/i
 
   for (const rawLine of lines) {
     const trimmed = rawLine.trim()
@@ -214,7 +223,26 @@ export function parseSessionMail(input: { subject?: string; body: string }): Par
     }
 
     if (currentSection === 'info') {
-      infoLines.push(rawLine)
+      const inlineMatch = trimmed.match(inlineImgRx)
+      if (inlineMatch) {
+        const fileName = inlineMatch[1].trim()
+        const caption = inlineMatch[2].trim()
+        const precedingParagraphCount = infoLines
+          .join('\n')
+          .trim()
+          .split(/\n\s*\n+/)
+          .filter(p => p.trim().length > 0 && !/^\(lo que pas[oó]/i.test(p.trim())).length
+        inlineImages.push({
+          fileName,
+          caption: caption || fileName,
+          isCoverHint: /(caratula|carátula|portada|cover)/i.test(`${fileName} ${caption}`),
+          anchorParagraphIndex: Math.max(0, precedingParagraphCount - 1)
+        })
+        // Break paragraph cleanly around inline image bullet
+        infoLines.push('')
+      } else {
+        infoLines.push(rawLine)
+      }
     } else if (currentSection === 'changes') {
       if (trimmed) changeLines.push(trimmed)
     } else if (currentSection === 'images') {
@@ -243,7 +271,9 @@ export function parseSessionMail(input: { subject?: string; body: string }): Par
     .map(l => l.replace(/^[-*•]\s*/, '').trim())
     .filter(l => l.length > 0 && !/^\(qu[eé] cambiar\)$/i.test(l))
 
-  const images: ParsedMailImage[] = []
+  const images: ParsedMailImage[] = [...inlineImages]
+  const seenFileNames = new Set(inlineImages.map(i => i.fileName.toLowerCase()))
+
   for (const line of imageLines) {
     const cleaned = line.replace(/^[-*•]\s*/, '').trim()
     if (!cleaned) continue
@@ -263,7 +293,8 @@ export function parseSessionMail(input: { subject?: string; body: string }): Par
       }
     }
 
-    if (!fileName) continue
+    if (!fileName || seenFileNames.has(fileName.toLowerCase())) continue
+    seenFileNames.add(fileName.toLowerCase())
     const isCoverHint = /(caratula|carátula|portada|cover)/i.test(`${fileName} ${caption}`)
     images.push({
       fileName,
@@ -287,15 +318,69 @@ export function parseSessionMail(input: { subject?: string; body: string }): Par
   }
 }
 
-function resolveImageUrl(fileName: string, imageUrlMap: Record<string, string>): string | null {
+function normalizeImageStem(fileName: string): string {
+  const base = fileName.split('/').pop() || fileName
+  return base
+    .replace(/\.[a-z0-9]{2,5}$/i, '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '')
+}
+
+function editDistance(a: string, b: string): number {
+  const m = a.length
+  const n = b.length
+  const dp: number[] = Array.from({ length: n + 1 }, (_, j) => j)
+  for (let i = 1; i <= m; i++) {
+    let prev = dp[0]
+    dp[0] = i
+    for (let j = 1; j <= n; j++) {
+      const temp = dp[j]
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1
+      dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + cost)
+      prev = temp
+    }
+  }
+  return dp[n]
+}
+
+export function resolveMailImageUrl(fileName: string, imageUrlMap: Record<string, string>): string | null {
   if (/^https?:\/\//i.test(fileName) || fileName.startsWith('/')) {
     return fileName
   }
   if (imageUrlMap[fileName]) return imageUrlMap[fileName]
   const lower = fileName.toLowerCase()
-  for (const [k, v] of Object.entries(imageUrlMap)) {
+  const entries = Object.entries(imageUrlMap)
+
+  for (const [k, v] of entries) {
     if (k.toLowerCase() === lower) return v
   }
+
+  // Match ignoring file extension & diacritics (e.g., señora-cabana.jpg -> señora-cabana.png)
+  const targetStem = normalizeImageStem(fileName)
+  if (!targetStem) return null
+
+  for (const [k, v] of entries) {
+    if (normalizeImageStem(k) === targetStem) return v
+  }
+
+  // Tolerate minor typos (distance <= 2 for stems >= 5 chars, e.g., mensajero.jpg -> menajero.jpg)
+  if (targetStem.length >= 5) {
+    let bestUrl: string | null = null
+    let bestDist = 3
+    for (const [k, v] of entries) {
+      const candidateStem = normalizeImageStem(k)
+      if (!candidateStem) continue
+      const d = editDistance(targetStem, candidateStem)
+      if (d < bestDist) {
+        bestDist = d
+        bestUrl = v
+      }
+    }
+    if (bestUrl && bestDist <= 2) return bestUrl
+  }
+
   return null
 }
 
@@ -327,15 +412,19 @@ export function buildChronicleSessionFromMail(
 
   // Resolve images into cover + scene images
   let coverImage = existing?.coverImage
-  const sceneImages: Array<{ url: string; caption: string }> = []
+  const sceneImages: Array<{ url: string; caption: string; anchorParagraphIndex?: number }> = []
 
   for (const img of parsed.images) {
-    const resolved = resolveImageUrl(img.fileName, imageUrlMap)
+    const resolved = resolveMailImageUrl(img.fileName, imageUrlMap)
     if (!resolved) continue
     if (img.isCoverHint && !coverImage) {
       coverImage = resolved
     } else {
-      sceneImages.push({ url: resolved, caption: img.caption })
+      sceneImages.push({
+        url: resolved,
+        caption: img.caption,
+        anchorParagraphIndex: img.anchorParagraphIndex
+      })
     }
   }
 
@@ -384,12 +473,19 @@ export function buildChronicleSessionFromMail(
   const beats: ChronicleBeat[] = []
 
   for (let i = 0; i < targetBeatCount; i++) {
-    const chunk = sourceParagraphs.slice(i * chunkSize, (i + 1) * chunkSize)
+    const startIdx = i * chunkSize
+    const endIdx = Math.min(sourceParagraphs.length, (i + 1) * chunkSize)
+    const chunk = sourceParagraphs.slice(startIdx, endIdx)
     if (chunk.length === 0) continue
 
     const beatText = chunk.join(' ')
     const beatMood = inferAtmosphereMood(`${parsed.title} ${beatText}`)
-    const imgEntry = sceneImages[i] || sceneImages[sceneImages.length - 1]
+    const anchoredImg = sceneImages.find(
+      img => img.anchorParagraphIndex !== undefined
+        && img.anchorParagraphIndex >= startIdx
+        && img.anchorParagraphIndex < endIdx
+    )
+    const imgEntry = anchoredImg || sceneImages[i] || sceneImages[sceneImages.length - 1]
     const fallbackUrl = MOOD_FALLBACK_IMAGES[beatMood]
 
     beats.push({

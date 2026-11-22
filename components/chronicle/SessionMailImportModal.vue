@@ -223,7 +223,7 @@
 
 <script setup lang="ts">
 import type { ChronicleSession } from '~/types/chronicle'
-import { buildChronicleSessionFromMail, parseSessionMail } from '~/utils/sessionMailParser'
+import { buildChronicleSessionFromMail, parseSessionMail, resolveMailImageUrl } from '~/utils/sessionMailParser'
 
 interface Props {
   modelValue: boolean
@@ -244,8 +244,9 @@ const uploadingImages = ref(false)
 const isSubmitting = ref(false)
 
 function fillExampleTemplate() {
-  subject.value = '[Sesion 2][Título de la Sesión]'
-  body.value = `SESION: 2
+  const nextNum = Math.max(1, ...props.existingSessions.map(s => s.number || 0)) + 1
+  subject.value = `[Sesion ${nextNum}][Título de la Sesión]`
+  body.value = `SESION: ${nextNum}
 TITULO: Título de la Sesión
 ACCION: nueva
 
@@ -263,9 +264,7 @@ IMAGENES:
 }
 
 function isImageResolved(fileName: string): boolean {
-  if (/^https?:\/\//i.test(fileName) || fileName.startsWith('/')) return true
-  const lower = fileName.toLowerCase()
-  return Object.keys(imageUrlMap).some(k => k.toLowerCase() === lower)
+  return Boolean(resolveMailImageUrl(fileName, imageUrlMap))
 }
 
 async function handleFileSelect(e: Event) {

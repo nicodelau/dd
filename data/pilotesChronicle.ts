@@ -6,7 +6,7 @@ import type {
 
 export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
   // =========================================================
-  // EL EQUIPO CREATIVO (PJs & Compañeros)
+  // EL EQUIPO CREATIVO (PJs)
   // =========================================================
   {
     id: 'velyra',
@@ -106,6 +106,7 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     highlights: [
       'Paladín de la Iglesia de Maro, contrapeso moral entre dos siervos de la Muerte.',
       'Llegó a Pilotes guiado por su amigo Faendal hacia el "Gigante Dormido".',
+      'En la Sesión 2 fue convocado por un mensajero de la Iglesia de Maro y luego negoció en dracónico con el Coco.',
       'Armadura y mazo forjados por Leo; armas forjadas por LuckRa.'
     ],
     relations: [
@@ -178,6 +179,7 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     highlights: [
       'Buscado en carteles como "Malaspulgas".',
       'Descubrió en la Sesión 1 que tiene un hijo adolescente llamado Lucas, desaparecido en Lafe.',
+      'Perdió un dedo en la sala del trono del Rey Bennardi (Sesión 2) y selló la paz entre el Rey Pacheco y el Coco.',
       'Empuña pistolas forjadas especialmente por LuckRa.',
       'Co-autor de la estafa del Travesti Rabioso junto a Velyra.'
     ],
@@ -218,45 +220,11 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     ],
     relations: [
       { targetId: 'arlot', label: 'Tío traidor · Venganza consumada' },
-      { targetId: 'borin', label: 'Gran amigo y compañero' },
+      { targetId: 'borin', label: 'Gran amigo y aliado' },
       { targetId: 'grutas', label: 'Su magia es clave para matarlos' },
       { targetId: 'sieghart', label: 'Aliado en la infiltración' }
     ],
     characterSheetMatch: 'pyra'
-  },
-  {
-    id: 'borin',
-    name: 'Borin',
-    alias: 'El Mago Enano',
-    title: 'El Alquimista que Cree Ser Mago',
-    group: 'party',
-    isPartyMember: true,
-    race: 'Enano',
-    roleClass: 'Alquimista (convencido de ser Mago)',
-    status: 'active',
-    statusLabel: 'Compañero Activo',
-    image: '/assets/lore/28_borin.webp',
-    accentHex: '#10b981',
-    secondaryHex: '#a855f7',
-    mood: 'frost',
-    signaturePowers: ['Alquimia avanzada', 'Pociones y Runas', 'Infiltración en WinterFlame'],
-    shortSummary: 'Alquimista enano de gran corazón y pésimas habilidades sociales, absolutamente convencido de que es un poderoso mago.',
-    fullStory: [
-      'Borin apareció por primera vez atendiendo una tienda junto a su madre en tierras cercanas a WinterFlame. Todos lo conocen como "El Mago Enano", y él mismo está totalmente convencido de sus artes arcanas —sin darse cuenta jamás de que en realidad es un brillante alquimista.',
-      'Aunque sus habilidades sociales son desastrosas, es una excelente persona. Pyra y Sieghart lograron convencerlo de enfrentar a Arlot, y su ayuda resultó decisiva para que El Equipo Creativo se infiltrara en el castillo del usurpador.',
-      'Al terminar la batalla regresó a la tienda con su madre, pero Pyra —quien había formado un vínculo muy fuerte con él— lo siguió y lo convenció de dejar el negocio en manos de su madre para embarcarse en la aventura junto al grupo.'
-    ],
-    highlights: [
-      'No sabe que es alquimista; jura ser un mago consumado.',
-      'Pieza clave para infiltrarse en el castillo de Arlot.',
-      'Dejó la tienda familiar a cargo de su madre por insistencia de Pyra.'
-    ],
-    relations: [
-      { targetId: 'pyra', label: 'Vínculo muy estrecho' },
-      { targetId: 'sieghart', label: 'Lo reclutó contra Arlot' },
-      { targetId: 'arlot', label: 'Ayudó a derrocarlo' }
-    ],
-    characterSheetMatch: 'borin'
   },
   {
     id: 'eternicus',
@@ -304,14 +272,16 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     secondaryHex: '#94a3b8',
     mood: 'tavern',
     signaturePowers: ['Flechas espectrales celestes', 'Puntería de Lafe'],
-    shortSummary: 'Arquero oriundo del barrio más duro de Pilotes, Lafe; cayó trágicamente en la segunda sesión de un martillazo del Rey Bennardi.',
+    shortSummary: 'Arquero oriundo del barrio más duro de Pilotes, Lafe; en la Sesión 2 fue obligado a beber la poción zombi y asesinado por el Rey Bennardi con una enorme maza.',
     fullStory: [
       'Nacido y curtido en Lafe —la zona más marginal y peligrosa de Pilotes—, Tommy Vercetti fue el arquero original de El Equipo Creativo, capaz de tensar flechas imbuidas de energía espectral celeste.',
-      'Su paso por la campaña fue breve pero imborrable: en la segunda sesión fue asesinado brutalmente por el propio Rey Bennardi de un martillazo en la cabeza, dejando una deuda de sangre que todavía alimenta el odio del grupo hacia la corona.'
+      'Su paso por la campaña fue breve pero imborrable: tras insultar al Rey Bennardi en la sala del trono durante la segunda sesión, los guardias lo sujetaron y lo obligaron a beber la poción verde recogida en Lafe. Convertido en un zombi feroz, Bennardi tomó la maza de un soldado y de un golpe a dos manos le destrozó la cabeza contra la mesa.',
+      'Pese a su muerte, la reacción mágica de la corona del rey no se apagó, confirmando a la rebelión que el verdadero heredero al trono seguía entre los sobrevivientes.'
     ],
     highlights: [
       'Oriundo de Lafe, el peor rincón de Pilotes.',
-      'Murió en la Sesión 2 de un martillazo en la cabeza propinado por el Rey Bennardi.'
+      'En la Sesión 2 fue forzado a beber la poción verde y ejecutado de un mazazo por el Rey Bennardi.',
+      'Su muerte dejó una deuda de sangre que empujó definitivamente al grupo a la rebelión.'
     ],
     relations: [
       { targetId: 'rey-bennardi', label: 'Su asesino' }
@@ -368,10 +338,13 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     shortSummary: 'Única hija elfa del Rey Bennardi; convencida de que su padre es un pésimo monarca, gestó la rebelión junto a su amigo Pablo y el Archimago.',
     fullStory: [
       'Única hija del Rey Bennardi —de cuya madre, la reina, todavía no se sabe absolutamente nada—, la Princesa Bennardi carga en silencio con el peso de ver la tiranía de su padre sin saber cómo detenerla sola.',
-      'Unida por una profunda amistad con Pablo y criada muy cerca del Archimago (a quien considera prácticamente su tío), comenzó entre conversaciones con Pablo a articular la rebelión contra la corona, conformando junto a ellos la cúpula clandestina de Pilotes.'
+      'Unida por una profunda amistad con Pablo y criada muy cerca del Archimago (a quien considera prácticamente su tío), comenzó entre conversaciones con Pablo a articular la rebelión contra la corona, conformando junto a ellos la cúpula clandestina de Pilotes.',
+      'En la Sesión 2 se presentó encapuchada en el Gigante Dormido para reclutar al Equipo Creativo y revelar el hallazgo del Archimago: la corona del rey había reaccionado mágicamente al ingresar ellos a la sala del trono, demostrando que uno de los sobrevivientes es heredero legítimo al trono.'
     ],
     highlights: [
       'Co-líder de la rebelión contra su propio padre.',
+      'Reclutó al Equipo Creativo encapuchada en el Gigante Dormido tras la muerte de Tommy.',
+      'Reveló que la corona del rey reaccionó ante un heredero legítimo dentro del grupo.',
       'Muy cercana al Archimago (su figura de tío) y gran amiga de Pablo.'
     ],
     relations: [
@@ -394,10 +367,12 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     mood: 'prologue',
     shortSummary: 'Mago humano de inmensa cercanía con la Princesa Bennardi (casi un tío para ella) y tercer pilar de la cúpula rebelde junto a la Princesa y Pablo.',
     fullStory: [
-      'Humano y figura casi paternal para la elfa Princesa Bennardi, El Archimago conforma junto a ella y al capitán Pablo la cúpula que dirige la rebelión para poner fin al reinado del Rey Bennardi.'
+      'Humano y figura casi paternal para la elfa Princesa Bennardi, El Archimago conforma junto a ella y al capitán Pablo la cúpula que dirige la rebelión para poner fin al reinado del Rey Bennardi.',
+      'Sentado a la izquierda del trono en la Sesión 2, utilizó su magia para acercar la poción verde al rey y advirtió el fenómeno que lo cambió todo: la corona reaccionó mágicamente ante el Equipo Creativo —y no dejó de hacerlo tras la muerte de Tommy—, delatando a un heredero legítimo entre los sobrevivientes.'
     ],
     highlights: [
       'Considerado prácticamente un tío por la Princesa Bennardi.',
+      'Detectó que la corona del rey reaccionó mágicamente ante El Equipo Creativo.',
       'Co-líder de la rebelión de Pilotes.'
     ],
     relations: [
@@ -538,6 +513,64 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
       { targetId: 'timor', label: 'Forjó su armadura y mazo' }
     ]
   },
+  {
+    id: 'borin',
+    name: 'Borin',
+    alias: 'El Mago Enano',
+    title: 'El Alquimista que Cree Ser Mago',
+    group: 'ally',
+    race: 'Enano',
+    roleClass: 'Alquimista (convencido de ser Mago)',
+    status: 'active',
+    statusLabel: 'NPC Aliado · Activo',
+    image: '/assets/lore/28_borin.webp',
+    accentHex: '#10b981',
+    secondaryHex: '#a855f7',
+    mood: 'frost',
+    signaturePowers: ['Alquimia avanzada', 'Pociones y Runas', 'Infiltración en WinterFlame'],
+    shortSummary: 'NPC alquimista enano de gran corazón y pésimas habilidades sociales, absolutamente convencido de que es un poderoso mago.',
+    fullStory: [
+      'Borin apareció por primera vez atendiendo una tienda junto a su madre en tierras cercanas a WinterFlame. Todos lo conocen como "El Mago Enano", y él mismo está totalmente convencido de sus artes arcanas —sin darse cuenta jamás de que en realidad es un brillante alquimista.',
+      'Aunque sus habilidades sociales son desastrosas, es una excelente persona. Pyra y Sieghart lograron convencerlo de enfrentar a Arlot, y su ayuda resultó decisiva para que El Equipo Creativo se infiltrara en el castillo del usurpador.',
+      'Al terminar la batalla regresó a la tienda con su madre, pero Pyra —quien había formado un vínculo muy fuerte con él— lo siguió y lo convenció de dejar el negocio en manos de su madre para acompañar al grupo en sus aventuras como aliado.'
+    ],
+    highlights: [
+      'No sabe que es alquimista; jura ser un mago consumado.',
+      'Pieza clave para infiltrarse en el castillo de Arlot.',
+      'Dejó la tienda familiar a cargo de su madre por insistencia de Pyra.'
+    ],
+    relations: [
+      { targetId: 'pyra', label: 'Vínculo muy estrecho' },
+      { targetId: 'sieghart', label: 'Lo reclutó contra Arlot' },
+      { targetId: 'arlot', label: 'Ayudó a derrocarlo' }
+    ]
+  },
+  {
+    id: 'senora-cabana',
+    name: 'La Señora de la Cabaña',
+    title: 'Habitante del Claro del Bosque del Este',
+    group: 'ally',
+    race: 'Humana',
+    roleClass: 'Habitante del Bosque',
+    status: 'active',
+    statusLabel: 'Bosque del Este',
+    image: '/assets/lore/sessions/s02/señora-cabana.png',
+    accentHex: '#15803d',
+    mood: 'tavern',
+    shortSummary: 'Mujer solitaria de guantes blancos que vive en una cabaña en un claro despejado del bosque del este; distrajo a Velyra en su habitación mientras Chiflo revisaba la casa.',
+    fullStory: [
+      'Vive en una cabaña de troncos solitaria, enclavada en un claro despejado rodeado de pasto y sin árboles cerca dentro del bosque al este de Pilotes. Cuando El Equipo Creativo la interrogó en la Sesión 2 sobre las desapariciones de cazadores, pareció no saber nada relevante.',
+      'Sin embargo, Velyra y Chiflo se quedaron atrás para intentar saquear la vivienda. El plan improvisado surtió efecto de manera inesperada: la señora mostró un claro interés por Velyra y terminó llevándoselo a su habitación, encerrándose con él mientras Chiflo se escondía bajo una mesa y revisaba muebles y rincones en busca de botín.'
+    ],
+    highlights: [
+      'Reside en una cabaña despejada a la entrada del bosque del este.',
+      'Fue el blanco del improvisado robo de Velyra y Chiflo en la Sesión 2.'
+    ],
+    relations: [
+      { targetId: 'velyra', label: 'La distrajo en su habitación' },
+      { targetId: 'chiflo', label: 'Revisó su cabaña a escondidas' }
+    ]
+  },
 
   // =========================================================
   // REINO DUENDE
@@ -554,18 +587,79 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     image: '/assets/lore/12_rey_pacheco.webp',
     accentHex: '#65a30d',
     mood: 'tavern',
-    shortSummary: 'Rey del Reino Duende únicamente por ser el más alto de su especie; aliado excéntrico cuyas apariciones son anunciadas con trompetas cada vez más extravagantes.',
+    shortSummary: 'Rey del Reino Duende únicamente por ser el más alto de su especie; primer aliado oficial de la rebelión en la Sesión 2 tras resolver pacíficamente su disputa con el Coco.',
     fullStory: [
-      'Pacheco gobierna el Reino Duende —una empalizada de madera oculta entre los bosques— por la razón más simple y indiscutible de su cultura: es el duende más "alto". Aunque no destaca por su inteligencia, es un aliado fiel de El Equipo Creativo.',
-      'En su reino rige una ley estricta: solo el rey puede tener crías, por lo que casi toda la población son hijos de Pacheco. La única excepción autorizada por pura estrategia militar es Luis, un duende extrañamente inteligente. Cada vez que Pacheco sale a recibir al grupo, sus súbditos despliegan conciertos de trompetas progresivamente más absurdos y extravagantes.'
+      'Pacheco gobierna el Reino Duende —un fuerte rústico de troncos oculto en el bosque al este de Pilotes— por la razón más simple e indiscutible de su cultura: es el duende más "alto". Aunque no destaca por su inteligencia ni por su talento estratégico, en la Sesión 2 se convirtió en el primer aliado oficial de la rebelión contra el Rey Bennardi.',
+      'Para sellar la alianza pidió primero librarse de su mayor enemigo, el Coco. Sin embargo, al descubrirse que el conflicto se debía a que Pacheco usaba como corona una pulsera o collar mágico del antiguo maestro del Coco, Chiflo lo convenció de devolver la reliquia a cambio de fabricarle en el futuro una verdadera corona digna de un gran rey.',
+      'En su reino rige además una ley estricta: solo el rey puede tener crías, por lo que casi toda la población son hijos de Pacheco, con la única excepción del estratega Luis. Cada vez que recibe al grupo, sus súbditos despliegan conciertos de trompetas progresivamente más absurdos y extravagantes.'
     ],
     highlights: [
+      'Primer aliado formal de la rebelión contra Bennardi (Sesión 2).',
       'Coronado rey simplemente por ser el duende más alto.',
-      'Solo él y el estratega Luis pueden tener crías en el reino.',
-      'Recibe al grupo con trompetas cada vez más extravagantes.'
+      'Devolvió la reliquia del maestro del Coco tras la promesa de Chiflo de forjarle una corona real.',
+      'Solo él y el estratega Luis pueden tener crías en el reino.'
     ],
     relations: [
-      { targetId: 'elite-pacheco', label: 'Su guardia de élite' }
+      { targetId: 'elite-pacheco', label: 'Su guardia de élite' },
+      { targetId: 'micho-tito', label: 'Exploradores de su reino' },
+      { targetId: 'el-coco', label: 'Antiguo rival · Tregua sellada' },
+      { targetId: 'chiflo', label: 'Le prometió fabricar una corona real' }
+    ]
+  },
+  {
+    id: 'micho-tito',
+    name: 'Micho y Tito',
+    title: 'Los Dos Duendes del Árbol',
+    group: 'goblin_kingdom',
+    race: 'Duendes',
+    roleClass: 'Exploradores del Bosque',
+    status: 'active',
+    statusLabel: 'Activos · Reino Duende',
+    image: '/assets/lore/sessions/s02/micho-tito.png',
+    accentHex: '#84cc16',
+    mood: 'tavern',
+    shortSummary: 'Dos pequeños duendes poco brillantes pero aparentemente inofensivos que cayeron de un árbol al ser golpeado el tronco y guiaron al grupo hasta el fuerte del Rey Pacheco.',
+    fullStory: [
+      'Mientras El Equipo Creativo se internaba en el bosque del este buscando a los duendes en la Sesión 2, escuchó voces provenientes de la copa de un árbol. Al atacar el tronco, hicieron caer de golpe a Micho y Tito: dos duendes pequeños, sonrientes, armados con dagas rústicas y tan poco brillantes como inofensivos.',
+      'Sin oponer verdadera resistencia, ambos terminaron conduciendo a los aventureros hasta el fuerte rústico de troncos gobernado por el Rey Pacheco, abriendo la puerta a la primera alianza de la rebelión.'
+    ],
+    highlights: [
+      'Cayeron de un árbol del bosque del este cuando el grupo atacó el tronco.',
+      'Guiaron a los aventureros hasta el fuerte de madera del Rey Pacheco.'
+    ],
+    relations: [
+      { targetId: 'rey-pacheco', label: 'Súbditos de su fuerte' }
+    ]
+  },
+  {
+    id: 'el-coco',
+    name: 'El Coco',
+    title: 'La Bestia del Bosque del Este',
+    group: 'goblin_kingdom',
+    race: 'Bestia del Bosque (habla Dracónico)',
+    roleClass: 'Guardián Errante',
+    status: 'active',
+    statusLabel: 'Aliado de la Rebelión',
+    image: '/assets/lore/sessions/s02/coco.png',
+    imageFit: 'contain',
+    accentHex: '#b45309',
+    mood: 'tavern',
+    shortSummary: 'Enorme bestia armada con un garrote con púas que destrozó el muro del fuerte duende; habla dracónico, hizo las paces con Pacheco al recuperar la reliquia de su maestro y se unió a la rebelión.',
+    fullStory: [
+      'Considerado por el Rey Pacheco su mayor enemigo en el bosque del este, el Coco hizo temblar la tierra en la Sesión 2 derribando de un solo garrotazo una de las empalizadas del fuerte de madera.',
+      'Cuando el enfrentamiento parecía inevitable, Timor advirtió que la imponente criatura hablaba en dracónico y logró entablar conversación con él. Así salió a la luz la verdadera causa de su furia: Pacheco llevaba puesta como corona una pulsera o collar mágico que había pertenecido al antiguo maestro o guía del Coco, desaparecido muchos años atrás, siendo el último recuerdo que le quedaba de él.',
+      'Gracias a la mediación de Timor y al trato de Chiflo con Pacheco, el Coco hizo las paces con los duendes y, junto al propio Rey Pacheco, aceptó aliarse con la rebelión contra el Rey Bennardi.'
+    ],
+    highlights: [
+      'Derribó la muralla de troncos del fuerte duende de un solo garrotazo.',
+      'Habla dracónico, lo que permitió a Timor dialogar con él.',
+      'Solo deseaba recuperar la pulsera o collar mágico de su antiguo maestro.',
+      'Hizo las paces con los duendes y se sumó junto a Pacheco como aliado de la rebelión.'
+    ],
+    relations: [
+      { targetId: 'rey-pacheco', label: 'Recuperó la reliquia que usaba como corona' },
+      { targetId: 'timor', label: 'Dialogó con él en dracónico' },
+      { targetId: 'chiflo', label: 'Negoció la devolución pacífica' }
     ]
   },
   {
@@ -789,6 +883,34 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     ]
   },
   {
+    id: 'carlitos',
+    name: 'Carlitos',
+    title: 'Vendedor de Medias y Delator de Lafe',
+    group: 'antagonist',
+    race: 'Humano',
+    roleClass: 'Mercader Callejero · Embustero',
+    status: 'active',
+    statusLabel: 'Sobornado por la Corona',
+    image: null,
+    accentHex: '#f59e0b',
+    mood: 'tavern',
+    shortSummary: 'Viejo compañero de tragos de Chiflo que vendía medias en Lafe; tras el maltrato en la Sesión 1 delató al grupo ante el Rey Bennardi y se quedó con su recompensa.',
+    fullStory: [
+      'Vendedor ambulante de medias en la entrada de Lafe y antiguo compañero de tragos de Chiflo en la clausurada taberna El Travesti Rabioso. En la Sesión 1, tras ser agarrado del cuello por Sieghart y amenazado, obligó a Olivar a gastarse todas sus monedas de plata para soltar la pista sobre las desapariciones.',
+      'Pero el rencor y la oportunidad pesaron más que la vieja amistad: al enterarse por boca del propio Chiflo de que actuaban en nombre de la corona, acudió al castillo del Rey Bennardi en la Sesión 2, deformó lo ocurrido a su conveniencia y logró embolsarse tanto la recompensa del grupo como el pago por su silencio, desencadenando la mutilación de Chiflo y la muerte de Tommy.'
+    ],
+    highlights: [
+      'Viejo conocido de tragos de Chiflo en El Travesti Rabioso.',
+      'Obligó a Olivar a gastar todas sus monedas de plata en medias (Sesión 1).',
+      'Delató al grupo ante el Rey Bennardi y se robó la recompensa (Sesión 2).'
+    ],
+    relations: [
+      { targetId: 'chiflo', label: 'Viejo conocido al que traicionó' },
+      { targetId: 'rey-bennardi', label: 'Le pagó la recompensa y compró su silencio' },
+      { targetId: 'olivar', label: 'Le vació los bolsillos por unas medias' }
+    ]
+  },
+  {
     id: 'rey-bennardi',
     name: 'Rey Bennardi',
     title: 'El Monarca Tirano de Pilotes',
@@ -800,19 +922,23 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     image: '/assets/lore/08_rey_bennardi.webp',
     accentHex: '#e11d48',
     mood: 'prologue',
-    shortSummary: 'Rey elfo de Pilotes que ordenó formar en secreto a El Equipo Creativo para los "platos sucios" y mató a Tommy Vercetti de un martillazo en la cabeza.',
+    shortSummary: 'Rey elfo de Pilotes que ordenó formar en secreto a El Equipo Creativo; en la Sesión 2 le cortó un dedo a Chiflo, ejecutó a Tommy convertido en zombi y su corona reaccionó ante un heredero del grupo.',
     fullStory: [
       'Sentado en el trono de Pilotes con armadura imperial y medallas militares, el Rey Bennardi es un elfo tiránico que gobierna con mano de hierro. Tiene una sola hija —la Princesa Bennardi— y hasta hoy nada se sabe sobre el paradero o destino de la reina.',
-      'Fue él mismo quien encargó a nobles y allegados de confianza armar un grupo clandestino capaz de encargarse de los "platos sucios" sin manchar el nombre del reino: así nació El Equipo Creativo. Sin embargo, su brutalidad —especialmente asesinar a Tommy Vercetti de un martillazo en la cabeza en la segunda sesión— empujó al grupo al bando de la rebelión.'
+      'Encargó a personas de confianza armar un grupo clandestino capaz de encargarse de los "platos sucios" sin manchar a la corona. Cuando el grupo le llevó la poción verde de Lafe en la Sesión 2 rodeado de cincuenta guardias, aprovechó la delación de Carlitos para negarles la paga, mandó cortar un dedo a Chiflo y, ante un insulto de Tommy, lo hizo beber la poción zombi antes de destrozarle la cabeza de un mazazo a dos manos.',
+      'Sin que él lo advirtiera públicamente, el Archimago presenció algo decisivo durante aquella audiencia: su corona reaccionó con una magia especial al entrar El Equipo Creativo, revelando que uno de los sobrevivientes es heredero legítimo al trono.'
     ],
     highlights: [
       'Ordenó el reclutamiento secreto de El Equipo Creativo.',
-      'Mató a Tommy Vercetti de un martillazo en la cabeza.',
+      'Le mandó cortar un dedo a Chiflo y mató a Tommy zombificado de un mazazo en la Sesión 2.',
+      'Su corona reaccionó mágicamente ante El Equipo Creativo, señalando a un heredero legítimo.',
       'Blanco principal de la rebelión liderada por su hija, Pablo y El Archimago.'
     ],
     relations: [
       { targetId: 'princesa-bennardi', label: 'Hija (conspira contra él)' },
-      { targetId: 'tommy', label: 'Lo mató de un martillazo' },
+      { targetId: 'tommy', label: 'Lo zombificó y lo mató de un mazazo' },
+      { targetId: 'chiflo', label: 'Le mandó cortar un dedo' },
+      { targetId: 'carlitos', label: 'Compró su delación y silencio' },
       { targetId: 'eternicus', label: 'Le incendió las deudas' }
     ]
   },
@@ -929,6 +1055,7 @@ export const CHRONICLE_SESSIONS: ChronicleSession[] = [
           'Allí coincidieron quienes terminarían convirtiéndose en los protagonistas de esta historia: Olivar, Chiflo, Velyra, Eternicus, Tommy, Timor y Sieghart. No todos llegaban por el mismo camino: solo Tommy, Velyra y Timor tenían una conexión real con los contactos del rey, mientras que Chiflo, Olivar, Eternicus y Sieghart habían aparecido en la taberna casi por casualidad —aunque el destino, o algo más, terminó uniéndolos al resto.'
         ],
         image: '/assets/lore/15_pablo.webp',
+        imagePosition: 'top',
         imageCaption: 'Pablo en la taberna del Gigante Dormido, encargado de reunir al grupo y encomendarles la investigación en Lafe.',
         mood: 'tavern',
         featuredEntityIds: ['pablo', 'rey-bennardi', 'tommy', 'velyra', 'timor', 'chiflo', 'olivar', 'eternicus', 'sieghart'],
@@ -946,7 +1073,7 @@ export const CHRONICLE_SESSIONS: ChronicleSession[] = [
         image: '/assets/lore/sessions/s01/travesti_rabioso.jpg',
         imageCaption: 'Interior de la clausurada taberna El Travesti Rabioso en Lafe, donde Sieghart arrastró a Carlitos y Chiflo lo reconoció.',
         mood: 'tavern',
-        featuredEntityIds: ['chiflo', 'sieghart', 'olivar'],
+        featuredEntityIds: ['chiflo', 'sieghart', 'olivar', 'carlitos'],
         locationName: 'El Travesti Rabioso (clausurada) · Lafe'
       },
       {
@@ -1022,6 +1149,154 @@ export const CHRONICLE_SESSIONS: ChronicleSession[] = [
         locationName: 'Taberna del Gigante Dormido · Pilotes'
       }
     ]
+  },
+  {
+    id: 'sesion-02',
+    number: 2,
+    actNumber: 1,
+    actTitle: 'Acto I · Pilotes, la Corona y el Bosque del Este',
+    dateLabel: 'Sesión 02 · El Quiebre',
+    title: 'Sangre, traición y rebelión',
+    subtitle: 'Una audiencia sangrienta en el castillo de Bennardi, la caída de Tommy, el secreto de la corona real y la primera alianza rebelde en el bosque de los duendes.',
+    coverImage: '/assets/lore/sessions/s02/cover_castillo_bennardi.jpg',
+    status: 'complete',
+    mood: 'abyss',
+    summary: 'Delatados por Carlitos ante el Rey Bennardi, Chiflo pierde un dedo y Tommy es ejecutado tras beber la poción zombi. La Princesa Bennardi los recluta en secreto para la rebelión al revelar que la corona reaccionó ante uno de ellos, y el grupo parte al bosque del este sellando la alianza con el Rey Pacheco y el Coco.',
+    beats: [
+      {
+        id: 's2-b1',
+        eyebrow: 'Sesión 02 · Escena I',
+        title: 'El Mensajero de Maro y la Carreta 15',
+        narrative: [
+          'Tras haber derrotado al alquimista en los túneles bajo Lafe, El Equipo Creativo abandonó la cueva con la extraña poción verde de grumos negros como única prueba concreta de lo sucedido. Sin demorarse demasiado, dejaron atrás Lafe y regresaron a la taberna de Pablo, ubicada en la entrada entre Palermo —la parte más adinerada de Pilotes— y Opus.',
+          'Allí le relataron todo lo ocurrido: las desapariciones, los túneles, los zombies, Mirno y la poción hallada tras el combate. Pablo les comunicó entonces que el rey Bennardi quería verlos personalmente para confirmar que la misión había sido cumplida.',
+          'Cuando ya estaban por partir, un mensajero se acercó específicamente a Timor con una carta de la Iglesia de Pilotes, dedicada al dios Maro, citándolo para atender una tarea importante. Timor se disculpó y acordó reencontrarse con ellos a la salida del castillo para cobrar su parte de la recompensa; el resto esperó en una esquina la carreta número 15 con Pablo, que por unas pocas monedas de cobre los llevó en quince minutos hasta las puertas del castillo.'
+        ],
+        image: '/assets/lore/sessions/s02/menajero.jpg',
+        imagePosition: 'top',
+        imageCaption: 'El mensajero de la Iglesia de Pilotes (dios Maro) que interceptó a Timor antes de abordar la carreta número 15.',
+        mood: 'tavern',
+        featuredEntityIds: ['pablo', 'timor', 'rey-bennardi', 'olivar', 'chiflo', 'velyra', 'eternicus', 'tommy', 'sieghart'],
+        locationName: 'Entre Palermo y Opus · Rumbo al Castillo'
+      },
+      {
+        id: 's2-b2',
+        eyebrow: 'Sesión 02 · Escena II',
+        title: 'La Sala del Trono y la Traición de Carlitos',
+        narrative: [
+          'En las puertas del castillo fueron interrogados y escoltados por pasillos donde cada vez más soldados se sumaban a la comitiva, hasta rodearlos cerca de veinte hombres armados. Cruzaron el gran patio hacia la sala del trono: una mesa opulenta repleta de alimentos y un despliegue de cerca de cincuenta soldados cerrándoles el paso mientras tomaban asiento.',
+          'Poco después ingresó el rey Bennardi acompañado por un mago al que reconocerían como el Archimago. El monarca salió de una puerta lateral subiéndose los pantalones —seguido por una elfa que se ocultó rápidamente al ver a los aventureros— y luego apareció su hija, la Princesa. Quedó formada la corte: el rey en su trono, su hija a la derecha y el Archimago a la izquierda, quien valiéndose de la magia elevó la botella desde la mesa hasta las manos del rey.',
+          'Lejos de recibir recompensa, fueron acusados de fracasar por romper el secreto. Bennardi hizo entrar a Carlitos, el vendedor de medias y embustero de oficio, quien al saber por boca del propio Chiflo que trabajaban para la corona había corrido a delatarlos. Carlitos deformó todo a su conveniencia, se llevó la paga del grupo como compensación y silencio, y los aventureros quedaron con las manos vacías.'
+        ],
+        image: '/assets/lore/sessions/s02/sala_del_trono.jpg',
+        imageCaption: 'La sala del trono y la mesa opulenta del Castillo de Pilotes, donde reposó la poción verde ante la corte del Rey Bennardi.',
+        mood: 'prologue',
+        featuredEntityIds: ['rey-bennardi', 'princesa-bennardi', 'archimago', 'carlitos', 'chiflo', 'pablo'],
+        locationName: 'Sala del Trono · Castillo de Bennardi'
+      },
+      {
+        id: 's2-b3',
+        eyebrow: 'Sesión 02 · Escena III',
+        title: 'Sangre en la Mesa: El Dedo de Chiflo y el Fin de Tommy',
+        narrative: [
+          'La tensión estalló de inmediato. Chiflo fue quien más protestó por la injusticia y el rey respondió con crueldad: ordenó a varios guardias sujetarlo contra la mesa, inmovilizándole la mano y la cabeza, y mandó cortarle un dedo. Tras ver su propia mutilación demasiado cerca, Chiflo cayó desmayado.',
+          'Bennardi consideró que aquello aún no bastaba y avanzó lentamente disfrutando el miedo de los aventureros. En ese instante, Tommy lo insultó. La respuesta fue atroz: los guardias inmovilizaron a Tommy, le abrieron la boca y le hicieron beber la poción verde. En cuestión de instantes se transformó en un zombi feroz; antes de que pudiera soltarse, el rey tomó una enorme maza de uno de sus soldados y, de un violento golpe a dos manos, le destrozó la cabeza contra la mesa, matándolo en el acto.',
+          'Sometidos por el terror, el rey les impuso una nueva misión sin margen de error: investigar el bosque al este de la ciudad —ya clausurado—, donde habían desaparecido cazadores y escaseaban venados y lobos, jurando ejecutar a otro de ellos si fallaban. Chiflo recuperó su dedo al despertar y salieron del castillo, donde los aguardaba Timor.'
+        ],
+        quote: {
+          text: '¿Y la recompensa? ¿Y Tommy?',
+          speaker: 'Timor Tiberion, a las puertas del castillo'
+        },
+        image: '/assets/lore/08_rey_bennardi.webp',
+        imagePosition: 'top',
+        imageCaption: 'El Rey Bennardi demostró el alcance de su tiranía mutilando a Chiflo y ejecutando a Tommy en plena sala del trono.',
+        mood: 'abyss',
+        featuredEntityIds: ['rey-bennardi', 'chiflo', 'tommy', 'timor'],
+        locationName: 'Sala del Trono · Castillo de Bennardi'
+      },
+      {
+        id: 's2-b4',
+        eyebrow: 'Sesión 02 · Escena IV',
+        title: 'La Mujer Encapuchada y el Secreto de la Corona',
+        narrative: [
+          'De vuelta junto a Pablo en el Gigante Dormido, mientras el grupo intentaba asimilar la humillación y el horror vividos en el castillo, una mujer encapuchada ingresó en la taberna. Al descubrirse el rostro, reveló ser nada menos que la Princesa, hija del rey.',
+          'La Princesa confesó que ella, Pablo y el Archimago eran piezas centrales de una rebelión que se gestaba contra Bennardi, y compartió un hallazgo decisivo: cuando los aventureros entraron en la sala del trono, la corona del rey reaccionó con una magia especial —una señal inequívoca de que uno de los miembros del grupo es heredero legítimo al trono.',
+          'La muerte de Tommy no había apagado aquella reacción mágica, probando que el verdadero heredero seguía con vida entre los sobrevivientes. Si la rebelión lograba identificarlo, tendrían a la figura capaz de portar la corona y devolver legitimidad al reino frente al pueblo. Sin verdadera alternativa, El Equipo Creativo aceptó sumarse a la rebelión.'
+        ],
+        image: '/assets/lore/14_princesa_bennardi.webp',
+        imagePosition: 'top',
+        imageCaption: 'La Princesa Bennardi en el Gigante Dormido, revelando la conspiración rebelde y la reacción mágica de la corona.',
+        mood: 'abyss',
+        featuredEntityIds: ['princesa-bennardi', 'pablo', 'archimago', 'timor', 'olivar', 'chiflo', 'velyra', 'eternicus', 'sieghart'],
+        locationName: 'Taberna del Gigante Dormido · Pilotes'
+      },
+      {
+        id: 's2-b5',
+        eyebrow: 'Sesión 02 · Escena V',
+        title: 'La Cabaña del Claro: Distracción y Robo',
+        narrative: [
+          'El siguiente destino fue el bosque del este, siguiendo la pista del rey sobre unos duendes presuntamente ligados a la desaparición de los cazadores. Ya en el bosque hallaron primero una cabaña solitaria en un claro despejado, rodeado de pasto y sin árboles cerca. Interrogaron a la mujer que vivía allí, pero pareció no saber nada relevante.',
+          'El grupo aparentó seguir su marcha, pero Velyra y Chiflo tenían otros planes: improvisaron un asalto a la casa mientras el resto buscaba a los duendes. Velyra se encargó de ganarse la confianza de la dueña para entrar con ella mientras Chiflo se colaba a escondidas.',
+          'El ardid salió sorprendentemente bien: la señora mostró un abierto interés por Velyra y terminó llevándoselo a la habitación, encerrándose con él. Mientras tanto, Chiflo se ocultó bajo una mesa y empezó a registrar muebles y rincones en busca de cualquier objeto de valor.'
+        ],
+        image: '/assets/lore/sessions/s02/señora-cabana.png',
+        imagePosition: 'top',
+        imageCaption: 'La señora de la cabaña solitaria en el claro despejado del bosque del este.',
+        mood: 'tavern',
+        featuredEntityIds: ['senora-cabana', 'velyra', 'chiflo'],
+        locationName: 'Claro de la Cabaña · Bosque del Este'
+      },
+      {
+        id: 's2-b6',
+        eyebrow: 'Sesión 02 · Escena VI',
+        title: 'Micho y Tito entre los Árboles',
+        narrative: [
+          'Mientras tanto, el resto del grupo continuó internándose en el bosque del este, donde se decía que los duendes eran amigos de los animales.',
+          'Al oír voces desde la copa de un árbol, reaccionaron atacando el tronco: de las ramas cayeron dos pequeños duendes poco brillantes pero aparentemente inofensivos llamados Micho y Tito, quienes terminaron guiándolos hacia su pequeño reino.'
+        ],
+        image: '/assets/lore/sessions/s02/micho-tito.png',
+        imagePosition: 'top',
+        imageCaption: 'Micho y Tito, los dos pequeños duendes del bosque sorprendidos en lo alto de un árbol.',
+        mood: 'tavern',
+        featuredEntityIds: ['micho-tito', 'olivar', 'timor', 'sieghart', 'eternicus'],
+        locationName: 'Senderos del Bosque del Este'
+      },
+      {
+        id: 's2-b7',
+        eyebrow: 'Sesión 02 · Escena VII',
+        title: 'El Fuerte de Madera y el Rey Pacheco',
+        narrative: [
+          'Micho y Tito condujeron a los aventureros hasta el pequeño reino de los duendes: un fuerte rústico levantado con troncos donde gobernaba el Rey Pacheco.',
+          'Al hablar con él consiguieron convencerlo de convertirse en aliado de la rebelión. Aunque Pacheco estaba lejos de ser un líder sabio o un estratega brillante, cualquier fuerza aliada valía oro en ese momento, dándole al Equipo Creativo sus primeros aliados.',
+          'Sin embargo, el monarca duende impuso una condición para sellar la alianza sin ninguna duda: ocuparse de su mayor enemigo en el bosque, el Coco.'
+        ],
+        image: '/assets/lore/sessions/s02/rey-pacheco.png',
+        imagePosition: 'top',
+        imageCaption: 'El Rey Pacheco frente a las chozas de su rústico fuerte de madera en el bosque del este.',
+        mood: 'tavern',
+        featuredEntityIds: ['rey-pacheco', 'micho-tito', 'timor', 'olivar', 'sieghart', 'eternicus'],
+        locationName: 'Fuerte de Madera · Reino Duende'
+      },
+      {
+        id: 's2-b8',
+        eyebrow: 'Sesión 02 · Escena VIII',
+        title: 'La Irrupción del Coco y el Acuerdo en Dracónico',
+        narrative: [
+          'Como si el destino respondiera al instante, el suelo comenzó a temblar. Un tremendo garrotazo destrozó una de las paredes del fuerte y apareció el Coco: una enorme bestia del bosque armada con un pesado garrote con púas.',
+          'Fue entonces cuando Timor advirtió que la criatura hablaba en dracónico. Al dominar esa lengua, logró comunicarse con el Coco y sacar a la luz la verdadera raíz del conflicto: el Coco no atacaba a los duendes por simple odio, sino porque el Rey Pacheco llevaba como corona una pulsera o collar mágico que había pertenecido al antiguo maestro o guía del Coco, desaparecido hacía muchos años —el último recuerdo que le quedaba de él.',
+          'A partir de allí, Chiflo intervino y convenció al Rey Pacheco de devolver el objeto, prometiéndole además que en el futuro le fabricaría una verdadera corona digna de un gran rey. Así, el conflicto se resolvió de forma inesperada: el Coco hizo las paces con los duendes, y tanto él como Pacheco aceptaron aliarse con la rebelión.',
+          'De esta manera, El Equipo Creativo consiguió sellar su primera gran alianza política: duendes y Coco, unidos ahora a su causa.',
+          'Tras ese logro, el grupo notó la ausencia de Chiflo y Velyra, y decidió regresar a la cabaña para buscarlos.',
+          'Allí finaliza la segunda sesión.'
+        ],
+        image: '/assets/lore/sessions/s02/coco.png',
+        imageFit: 'contain',
+        imageCaption: 'El Coco, la imponente bestia de lengua dracónica que derribó la pared del fuerte reclamando el recuerdo de su antiguo maestro.',
+        mood: 'tavern',
+        featuredEntityIds: ['el-coco', 'rey-pacheco', 'timor', 'chiflo', 'velyra'],
+        locationName: 'Empalizada del Fuerte · Reino Duende'
+      }
+    ]
   }
 ]
 
@@ -1032,28 +1307,28 @@ export const CHRONICLE_PLACES: ChroniclePlace[] = [
     region: 'Reino de Pilotes',
     image: '/assets/maps/pilotes_world_map.jpg',
     mood: 'prologue',
-    description: 'Capital amurallada gobernada por el Rey Bennardi. Abarca los distritos poblados de Palermo y Opus, el Coliseo, el Gigante Dormido, el Travesti Rabioso, los 5 decks del Puerto y los arrabales de Lafe.',
+    description: 'Capital amurallada gobernada por el Rey Bennardi. Abarca el acomodado distrito de Palermo, Opus, el Gigante Dormido en su entrada, la Iglesia de Maro, el Castillo Real, el Coliseo, los 5 decks del Puerto y los arrabales de Lafe.',
     keyFacts: [
-      'Palermo y Opus son los núcleos urbanos más poblados.',
+      'Palermo es el sector más adinerado; el Gigante Dormido está entre Palermo y Opus.',
+      'La carreta número 15 conecta los distritos hasta el Castillo del Rey Bennardi.',
       'El Puerto posee 5 decks; el Deck 2 explotó en el rescate de la madre de Ulga.',
-      'Lafe es la peor zona de la ciudad, hogar original de Tommy Vercetti.',
-      'El Equipo Creativo atacó el Puesto de Avanzada Oeste antes de zarpar.'
+      'Lafe es la peor zona de la ciudad, hogar original de Tommy Vercetti.'
     ],
-    relatedEntityIds: ['rey-bennardi', 'princesa-bennardi', 'pablo', 'erika', 'lazuli-grenval', 'luckra']
+    relatedEntityIds: ['rey-bennardi', 'princesa-bennardi', 'pablo', 'erika', 'lazuli-grenval', 'luckra', 'carlitos']
   },
   {
     id: 'reino-duende',
-    name: 'Reino Duende',
-    region: 'Bosques Cercanos',
+    name: 'Reino Duende y Bosque del Este',
+    region: 'Bosque al Este de Pilotes',
     image: '/assets/lore/11_reino_enano.webp',
     mood: 'tavern',
-    description: 'Fuerte circular con empalizada de madera oculto entre pinos y neblina, habitado exclusivamente por duendes bajo el mando del Rey Pacheco.',
+    description: 'Fuerte rústico con empalizada de madera oculto en el bosque al este de Pilotes —zona clausurada tras la desaparición de cazadores—, habitado por duendes bajo el mando del Rey Pacheco.',
     keyFacts: [
-      'Gobernado por el Rey Pacheco por ser el duende más alto.',
-      'Solo el rey y Luis (el duende extrañamente inteligente) pueden tener crías.',
-      'Protegido por el escuadrón de élite Rojo, Amarillo, Azul y Verde.'
+      'Primer aliado formal de la rebelión contra el Rey Bennardi (Sesión 2).',
+      'Gobernado por el Rey Pacheco por ser el duende más alto; solo él y Luis pueden tener crías.',
+      'Hogar de Micho y Tito, del escuadrón de élite de 4 colores y territorio vecino del Coco.'
     ],
-    relatedEntityIds: ['rey-pacheco', 'elite-pacheco']
+    relatedEntityIds: ['rey-pacheco', 'micho-tito', 'el-coco', 'elite-pacheco', 'senora-cabana']
   },
   {
     id: 'reino-enano',

@@ -19,11 +19,16 @@
 
       <!-- Sticky Quick-Jump Portrait Bar -->
       <div class="sticky top-14 z-20 -mx-4 px-4 py-3 mb-10 bg-zinc-950/85 backdrop-blur-md border-y border-zinc-800/80">
-        <div class="flex items-center gap-2 overflow-x-auto scrollbar-none">
+        <div
+          ref="stripContainerRef"
+          class="flex items-center gap-2 overflow-x-auto scrollbar-none scroll-smooth"
+        >
           <button
             v-for="(member, idx) in members"
             :key="member.id"
+            :ref="el => registerPillEl(member.id, el as HTMLElement | null)"
             type="button"
+            :aria-current="activeMemberId === member.id ? 'true' : undefined"
             class="shrink-0 flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border text-xs font-mono transition-all"
             :class="activeMemberId === member.id
               ? 'border-zinc-400 bg-zinc-900 text-zinc-50 scale-[1.02]'
@@ -115,7 +120,7 @@
             :key="member.id"
             :ref="el => registerMemberEl(member.id, el as HTMLElement | null)"
             :data-member-id="member.id"
-            class="lg:min-h-[76vh] flex flex-col justify-center rounded-lg border bg-zinc-950/80 backdrop-blur-sm p-6 sm:p-8 transition-all duration-500"
+            class="scroll-mt-32 lg:min-h-[76vh] flex flex-col justify-center rounded-lg border bg-zinc-950/80 backdrop-blur-sm p-6 sm:p-8 transition-all duration-500"
             :class="activeMemberId === member.id
               ? 'border-zinc-700 opacity-100 shadow-xl'
               : 'border-zinc-800/80 lg:opacity-50 lg:hover:opacity-85'"
@@ -257,7 +262,11 @@
 
 <script setup lang="ts">
 import type { AtmosphereMood, ChronicleEntity, EntityStatus } from '~/types/chronicle'
-import { getRelatedEntities, matchPlayableCharacterId } from '~/utils/chronicleHelpers'
+import {
+  computeCenteredHorizontalScrollLeft,
+  getRelatedEntities,
+  matchPlayableCharacterId
+} from '~/utils/chronicleHelpers'
 
 interface PlayableCharSummary {
   id: string
@@ -334,14 +343,60 @@ function matchedPlayableChar(member: ChronicleEntity): PlayableCharSummary | nul
   return props.playableCharacters.find(c => c.id === id) || null
 }
 
+const stripContainerRef = ref<HTMLElement | null>(null)
+const pillEls = new Map<string, HTMLElement>()
+
+function registerPillEl(id: string, el: HTMLElement | null) {
+  if (el) {
+    pillEls.set(id, el)
+  } else {
+    pillEls.delete(id)
+  }
+}
+
+function centerActivePill(memberId: string, behavior: ScrollBehavior = 'smooth') {
+  const container = stripContainerRef.value
+  const pill = pillEls.get(memberId)
+  if (!container || !pill) return
+
+  const containerRect = container.getBoundingClientRect()
+  const pillRect = pill.getBoundingClientRect()
+  const targetLeft = computeCenteredHorizontalScrollLeft({
+    currentScrollLeft: container.scrollLeft,
+    containerLeft: containerRect.left,
+    containerWidth: container.clientWidth,
+    containerScrollWidth: container.scrollWidth,
+    itemLeft: pillRect.left,
+    itemWidth: pillRect.width
+  })
+
+  if (targetLeft === null) return
+
+  if (typeof container.scrollTo === 'function') {
+    container.scrollTo({ left: targetLeft, behavior })
+  } else {
+    pill.scrollIntoView({ behavior, inline: 'center', block: 'nearest' })
+  }
+}
+
+watch(activeMemberId, (id) => {
+  if (!id) return
+  nextTick(() => centerActivePill(id, 'smooth'))
+})
+
 function activateMember(member: ChronicleEntity) {
   activeMemberId.value = member.id
   emit('moodChange', member.mood, member.accentHex)
 }
 
 function scrollToMember(memberId: string) {
+  const found = props.members.find(m => m.id === memberId)
+  if (found) {
+    activeMemberId.value = found.id
+    emit('moodChange', found.mood, found.accentHex)
+  }
   const el = document.getElementById(`member-${memberId}`)
-  el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 const memberEls = new Map<string, HTMLElement>()
@@ -359,11 +414,20 @@ function registerMemberEl(id: string, el: HTMLElement | null) {
 }
 
 onMounted(() => {
+  nextTick(() => {
+    if (activeMemberId.value) centerActivePill(activeMemberId.value, 'auto')
+  })
+
   observer = new IntersectionObserver(
     (entries) => {
       let best: IntersectionObserverEntry | null = null
+      let bestScore = -1
       for (const entry of entries) {
-        if (entry.isIntersecting && (!best || entry.intersectionRatio > best.intersectionRatio)) {
+        if (!entry.isIntersecting) continue
+        // Use visible pixel height so tall mobile character sheets trigger reliably
+        const score = entry.intersectionRect.height || entry.intersectionRatio
+        if (score > bestScore) {
+          bestScore = score
           best = entry
         }
       }
@@ -377,8 +441,8 @@ onMounted(() => {
       }
     },
     {
-      rootMargin: '-34% 0px -36% 0px',
-      threshold: [0.15, 0.4, 0.65]
+      rootMargin: '-28% 0px -36% 0px',
+      threshold: [0, 0.05, 0.15, 0.35, 0.6]
     }
   )
 

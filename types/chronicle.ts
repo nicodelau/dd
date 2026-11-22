@@ -55,6 +55,7 @@ export interface ChronicleBeat {
   }
   image: string
   imageFit?: 'cover' | 'contain'
+  imagePosition?: 'center' | 'top'
   imageCaption: string
   mood: AtmosphereMood
   featuredEntityIds: string[]

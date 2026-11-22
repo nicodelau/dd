@@ -156,8 +156,16 @@
             class="px-6 py-3 rounded border border-rose-600/80 bg-rose-950/70 hover:bg-rose-900/80 text-zinc-50 font-mono text-xs uppercase tracking-[0.22em] transition-colors flex items-center gap-2.5"
             @click="scrollToSection('cronica')"
           >
-            <span>Leer Sesión 01</span>
+            <span>{{ sessions.length > 1 ? 'Leer Crónica' : 'Leer Sesión 01' }}</span>
             <UIcon name="i-heroicons-arrow-down" class="w-4 h-4" />
+          </button>
+          <button
+            v-if="latestSession && sessions.length > 1"
+            type="button"
+            class="px-6 py-3 rounded border border-amber-600/70 bg-amber-950/45 hover:bg-amber-900/55 text-amber-100 font-mono text-xs uppercase tracking-[0.22em] transition-colors"
+            @click="scrollToSession(latestSession.id)"
+          >
+            Última · Sesión {{ String(latestSession.number || sessions.length).padStart(2, '0') }}
           </button>
           <button
             type="button"
@@ -169,7 +177,11 @@
         </div>
 
         <!-- Telemetry Footer Strip -->
-        <div class="pt-10 grid grid-cols-3 max-w-lg mx-auto gap-4 border-t border-zinc-800/70 font-mono">
+        <div class="pt-10 grid grid-cols-2 sm:grid-cols-4 max-w-2xl mx-auto gap-4 border-t border-zinc-800/70 font-mono">
+          <div>
+            <div class="text-xl sm:text-2xl font-bold tabular-nums text-amber-200">{{ String(sessions.length).padStart(2, '0') }}</div>
+            <div class="text-[10px] uppercase tracking-widest text-zinc-500">Sesiones</div>
+          </div>
           <div>
             <div class="text-xl sm:text-2xl font-bold tabular-nums text-zinc-100">{{ partyMembers.length }}</div>
             <div class="text-[10px] uppercase tracking-widest text-zinc-500">Protagonistas</div>
@@ -276,6 +288,13 @@ const liveSessions = ref<ChronicleSession[] | null>(null)
 const sessions = computed<ChronicleSession[]>(() =>
   liveSessions.value || sessionsRes.value?.sessions || CHRONICLE_SESSIONS
 )
+const latestSession = computed<ChronicleSession | null>(() =>
+  sessions.value.length > 0 ? sessions.value[sessions.value.length - 1] : null
+)
+
+function scrollToSession(sessionId: string) {
+  document.getElementById(`session-${sessionId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 
 const user = useState<any>('user')
 const isDmOrAdmin = computed(() => user.value?.role === 'DM' || user.value?.role === 'ADMIN')
