@@ -12,11 +12,12 @@
           <!-- Close Button -->
           <button
             type="button"
-            class="absolute top-3 right-3 z-20 p-2 rounded-full bg-zinc-950/85 border border-zinc-700 text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors"
+            class="absolute top-3 right-3 z-20 inline-flex items-center justify-center w-9 h-9 aspect-square shrink-0 p-0 leading-none rounded-full bg-zinc-950/85 border border-zinc-700 text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors"
             title="Cerrar dossier (Esc)"
+            aria-label="Cerrar dossier"
             @click="$emit('close')"
           >
-            <UIcon name="i-heroicons-x-mark" class="w-4 h-4" />
+            <UIcon name="i-heroicons-x-mark" class="w-4 h-4 block shrink-0" />
           </button>
 
           <!-- Left Portrait Panel -->

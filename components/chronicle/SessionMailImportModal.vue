@@ -27,10 +27,12 @@
               </button>
               <button
                 type="button"
-                class="p-1.5 rounded border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600"
+                class="inline-flex items-center justify-center w-8 h-8 aspect-square shrink-0 p-0 leading-none rounded-full border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition-colors"
+                title="Cerrar"
+                aria-label="Cerrar"
                 @click="$emit('update:modelValue', false)"
               >
-                <UIcon name="i-heroicons-x-mark" class="w-4 h-4" />
+                <UIcon name="i-heroicons-x-mark" class="w-4 h-4 block shrink-0" />
               </button>
             </div>
           </div>

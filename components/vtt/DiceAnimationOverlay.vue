@@ -31,11 +31,12 @@
             </span>
             <button
               type="button"
-              class="p-1 text-zinc-400 hover:text-zinc-100 rounded hover:bg-zinc-800"
+              class="inline-flex items-center justify-center w-7 h-7 aspect-square shrink-0 p-0 leading-none rounded-full text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-colors"
               title="Cerrar"
+              aria-label="Cerrar"
               @click="dismiss"
             >
-              <UIcon name="i-heroicons-x-mark" class="w-4 h-4" />
+              <UIcon name="i-heroicons-x-mark" class="w-4 h-4 block shrink-0" />
             </button>
           </div>
         </div>

@@ -360,8 +360,9 @@
           <p class="text-white text-lg font-medium">{{ displayedImageCaption }}</p>
         </div>
 
-        <UButton color="white" variant="ghost" icon="i-heroicons-x-mark" 
-          class="absolute top-2 right-2 bg-black/50 hover:bg-black/70 rounded-full"
+        <UButton color="white" variant="ghost" icon="i-heroicons-x-mark" square
+          class="absolute top-2 right-2 inline-flex items-center justify-center w-9 h-9 aspect-square shrink-0 !p-0 leading-none bg-black/50 hover:bg-black/70 rounded-full"
+          aria-label="Cerrar imagen"
           @click="closeImageDisplayModal" />
       </div>
     </UModal>

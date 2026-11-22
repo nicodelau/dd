@@ -120,7 +120,7 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
   {
     id: 'olivar',
     name: 'Olivar',
-    title: 'El Guerrero del Espíritu Interno',
+    title: 'El Guerrero del Pacto con Milo',
     group: 'party',
     isPartyMember: true,
     race: 'Humano',
@@ -131,19 +131,21 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     accentHex: '#8b5cf6',
     secondaryHex: '#c4b5fd',
     mood: 'tavern',
-    deityOrPatron: 'Espíritu Milo (interior)',
-    signaturePowers: ['Doble filo aserrado', 'Vínculo con Milo', 'Campeón a puño limpio'],
-    shortSummary: 'Veterano miembro original de El Equipo Creativo asistido por el espíritu Milo que habita en su interior; derrotó al mejor herrero del mundo a puño limpio.',
+    deityOrPatron: 'Pacto con Milo (alma del asesino de sus padres)',
+    signaturePowers: ['Doble filo aserrado', 'Pacto con Milo', 'Agilidad y resistencia', 'Campeón a puño limpio'],
+    shortSummary: 'Joven ex-campesino forjado como mercenario tras la muerte de sus padres; se rige por un código moral estricto, combate en pacto con Milo —el alma perdonada del asesino de su familia— y lucha hoy por el triunfo de la rebelión.',
     fullStory: [
-      'Parte de El Equipo Creativo desde el mismísimo comienzo, Olivar es un guerrero implacable de doble arma —espada aserrada y daga dentada— que lleva en su interior la presencia y ayuda constante de un espíritu llamado Milo.',
-      'Su temple en combate quedó grabado cuando venció a puño limpio a Leo, considerado el mejor herrero de todos, ganándose así la mejora de sus armas (sumadas a las piezas de armadura que ya le había forjado LuckRa).',
-      'Más allá del acero, Olivar era profundamente cercano al capitán Pablo. Tras la muerte de Pablo a manos de un Gruta en el Reino Enano, fue el primero en consolar a Erika, convirtiéndose en el único miembro del grupo en quien la joven tabernera confía de verdad.'
+      'Olivar es un joven de físico resistente y ágil, moldeado primero por el trabajo duro en el campo y luego por el combate. No es una persona naturalmente sociable ni acostumbrada a las sutilezas del trato con la gente, pero hace un esfuerzo constante por adaptarse y mejorar en ese aspecto. Se rige por un código moral estricto: siempre intenta hacer lo que considera correcto, incluso cuando eso implica tomar decisiones difíciles o asumir costos personales altos.',
+      'Su historia comenzó lejos de las armas, dedicado por completo a la vida en el campo. Todo cambió cuando un asesino irrumpió en su hogar, mató a sus padres y murió en el intento de acabar también con él. Tras perderlo todo, se vio obligado a reinventarse para sobrevivir: aprovechando su resistencia y agilidad empezó a tomar trabajos como mercenario, ganando destreza con la espada y curtiéndose en el oficio hasta convencer a los contactos necesarios para incorporarse al grupo especial que estaba formando el rey.',
+      'Como parte particular de su camino, mantiene una especie de pacto con Milo, el alma del asesino de sus padres: tras haberlo perdonado, Olivar acepta y aprovecha su ayuda durante las aventuras. Su temple también quedó probado al vencer a puño limpio a Leo —considerado el mejor herrero de todos— para mejorar sus armas (sumadas a las piezas de armadura forjadas por LuckRa), y en su cercanía con el capitán Pablo y su sobrina Erika, en quien dejó una confianza única tras consolarla.',
+      'A lo largo de estos últimos meses su perspectiva fue cambiando hasta encontrar una causa propia en la rebelión, objetivo en el que hoy está enfocado para que tenga éxito. A pesar de su pasado y de los conflictos que enfrenta, su meta a futuro es sencilla: disfrutar de una ciudad viva y próspera, y seguir viajando para conocer el mundo.'
     ],
     highlights: [
-      'Lucha asistido por el espíritu Milo que reside en su interior.',
-      'En la Sesión 1 entregó todas sus monedas de plata (siendo el que menos tenía) para pagarle las medias a Carlitos y destrabar la investigación.',
-      'Derrotó a Leo en un duelo a puño limpio para ganar sus armas.',
-      'Vínculo más estrecho con Pablo y principal sostén emocional de Erika.'
+      'Ex-campesino reconvertido en mercenario tras el asesinato de sus padres; físico resistente, ágil y código moral estricto.',
+      'Mantiene un pacto con Milo, el alma del asesino de sus padres, a quien perdonó y cuya ayuda aprovecha en sus aventuras.',
+      'Enfocado hoy en que la rebelión triunfe, con el deseo futuro de ver una ciudad viva y próspera y seguir conociendo el mundo.',
+      'En la Sesión 1 asumió el costo entregando todas sus monedas de plata para pagarle las medias a Carlitos y destrabar la pista.',
+      'Derrotó a Leo en un duelo a puño limpio y fue el principal sostén emocional de Erika tras la caída de Pablo.'
     ],
     relations: [
       { targetId: 'pablo', label: 'Gran amigo fallecido' },
