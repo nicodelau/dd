@@ -372,6 +372,32 @@ export const useVttArena = (
   // Scene Library API Actions (DM)
   // ==========================================
 
+  // HTTP fallback: no depender solo de Socket.IO para la lista de escenas
+  // (en Vercel/serverless el socket no llega y la biblioteca quedaba vacía).
+  const refreshScenes = async () => {
+    if (!roomCodeRef.value) return
+    try {
+      const res = await $fetch<{ scenes?: SceneSummary[]; activeScene?: VttScene | null }>('/api/vtt/scenes', {
+        method: 'POST',
+        body: { roomCode: roomCodeRef.value, action: 'list' }
+      })
+      if (Array.isArray(res?.scenes)) scenes.value = res.scenes
+      if (res?.activeScene) activeScene.value = res.activeScene
+    } catch (err) {
+      console.warn('🗺️ No se pudo refrescar la lista de escenas:', err)
+    }
+  }
+
+  const withSceneRefresh = async <T>(request: Promise<T>): Promise<T> => {
+    const res = await request
+    await refreshScenes()
+    return res
+  }
+
+  if (import.meta.client) {
+    watch(roomCodeRef, (code) => { if (code) refreshScenes() }, { immediate: true })
+  }
+
   const createScene = async (payload: {
     name: string
     mapImageUrl?: string | null
@@ -381,10 +407,10 @@ export const useVttArena = (
     fogEnabled?: boolean
     fogBaseCovered?: boolean
   }) => {
-    return await $fetch('/api/vtt/scenes', {
+    return await withSceneRefresh($fetch('/api/vtt/scenes', {
       method: 'POST',
       body: { roomCode: roomCodeRef.value, action: 'create', ...payload }
-    })
+    }))
   }
 
   const updateActiveScene = async (patch: {
@@ -397,38 +423,38 @@ export const useVttArena = (
     fogBaseCovered?: boolean
   }) => {
     if (!activeScene.value) return
-    return await $fetch('/api/vtt/scenes', {
+    return await withSceneRefresh($fetch('/api/vtt/scenes', {
       method: 'POST',
       body: { roomCode: roomCodeRef.value, action: 'update', sceneId: activeScene.value.id, ...patch }
-    })
+    }))
   }
 
   const activateScene = async (sceneId: string) => {
-    return await $fetch('/api/vtt/scenes', {
+    return await withSceneRefresh($fetch('/api/vtt/scenes', {
       method: 'POST',
       body: { roomCode: roomCodeRef.value, action: 'activate', sceneId }
-    })
+    }))
   }
 
   const deleteScene = async (sceneId: string) => {
-    return await $fetch('/api/vtt/scenes', {
+    return await withSceneRefresh($fetch('/api/vtt/scenes', {
       method: 'POST',
       body: { roomCode: roomCodeRef.value, action: 'delete', sceneId }
-    })
+    }))
   }
 
   const loadPilotesPack = async (activateKey?: string) => {
-    return await $fetch('/api/vtt/scenes', {
+    return await withSceneRefresh($fetch('/api/vtt/scenes', {
       method: 'POST',
       body: { roomCode: roomCodeRef.value, action: 'load_pilotes_pack', activateKey }
-    })
+    }))
   }
 
   const spawnScenarioEncounter = async () => {
-    return await $fetch('/api/vtt/scenes', {
+    return await withSceneRefresh($fetch('/api/vtt/scenes', {
       method: 'POST',
       body: { roomCode: roomCodeRef.value, action: 'spawn_scenario_encounter' }
-    })
+    }))
   }
 
   // ==========================================
@@ -626,6 +652,7 @@ export const useVttArena = (
     activateScene,
     deleteScene,
     loadPilotesPack,
+    refreshScenes,
     spawnScenarioEncounter,
 
     // Battle actions

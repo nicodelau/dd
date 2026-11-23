@@ -4,6 +4,7 @@ import { vttBattleStore } from '~/server/utils/vttBattleStore'
 import {
   broadcastBattleStateToRoom,
   broadcastScenesToRoom,
+  ensureRoomVttLoaded,
   syncRoomPlayersToActiveScene
 } from '~/server/utils/vttBroadcast'
 import { PILOTES_SCENARIOS } from '~/utils/pilotesScenarios'
@@ -12,6 +13,9 @@ export default defineEventHandler(async (event) => {
   const body = await readBody(event)
   const { roomCode, action } = body || {}
   const actor = await resolveRoomActor(event, roomCode)
+  // Cargar escenas persistidas y registrar el roomId para persistir cambios,
+  // aunque este request no haya pasado por la conexión Socket.IO (serverless).
+  await ensureRoomVttLoaded(roomCode)
 
   switch (action) {
     case 'list': {
