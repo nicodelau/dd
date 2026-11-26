@@ -8,7 +8,7 @@ import {
   matchPlayableCharacterId,
   validateChronicleIntegrity
 } from '~/utils/chronicleHelpers'
-import { CHRONICLE_SESSIONS } from '~/data/pilotesChronicle'
+import { CHRONICLE_PLACES, CHRONICLE_SESSIONS } from '~/data/pilotesChronicle'
 
 describe('chronicleHelpers & Pilotes Chronicle dataset', () => {
   it('passes complete referential integrity across all entities, sessions, beats, and places', () => {
@@ -104,6 +104,52 @@ describe('chronicleHelpers & Pilotes Chronicle dataset', () => {
     expect(findChronicleEntityById('carlitos')).toBeDefined()
   })
 
+  it('contains the full Session 3 narrative ("La cueva de las arañas") with all 6 beats, spider antagonists, and lair place', () => {
+    const s3 = CHRONICLE_SESSIONS.find(s => s.id === 'sesion-03')
+    expect(s3).toBeDefined()
+    expect(s3?.number).toBe(3)
+    expect(s3?.status).toBe('complete')
+    expect(s3?.title).toBe('La cueva de las arañas')
+    expect(s3?.beats).toHaveLength(6)
+    expect(s3?.coverImage).toBe('/assets/lore/sessions/s03/cover_cueva_aranas.jpg')
+
+    const beatImages = s3?.beats.map(b => b.image) || []
+    expect(beatImages).toContain('/assets/lore/sessions/s03/arana-gigante.png')
+    expect(beatImages).toContain('/assets/lore/sessions/s03/eternicus-aura.jpeg')
+
+    const senora = findChronicleEntityById('senora-cabana')
+    expect(senora).toBeDefined()
+    expect(senora?.group).toBe('antagonist')
+    expect(senora?.status).toBe('defeated')
+
+    const aranaGigante = findChronicleEntityById('arana-gigante')
+    expect(aranaGigante).toBeDefined()
+    expect(aranaGigante?.group).toBe('antagonist')
+    expect(aranaGigante?.status).toBe('defeated')
+
+    expect(CHRONICLE_PLACES.some(p => p.id === 'cueva-aranas')).toBe(true)
+  })
+
+  it('keeps character canon aligned to Session 3 without leaking post-Session 3 events', () => {
+    const eternicus = findChronicleEntityById('eternicus')!
+    expect(eternicus.status).toBe('active')
+    expect(eternicus.statusLabel).toBe('Activo')
+    const eternicusText = [
+      eternicus.title,
+      eternicus.shortSummary,
+      ...eternicus.fullStory,
+      ...eternicus.highlights
+    ].join(' ').toLowerCase()
+    expect(eternicusText).not.toMatch(/preso|rejas|deudas|coliseo|fuga/)
+
+    // Tommy remains fallen from Session 2; Pablo, Arlot, Grutas, and Coscu & Momo remain active as of Session 3
+    expect(findChronicleEntityById('tommy')?.status).toBe('fallen')
+    expect(findChronicleEntityById('pablo')?.status).toBe('active')
+    expect(findChronicleEntityById('arlot')?.status).toBe('active')
+    expect(findChronicleEntityById('grutas')?.status).toBe('active')
+    expect(findChronicleEntityById('coscu-momo')?.status).toBe('active')
+  })
+
   it('filters atlas entities by group and text query cleanly', () => {
     const dwarves = getAtlasEntities('dwarf_kingdom')
     expect(dwarves.some(e => e.id === 'rey-milei')).toBe(true)
@@ -116,7 +162,8 @@ describe('chronicleHelpers & Pilotes Chronicle dataset', () => {
   it('resolves entity relations and playable character sheet links', () => {
     const velyra = findChronicleEntityById('velyra')!
     const rels = getRelatedEntities(velyra)
-    expect(rels.some(r => r.target.id === 'marnie')).toBe(true)
+    expect(rels.some(r => r.target.id === 'chiflo')).toBe(true)
+    expect(rels.some(r => r.target.id === 'senora-cabana')).toBe(true)
 
     const matchedId = matchPlayableCharacterId(velyra, [
       { id: 'char_99', characterName: 'Velyra Willson' }

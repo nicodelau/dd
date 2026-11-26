@@ -33,11 +33,11 @@ const MOOD_KEYWORDS: Array<{ mood: AtmosphereMood; patterns: RegExp[] }> = [
   },
   {
     mood: 'ash',
-    patterns: [/\bceniza\b/i, /\bpuente gris\b/i, /\bvolc[aá]n\b/i, /\binstituci[oó]n\b/i, /\bserpiente\b/i, /\bpelotas\b/i]
+    patterns: [/\bceniza\b/i, /\bpuente gris\b/i, /\bvolc[aá]n\b/i, /\binstituci[oó]n\b/i, /\bserpiente\b/i, /\bpelotas\b/i, /\bllamas\b/i, /\bprender fuego\b/i, /\bincendi/i]
   },
   {
     mood: 'abyss',
-    patterns: [/\bcripta\b/i, /\bzomb(?:i|ie)s?\b/i, /\bmuerte\b/i, /\bsangre\b/i, /\binvocaci[oó]n\b/i, /\balquimista\b/i, /\bsubterr[aá]ne/i, /\boscur[oa]\b/i, /\bsombr[ií][oa]\b/i, /\besquelet/i]
+    patterns: [/\bcripta\b/i, /\bzomb(?:i|ie)s?\b/i, /\bmuerte\b/i, /\bsangre\b/i, /\binvocaci[oó]n\b/i, /\balquimista\b/i, /\bsubterr[aá]ne/i, /\boscur[oa]\b/i, /\bsombr[ií][oa]\b/i, /\besquelet/i, /\bara[ñn]as?\b/i, /\btelara[ñn]as?\b/i, /\bcueva\b/i, /\bhuevos\b/i]
   },
   {
     mood: 'tavern',
@@ -81,7 +81,7 @@ export function detectMentionedEntityIds(text: string): string[] {
     chiflo: ['chiflo', 'malaspulgas'],
     timor: ['timor'],
     tommy: ['tommy'],
-    eternicus: ['eternicus'],
+    eternicus: ['eternicus', 'quispe'],
     pyra: ['pyra'],
     borin: ['borin', 'mago enano'],
     pablo: ['pablo'],
@@ -96,7 +96,26 @@ export function detectMentionedEntityIds(text: string): string[] {
     'rey-pacheco': ['pacheco'],
     'micho-tito': ['micho', 'tito'],
     'el-coco': ['el coco', 'coco'],
-    'senora-cabana': ['señora de la cabaña', 'senora de la cabana', 'señora de la cabana'],
+    'senora-cabana': [
+      'señora de la cabaña',
+      'senora de la cabana',
+      'señora de la cabana',
+      'señora de la casa',
+      'falsa señora',
+      'supuesta señora',
+      'araña de la cabaña',
+      'arana de la cabana'
+    ],
+    'arana-gigante': [
+      'araña gigante',
+      'arana gigante',
+      'araña gigantesca',
+      'arana gigantesca',
+      'enorme araña',
+      'enorme arana',
+      'nido de arañas',
+      'nido de aranas'
+    ],
     carlitos: ['carlitos'],
     'rey-milei': ['milei'],
     'capitan-scaloni': ['scaloni'],
@@ -168,7 +187,9 @@ export function parseSessionMail(input: { subject?: string; body: string }): Par
   const imageLines: string[] = []
   const inlineImages: ParsedMailImage[] = []
 
-  const inlineImgRx = /^[-*•]\s*([^\s:]+\.(?:png|jpe?g|webp|gif|avif))\s*:\s*(.+)$/i
+  // Supports normal inline bullets ("- foto.png: desc") and broken stem-less bullets ("- .png: desc")
+  const inlineImgRx = /^[-*•]\s*((?:[^\s:]+)?\.(?:png|jpe?g|webp|gif|avif))\s*:\s*(.+)$/i
+  let lastLineWasInlineImage = false
 
   for (const rawLine of lines) {
     const trimmed = rawLine.trim()
@@ -176,6 +197,7 @@ export function parseSessionMail(input: { subject?: string; body: string }): Par
     // Check section headers first
     if (/^INFORMACI[OÓ]N\s+DE\s+LA\s+SESI[OÓ]N\s*:/i.test(trimmed)) {
       currentSection = 'info'
+      lastLineWasInlineImage = false
       const rest = trimmed.replace(/^INFORMACI[OÓ]N\s+DE\s+LA\s+SESI[OÓ]N\s*:/i, '').trim()
       if (rest) infoLines.push(rest)
       continue
@@ -183,6 +205,7 @@ export function parseSessionMail(input: { subject?: string; body: string }): Par
 
     if (/^CAMBIOS(?:\s*\([^)]*\))?\s*:/i.test(trimmed)) {
       currentSection = 'changes'
+      lastLineWasInlineImage = false
       const rest = trimmed.replace(/^CAMBIOS(?:\s*\([^)]*\))?\s*:/i, '').trim()
       if (rest) changeLines.push(rest)
       continue
@@ -190,6 +213,7 @@ export function parseSessionMail(input: { subject?: string; body: string }): Par
 
     if (/^IM[AÁ]GENES\s*:/i.test(trimmed)) {
       currentSection = 'images'
+      lastLineWasInlineImage = false
       const rest = trimmed.replace(/^IM[AÁ]GENES\s*:/i, '').trim()
       if (rest) imageLines.push(rest)
       continue
@@ -213,8 +237,8 @@ export function parseSessionMail(input: { subject?: string; body: string }): Par
         else if (val.startsWith('nuev')) action = 'nueva'
         continue
       }
-      // If user pasted subject inside body first line, tolerate it
-      const inlineSubject = trimmed.match(/^(?:\*\*)?Asunto\s*:(?:\*\*)?\s*\[?\s*sesi[oó]n\s*(\d+)\s*\]\s*\[\s*([^\]]+)\s*\]/i)
+      // If user pasted subject inside body header lines, tolerate both Asunto: and Subject:
+      const inlineSubject = trimmed.match(/^(?:\*\*)?(?:Asunto|Subject)\s*:(?:\*\*)?\s*\[?\s*sesi[oó]n\s*(\d+)\s*\]\s*\[\s*([^\]]+)\s*\]/i)
       if (inlineSubject) {
         if (subjectSessionNum === null) subjectSessionNum = parseInt(inlineSubject[1], 10)
         if (!subjectTitle) subjectTitle = inlineSubject[2].trim()
@@ -240,7 +264,21 @@ export function parseSessionMail(input: { subject?: string; body: string }): Par
         })
         // Break paragraph cleanly around inline image bullet
         infoLines.push('')
+        lastLineWasInlineImage = true
+      } else if (
+        lastLineWasInlineImage
+        && trimmed.length > 0
+        && !/^[-*•]/.test(trimmed)
+        && (/^\s+/.test(rawLine) || /^[a-záéíóúñ,.;:)]/.test(trimmed))
+      ) {
+        // Handle Gmail-wrapped continuation lines for an inline image caption (e.g. "   de aura")
+        const prevImg = inlineImages[inlineImages.length - 1]
+        if (prevImg) {
+          prevImg.caption = `${prevImg.caption} ${trimmed}`.trim()
+          prevImg.isCoverHint = prevImg.isCoverHint || /(caratula|carátula|portada|cover)/i.test(prevImg.caption)
+        }
       } else {
+        lastLineWasInlineImage = false
         infoLines.push(rawLine)
       }
     } else if (currentSection === 'changes') {
@@ -272,17 +310,26 @@ export function parseSessionMail(input: { subject?: string; body: string }): Par
     .filter(l => l.length > 0 && !/^\(qu[eé] cambiar\)$/i.test(l))
 
   const images: ParsedMailImage[] = [...inlineImages]
-  const seenFileNames = new Set(inlineImages.map(i => i.fileName.toLowerCase()))
+  const seenFileNames = new Set(
+    inlineImages
+      .filter(i => !isExtensionOnlyFileName(i.fileName))
+      .map(i => i.fileName.toLowerCase())
+  )
 
   for (const line of imageLines) {
     const cleaned = line.replace(/^[-*•]\s*/, '').trim()
     if (!cleaned) continue
 
-    // Support URLs (https://...: caption) as well as filenames (mapa-cripta.png: mapa de la cripta)
+    // Support Gmail attachment tags ("[image: arana-gigante.png]"), URLs, and "filename: caption"
     let fileName = cleaned
     let caption = ''
+    const gmailImgMatch = cleaned.match(/^\[image:\s*([^\]]+?)\s*\](?:\s*[-:]\s*(.*))?$/i)
     const urlMatch = cleaned.match(/^(https?:\/\/\S+)(?:\s*[-:]\s*(.*))?$/i)
-    if (urlMatch) {
+
+    if (gmailImgMatch) {
+      fileName = gmailImgMatch[1].trim()
+      caption = (gmailImgMatch[2] || '').trim()
+    } else if (urlMatch) {
       fileName = urlMatch[1].trim()
       caption = (urlMatch[2] || '').trim()
     } else {
@@ -294,6 +341,24 @@ export function parseSessionMail(input: { subject?: string; body: string }): Par
     }
 
     if (!fileName || seenFileNames.has(fileName.toLowerCase())) continue
+
+    // Pair attachment filenames from IMAGENES: with an earlier broken stem-less inline bullet (e.g. "- .png: ...")
+    if (!isExtensionOnlyFileName(fileName)) {
+      const targetExt = normalizeImageExtension(fileName)
+      const brokenInline = images.find(
+        img => isExtensionOnlyFileName(img.fileName) && normalizeImageExtension(img.fileName) === targetExt
+      )
+      if (brokenInline) {
+        brokenInline.fileName = fileName
+        if (caption && (!brokenInline.caption || isExtensionOnlyFileName(brokenInline.caption))) {
+          brokenInline.caption = caption
+        }
+        brokenInline.isCoverHint = brokenInline.isCoverHint || /(caratula|carátula|portada|cover)/i.test(`${fileName} ${brokenInline.caption}`)
+        seenFileNames.add(fileName.toLowerCase())
+        continue
+      }
+    }
+
     seenFileNames.add(fileName.toLowerCase())
     const isCoverHint = /(caratula|carátula|portada|cover)/i.test(`${fileName} ${caption}`)
     images.push({
@@ -318,6 +383,22 @@ export function parseSessionMail(input: { subject?: string; body: string }): Par
   }
 }
 
+function isExtensionOnlyFileName(fileName: string): boolean {
+  return /^\.(?:png|jpe?g|webp|gif|avif)$/i.test(fileName.trim())
+}
+
+function normalizeImageExtension(fileName: string): string {
+  const m = fileName.trim().toLowerCase().match(/\.([a-z0-9]{2,5})$/)
+  if (!m) return ''
+  return m[1] === 'jpeg' ? 'jpg' : m[1]
+}
+
+const IMAGE_STEM_ALIAS_GROUPS: string[][] = [
+  ['aranagigante', 'arananido', 'aranaenorme', 'enormearana', 'arana'],
+  ['eternicusaura', 'eternicusgolpefinal', 'eternicus'],
+  ['senoracabana', 'senoraarana']
+]
+
 function normalizeImageStem(fileName: string): string {
   const base = fileName.split('/').pop() || fileName
   return base
@@ -326,6 +407,10 @@ function normalizeImageStem(fileName: string): string {
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '')
+}
+
+function stemsShareAliasGroup(a: string, b: string): boolean {
+  return IMAGE_STEM_ALIAS_GROUPS.some(group => group.includes(a) && group.includes(b))
 }
 
 function editDistance(a: string, b: string): number {
@@ -345,7 +430,11 @@ function editDistance(a: string, b: string): number {
   return dp[n]
 }
 
-export function resolveMailImageUrl(fileName: string, imageUrlMap: Record<string, string>): string | null {
+export function resolveMailImageUrl(
+  fileName: string,
+  imageUrlMap: Record<string, string>,
+  excludedUrls?: Set<string>
+): string | null {
   if (/^https?:\/\//i.test(fileName) || fileName.startsWith('/')) {
     return fileName
   }
@@ -357,12 +446,32 @@ export function resolveMailImageUrl(fileName: string, imageUrlMap: Record<string
     if (k.toLowerCase() === lower) return v
   }
 
+  // Handle stem-less typo bullets such as ".png" by matching an unmatched attachment with the same extension
+  if (isExtensionOnlyFileName(fileName)) {
+    const ext = normalizeImageExtension(fileName)
+    const candidates = entries.filter(
+      ([k, v]) => normalizeImageExtension(k) === ext && (!excludedUrls || !excludedUrls.has(v))
+    )
+    if (candidates.length === 1) {
+      return candidates[0][1]
+    }
+    return null
+  }
+
   // Match ignoring file extension & diacritics (e.g., señora-cabana.jpg -> señora-cabana.png)
   const targetStem = normalizeImageStem(fileName)
   if (!targetStem) return null
 
   for (const [k, v] of entries) {
     if (normalizeImageStem(k) === targetStem) return v
+  }
+
+  // Match known semantic image aliases (e.g., arana-nido.png -> arana-gigante.png, eternicus.jpg -> eternicus-aura.jpeg)
+  for (const [k, v] of entries) {
+    const candidateStem = normalizeImageStem(k)
+    if (candidateStem && stemsShareAliasGroup(targetStem, candidateStem)) {
+      return v
+    }
   }
 
   // Tolerate minor typos (distance <= 2 for stems >= 5 chars, e.g., mensajero.jpg -> menajero.jpg)
@@ -410,13 +519,33 @@ export function buildChronicleSessionFromMail(
   const fullText = `${parsed.title}\n${parsed.infoText}\n${parsed.changes.join('\n')}`
   const sessionMood = inferAtmosphereMood(fullText)
 
-  // Resolve images into cover + scene images
+  // Resolve images into cover + scene images (resolve named references first so extension-only typos match remaining attachments)
   let coverImage = existing?.coverImage
   const sceneImages: Array<{ url: string; caption: string; anchorParagraphIndex?: number }> = []
+  const resolvedUrls: Array<string | null> = Array(parsed.images.length).fill(null)
+  const usedUrls = new Set<string>()
 
-  for (const img of parsed.images) {
+  parsed.images.forEach((img, idx) => {
+    if (isExtensionOnlyFileName(img.fileName)) return
     const resolved = resolveMailImageUrl(img.fileName, imageUrlMap)
-    if (!resolved) continue
+    if (resolved) {
+      resolvedUrls[idx] = resolved
+      usedUrls.add(resolved)
+    }
+  })
+
+  parsed.images.forEach((img, idx) => {
+    if (!isExtensionOnlyFileName(img.fileName)) return
+    const resolved = resolveMailImageUrl(img.fileName, imageUrlMap, usedUrls)
+    if (resolved) {
+      resolvedUrls[idx] = resolved
+      usedUrls.add(resolved)
+    }
+  })
+
+  parsed.images.forEach((img, idx) => {
+    const resolved = resolvedUrls[idx]
+    if (!resolved) return
     if (img.isCoverHint && !coverImage) {
       coverImage = resolved
     } else {
@@ -426,7 +555,7 @@ export function buildChronicleSessionFromMail(
         anchorParagraphIndex: img.anchorParagraphIndex
       })
     }
-  }
+  })
 
   if (!coverImage) {
     coverImage = sceneImages[0]?.url || MOOD_FALLBACK_IMAGES[sessionMood]
