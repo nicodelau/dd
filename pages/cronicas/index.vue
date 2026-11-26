@@ -127,7 +127,7 @@
 
         <p class="chronicle-prose text-xl sm:text-2xl text-zinc-300/95 max-w-2xl mx-auto leading-relaxed">
           Reclutados en las sombras para hacerse cargo de los platos sucios de un rey elfo;
-          forjados entre tabernas, sacrificios prohibidos, ventiscas enanas y la ceniza eterna de Puente Gris.
+          forjados entre los túneles de Lafe, una rebelión clandestina y los peligros del bosque del este.
         </p>
 
         <!-- Party Mini Portrait Strip -->

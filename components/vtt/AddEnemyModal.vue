@@ -167,6 +167,30 @@ interface BestiaryPreset {
 
 const pilotesBestiary: BestiaryPreset[] = [
   {
+    label: 'Araña Gigante del Nido (3×3)',
+    name: 'Araña Gigante del Nido',
+    hpMax: 105,
+    armorClass: 15,
+    initiative: 2,
+    tokenSize: 3,
+    tokenColor: '#8b5cf6',
+    avatar: '/assets/lore/sessions/s03/arana-gigante.png',
+    resistances: ['veneno'],
+    vulnerabilities: ['fuego']
+  },
+  {
+    label: 'Araña de la Cabaña (2×2)',
+    name: 'Araña de la Cabaña (Señora)',
+    hpMax: 52,
+    armorClass: 14,
+    initiative: 3,
+    tokenSize: 2,
+    tokenColor: '#15803d',
+    avatar: '/assets/lore/sessions/s03/senora_arana.jpg',
+    resistances: ['veneno'],
+    vulnerabilities: ['fuego']
+  },
+  {
     label: 'El Coco (2×2)',
     name: 'El Coco',
     hpMax: 55,

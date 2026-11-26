@@ -3,7 +3,8 @@ import {
   buildChronicleSessionFromMail,
   detectMentionedEntityIds,
   inferAtmosphereMood,
-  parseSessionMail
+  parseSessionMail,
+  resolveMailImageUrl
 } from '~/utils/sessionMailParser'
 import { CHRONICLE_SESSIONS } from '~/data/pilotesChronicle'
 
@@ -138,5 +139,99 @@ Apareció el Coco frente al fuerte del rey Pacheco.
     expect(beatImages).toContain('/assets/lore/sessions/s02/menajero.jpg')
     expect(beatImages).toContain('/assets/lore/sessions/s02/señora-cabana.png')
     expect(beatImages).toContain('/assets/lore/sessions/s02/coco.png')
+  })
+
+  it('parses Session 3 email quirks: stem-less "- .png", wrapped captions, Gmail [image: ...] tags, and spider entities', () => {
+    const parsed = parseSessionMail({
+      subject: '[Sesion 3][La cueva de las arañas]',
+      body: `From: Ezequiel Leone <ezeleone3312@gmail.com>
+Subject: [Sesion 3][La cueva de las arañas]
+SESION: 3
+TITULO: La cueva de las arañas
+ACCION: nueva
+
+INFORMACION DE LA SESION:
+
+En la cabaña del bosque, *Velyra* enfrentó a la supuesta señora de la casa mientras *Chiflo* hallaba telarañas en la cocina.
+
+El pasaje los condujo a una gran cueva subterránea con cientos de huevos y una *araña gigantesca*.
+
+   - .png: la enorme araña del nido subterráne
+
+El golpe final lo dio *Eternicus*, cargado de presencia y aura.
+
+   - eternicus-aura.jpeg: Eternicus en el momento del golpe final, rodeado
+   de aura
+
+Con la cueva en llamas y el nido de arañas destruido, decidieron prender fuego todo.
+
+IMAGENES:
+
+   - [image: arana-gigante.png]
+   - [image: eternicus-aura.jpeg]`
+    })
+
+    expect(parsed.sessionNumber).toBe(3)
+    expect(parsed.title).toBe('La cueva de las arañas')
+    expect(parsed.paragraphs).toHaveLength(4)
+    expect(parsed.paragraphs.some(p => p.includes('.png'))).toBe(false)
+    expect(parsed.paragraphs.some(p => p === 'de aura')).toBe(false)
+
+    expect(parsed.images).toHaveLength(2)
+    expect(parsed.images[0].fileName).toBe('arana-gigante.png')
+    expect(parsed.images[0].caption).toBe('la enorme araña del nido subterráne')
+    expect(parsed.images[1].fileName).toBe('eternicus-aura.jpeg')
+    expect(parsed.images[1].caption).toBe('Eternicus en el momento del golpe final, rodeado de aura')
+
+    const session = buildChronicleSessionFromMail(parsed, {
+      imageUrlMap: {
+        'arana-gigante.png': '/assets/lore/sessions/s03/arana-gigante.png',
+        'eternicus-aura.jpeg': '/assets/lore/sessions/s03/eternicus-aura.jpeg'
+      }
+    })
+
+    expect(session.id).toBe('sesion-03')
+    expect(session.mood).toBe('abyss')
+    const beatImages = session.beats.map(b => b.image)
+    expect(beatImages).toContain('/assets/lore/sessions/s03/arana-gigante.png')
+    expect(beatImages).toContain('/assets/lore/sessions/s03/eternicus-aura.jpeg')
+
+    const allMentioned = new Set(session.beats.flatMap(b => b.featuredEntityIds))
+    expect(Array.from(allMentioned)).toEqual(
+      expect.arrayContaining(['velyra', 'chiflo', 'eternicus', 'senora-cabana', 'arana-gigante'])
+    )
+  })
+
+  it('resolves Session 3 image aliases and unmatched extension-only typos when IMAGENES section is omitted', () => {
+    const urlMap = {
+      'arana-gigante.png': '/assets/lore/sessions/s03/arana-gigante.png',
+      'eternicus-aura.jpeg': '/assets/lore/sessions/s03/eternicus-aura.jpeg'
+    }
+
+    expect(resolveMailImageUrl('arana-nido.png', urlMap)).toBe('/assets/lore/sessions/s03/arana-gigante.png')
+    expect(resolveMailImageUrl('araña-gigante.jpg', urlMap)).toBe('/assets/lore/sessions/s03/arana-gigante.png')
+    expect(resolveMailImageUrl('eternicus.jpg', urlMap)).toBe('/assets/lore/sessions/s03/eternicus-aura.jpeg')
+    expect(resolveMailImageUrl('.png', urlMap)).toBe('/assets/lore/sessions/s03/arana-gigante.png')
+
+    const parsedWithoutImagesBlock = parseSessionMail({
+      subject: '[Sesion 3][La cueva de las arañas]',
+      body: `SESION: 3
+TITULO: La cueva de las arañas
+ACCION: nueva
+
+INFORMACION DE LA SESION:
+Encontraron una araña gigantesca en la cueva.
+
+   - .png: la enorme araña del nido subterráne
+
+Eternicus dio el golpe final.
+
+   - eternicus-aura.jpeg: Eternicus rodeado de aura`
+    })
+
+    const session = buildChronicleSessionFromMail(parsedWithoutImagesBlock, { imageUrlMap: urlMap })
+    const beatImages = session.beats.map(b => b.image)
+    expect(beatImages).toContain('/assets/lore/sessions/s03/arana-gigante.png')
+    expect(beatImages).toContain('/assets/lore/sessions/s03/eternicus-aura.jpeg')
   })
 })

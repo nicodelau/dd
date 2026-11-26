@@ -25,23 +25,23 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     deityOrPatron: 'Dios de la Muerte',
     signaturePowers: ['Magia Láctea', 'Aprendiz de Sangre Negra', 'Invocación "odacobin anseb"', 'Vínculo con Loan'],
     quote: 'odacobin anseb',
-    shortSummary: 'Tiefling subordinado del Dios de la Muerte que domina el poder de la leche mientras estudia la sangre negra, acompañado por el espíritu de un niño llamado Loan.',
+    shortSummary: 'Tiefling subordinado del Dios de la Muerte que domina el poder de la leche mientras estudia la sangre negra, acompañado por el espíritu de un niño llamado Loan; derrotó a la falsa señora de la cabaña.',
     fullStory: [
       'Velyra Willson es un mago lácteo tiefling ligado al Dios de la Muerte, de quien guarda —junto a Sieghart— las palabras prohibidas de invocación: "odacobin anseb". De mirada cansada y presencia sombría, lleva colgado un medallón naranja brillante donde habita Loan, un espíritu infantil que lo acompaña en su camino.',
-      'Reclutado en los orígenes de El Equipo Creativo para hacer los trabajos sucios del Reino de Pilotes, formó una dupla infame con el gnomo Chiflo: juntos estafaron para quedarse con el "Travesti Rabioso" usando oro robado de vuelta y un contrato falso sobre Eternicus, y reconstruyeron en su sótano una réplica exacta de la Sala de Invocación para ofrecer sacrificios al Dios de la Muerte.',
-      'Durante la travesía hacia las montañas heladas del Reino Enano olvidó junto a Chiflo a la elfa de la Isla del H dentro de un barril de arroz. Sin embargo, en la ciudad enana conoció a Marnie, una mesera pelirroja de barba trenzada que se convertiría en su novia.'
+      'Reclutado en los orígenes de El Equipo Creativo para hacer los trabajos sucios del Reino de Pilotes, combatió bajo Lafe contra los zombies y el alquimista Mirno y sobrevivió a la sangrienta audiencia ante el Rey Bennardi antes de sumarse a la rebelión.',
+      'En el bosque del este formó dupla improvisada con Chiflo para saquear la cabaña del claro (Sesión 2). Cuando la supuesta señora se acercó a su entrepierna en la cama, Velyra sintió un peligro repentino y le dio un rodillazo instintivo que reveló su forma de gran araña monstruosa: la derrotó combinando fuerza física y magia láctea, abriéndole un gran agujero en el pecho, y antes de dejar la cueva en llamas la descuartizó y guardó sus partes (Sesión 3).'
     ],
     highlights: [
       'Domina la Magia Láctea y está aprendiendo el poder de la Sangre Negra.',
       'Conoce la invocación secreta del Dios de la Muerte ("odacobin anseb").',
-      'Co-propietario del Travesti Rabioso y su Sala de Invocación subterránea.',
-      'Novio de Marnie, enana del Reino Enano.'
+      'Derrotó a la araña monstruosa de la cabaña con fuerza física y magia láctea (Sesión 3).',
+      'Descuartizó a la araña que había sido la señora y guardó sus partes antes de retirarse.'
     ],
     relations: [
       { targetId: 'dios-de-la-muerte', label: 'Subordinado' },
       { targetId: 'sieghart', label: 'Hermano de culto' },
-      { targetId: 'chiflo', label: 'Socio del Travesti Rabioso' },
-      { targetId: 'marnie', label: 'Novia' }
+      { targetId: 'chiflo', label: 'Cómplice en la cabaña del bosque' },
+      { targetId: 'senora-cabana', label: 'La derrotó y guardó sus partes' }
     ],
     characterSheetMatch: 'velyra'
   },
@@ -66,18 +66,18 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     fullStory: [
       'Antes de ser hueso y ceniza, Sieghart era un semi-elfo que vivía en una aldea apartada junto a sus padres y su hermana, dedicados a la magia curativa. Un día, su mejor amigo —el hijo del jefe del pueblo— cayó gravemente enfermo y la aldea obligó a su familia a salvarlo. Cuando el joven murió pese a sus esfuerzos, la furia se desató: una noche los atraparon y los fueron quemando vivos uno por uno.',
       'Cuando llegó su turno, Sieghart rezó con desesperación al dios Maro, pero el silencio fue absoluto. Entonces recordó un pasaje de un libro prohibido de su padre y lo pronunció justo al ser arrojado al fuego. Mientras su carne se derretía, la tierra tembló y legiones de esqueletos brotaron del suelo masacrando a toda la aldea.',
-      'Al despertar era ya un esqueleto solitario vagando por el bosque. Hoy sirve al Dios de la Muerte con un dominio aterrador sobre los huesos —invocando cuervos esqueléticos, ratas y hasta un clon de sí mismo— y fue clave junto a Pyra para convencer a Borin de infiltrarse contra Arlot.'
+      'Al despertar era ya un esqueleto solitario vagando por el bosque. Hoy sirve al Dios de la Muerte con un dominio aterrador sobre los huesos —invocando cuervos esqueléticos, ratas y hasta un clon de sí mismo—. Se unió a El Equipo Creativo desde el Gigante Dormido, arrastró a Carlitos del cuello en El Travesti Rabioso para sacarle información sobre Lafe y combatió junto al grupo desde las prisiones de Mirno hasta la cueva de las arañas.'
     ],
     highlights: [
       'Sobrevivió a la hoguera renaciendo como no-muerto tras recitar el libro prohibido.',
       'Sus invocaciones incluyen cuervos de hueso, ratas esqueléticas y un clon propio.',
-      'Comparte con Velyra el secreto de "odacobin anseb".'
+      'Comparte con Velyra el secreto de "odacobin anseb".',
+      'Arrastró a Carlitos dentro de la clausurada taberna El Travesti Rabioso en la Sesión 1.'
     ],
     relations: [
       { targetId: 'dios-de-la-muerte', label: 'Subordinado' },
       { targetId: 'velyra', label: 'Hermano de culto' },
-      { targetId: 'borin', label: 'Lo convenció contra Arlot' },
-      { targetId: 'pyra', label: 'Aliada en WinterFlame' }
+      { targetId: 'carlitos', label: 'Lo interrogó a la fuerza en Lafe' }
     ],
     characterSheetMatch: 'sieghart'
   },
@@ -96,24 +96,23 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     secondaryHex: '#fef3c7',
     mood: 'prologue',
     deityOrPatron: 'Iglesia del Dios Maro',
-    signaturePowers: ['Rezos Sagrados de Maro', 'Escudo y Mazo de Leo', 'Bendición anti-Grutas'],
+    signaturePowers: ['Rezos Sagrados de Maro', 'Escudo y Mazo de Paladín', 'Lengua Dracónica'],
     shortSummary: 'Joven nacido del dragón que rechazó el imperio comercial de su padre para vestir la armadura de la Iglesia de Maro y recorrer el mundo.',
     fullStory: [
       'Timor es un joven dracónido llegado desde tierras lejanas. Hijo de un poderoso y adinerado comerciante que transporta mercaderías por todo el mundo, rompió relaciones con su padre por no tener aptitud ni interés en el negocio familiar.',
       'En busca de un propósito propio, ingresó como paladín a la Iglesia del Dios Maro —la deidad "buena" contrapuesta al Dios de la Muerte—, lo que le abrió las puertas del mundo. Al llegar a Pilotes, fue recibido por su amigo Faendal, quien lo condujo a la taberna "Gigante Dormido" de Pablo.',
-      'Equipado con armas de LuckRa y una armadura y mazo forjados por el legendario herrero Leo, su fe en Maro resultó decisiva: la bendición de un seguidor de Maro era requisito indispensable para vulnerar a los casi invencibles Grutas.'
+      'En la Sesión 1 descendió con el grupo a las cárceles subterráneas bajo Lafe contra Mirno. Durante la Sesión 2 fue convocado por un mensajero de la Iglesia de Maro antes de la audiencia con Bennardi, y ya en el bosque del este resultó clave al descubrir que el Coco hablaba dracónico, mediando el diálogo que selló la paz con el Rey Pacheco antes de bajar con el resto a la cueva de las arañas.'
     ],
     highlights: [
       'Paladín de la Iglesia de Maro, contrapeso moral entre dos siervos de la Muerte.',
       'Llegó a Pilotes guiado por su amigo Faendal hacia el "Gigante Dormido".',
       'En la Sesión 2 fue convocado por un mensajero de la Iglesia de Maro y luego negoció en dracónico con el Coco.',
-      'Armadura y mazo forjados por Leo; armas forjadas por LuckRa.'
+      'Participó en la expedición subterránea y el combate en la cueva de las arañas (Sesión 3).'
     ],
     relations: [
       { targetId: 'pablo', label: 'Anfitrión en el Gigante Dormido' },
-      { targetId: 'leo', label: 'Forjó su armadura y mazo' },
-      { targetId: 'luckra', label: 'Herrero aliado' },
-      { targetId: 'grutas', label: 'Su fe en Maro los vulnera' }
+      { targetId: 'el-coco', label: 'Dialogó con él en dracónico' },
+      { targetId: 'rey-pacheco', label: 'Mediador de la alianza rebelde' }
     ],
     characterSheetMatch: 'timor'
   },
@@ -132,26 +131,24 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     secondaryHex: '#c4b5fd',
     mood: 'tavern',
     deityOrPatron: 'Pacto con Milo (alma del asesino de sus padres)',
-    signaturePowers: ['Doble filo aserrado', 'Pacto con Milo', 'Agilidad y resistencia', 'Campeón a puño limpio'],
+    signaturePowers: ['Doble filo aserrado', 'Pacto con Milo', 'Agilidad y resistencia', 'Código moral estricto'],
     shortSummary: 'Joven ex-campesino forjado como mercenario tras la muerte de sus padres; se rige por un código moral estricto, combate en pacto con Milo —el alma perdonada del asesino de su familia— y lucha hoy por el triunfo de la rebelión.',
     fullStory: [
       'Olivar es un joven de físico resistente y ágil, moldeado primero por el trabajo duro en el campo y luego por el combate. No es una persona naturalmente sociable ni acostumbrada a las sutilezas del trato con la gente, pero hace un esfuerzo constante por adaptarse y mejorar en ese aspecto. Se rige por un código moral estricto: siempre intenta hacer lo que considera correcto, incluso cuando eso implica tomar decisiones difíciles o asumir costos personales altos.',
-      'Su historia comenzó lejos de las armas, dedicado por completo a la vida en el campo. Todo cambió cuando un asesino irrumpió en su hogar, mató a sus padres y murió en el intento de acabar también con él. Tras perderlo todo, se vio obligado a reinventarse para sobrevivir: aprovechando su resistencia y agilidad empezó a tomar trabajos como mercenario, ganando destreza con la espada y curtiéndose en el oficio hasta convencer a los contactos necesarios para incorporarse al grupo especial que estaba formando el rey.',
-      'Como parte particular de su camino, mantiene una especie de pacto con Milo, el alma del asesino de sus padres: tras haberlo perdonado, Olivar acepta y aprovecha su ayuda durante las aventuras. Su temple también quedó probado al vencer a puño limpio a Leo —considerado el mejor herrero de todos— para mejorar sus armas (sumadas a las piezas de armadura forjadas por LuckRa), y en su cercanía con el capitán Pablo y su sobrina Erika, en quien dejó una confianza única tras consolarla.',
-      'A lo largo de estos últimos meses su perspectiva fue cambiando hasta encontrar una causa propia en la rebelión, objetivo en el que hoy está enfocado para que tenga éxito. A pesar de su pasado y de los conflictos que enfrenta, su meta a futuro es sencilla: disfrutar de una ciudad viva y próspera, y seguir viajando para conocer el mundo.'
+      'Su historia comenzó lejos de las armas, dedicado por completo a la vida en el campo. Todo cambió cuando un asesino irrumpió en su hogar, mató a sus padres y murió en el intento de acabar también con él. Tras perderlo todo, se vio obligado a reinventarse para sobrevivir: aprovechando su resistencia y agilidad empezó a tomar trabajos como mercenario, ganando destreza con la espada y curtiéndose en el oficio hasta recalar en el Gigante Dormido y sumarse a El Equipo Creativo.',
+      'Como parte particular de su camino, mantiene una especie de pacto con Milo, el alma del asesino de sus padres: tras haberlo perdonado, Olivar acepta y aprovecha su ayuda durante las aventuras. En la Sesión 1 sacrificó todas sus monedas de plata para comprarle las medias a Carlitos y destrabar la investigación en Lafe; tras la brutal ejecución de Tommy en el castillo de Bennardi, encontró en la rebelión una causa propia y acompañó la campaña en el bosque del este hasta la cueva de las arañas.',
+      'A pesar de su pasado y de los conflictos que enfrenta, su meta a futuro es sencilla: disfrutar de una ciudad viva y próspera, y seguir viajando para conocer el mundo.'
     ],
     highlights: [
       'Ex-campesino reconvertido en mercenario tras el asesinato de sus padres; físico resistente, ágil y código moral estricto.',
       'Mantiene un pacto con Milo, el alma del asesino de sus padres, a quien perdonó y cuya ayuda aprovecha en sus aventuras.',
       'Enfocado hoy en que la rebelión triunfe, con el deseo futuro de ver una ciudad viva y próspera y seguir conociendo el mundo.',
-      'En la Sesión 1 asumió el costo entregando todas sus monedas de plata para pagarle las medias a Carlitos y destrabar la pista.',
-      'Derrotó a Leo en un duelo a puño limpio y fue el principal sostén emocional de Erika tras la caída de Pablo.'
+      'En la Sesión 1 asumió el costo entregando todas sus monedas de plata para pagarle las medias a Carlitos y destrabar la pista.'
     ],
     relations: [
-      { targetId: 'pablo', label: 'Gran amigo fallecido' },
-      { targetId: 'erika', label: 'Confidente más cercano' },
-      { targetId: 'leo', label: 'Vencido a puño limpio' },
-      { targetId: 'luckra', label: 'Forjó parte de su armadura' }
+      { targetId: 'pablo', label: 'Anfitrión y líder rebelde' },
+      { targetId: 'princesa-bennardi', label: 'Aliada en la rebelión' },
+      { targetId: 'carlitos', label: 'Le vació los bolsillos por unas medias' }
     ],
     characterSheetMatch: 'olivar'
   },
@@ -170,25 +167,24 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     accentHex: '#d97706',
     secondaryHex: '#fde68a',
     mood: 'tavern',
-    signaturePowers: ['Pistolas de LuckRa', 'Armas blancas de alcance', 'Robo y Falsificación'],
-    quote: 'Primero pagamos en oro... después me lo llevo de vuelta.',
-    shortSummary: 'Gnomo cervecero, putañero y buscado bajo el apodo "Malaspulgas"; domina armas de fuego, engaños y robos imposibles.',
+    signaturePowers: ['Pistolas y armas blancas', 'Robo y sigilo', 'Labia callejera'],
+    shortSummary: 'Gnomo cervecero, putañero y buscado bajo el apodo "Malaspulgas"; domina armas de fuego, robos y labia rápida, y descubrió en Lafe que tiene un hijo desaparecido llamado Lucas.',
     fullStory: [
-      'Con su propio cartel de "WANTED — MALASPULGAS" colgado a sus espaldas mientras brinda con cerveza, Chiflo es la encarnación del caos callejero dentro de El Equipo Creativo. Borracho, putañero y dueño de una lengua rápida, pelea combinando armas blancas de alcance con pistolas forjadas a medida por LuckRa.',
+      'Con su propio cartel de "WANTED — MALASPULGAS" colgado a sus espaldas mientras brinda con cerveza, Chiflo es la encarnación del caos callejero dentro de El Equipo Creativo. Borracho, putañero y dueño de una lengua rápida, pelea combinando armas blancas de alcance con pistolas.',
       'Llegó al "Gigante Dormido" casi por casualidad, pero en la primera sesión su pasado en Lafe salió a la luz de golpe: primero reconoció a su viejo compañero de tragos Carlitos dentro de la clausurada taberna "El Travesti Rabioso", y luego una mujer de Lafe con quien había tenido una relación años atrás le reveló que tienen un hijo adolescente llamado Lucas, desaparecido entre las víctimas del alquimista Mirno.',
-      'Más adelante, junto a Velyra, ejecutó la estafa para comprar definitivamente el "Travesti Rabioso" (robando de vuelta el oro pagado y entregando un contrato falso sobre el manejo de Eternicus en el Coliseo de Pilotes) y construyó debajo su propia Sala de Invocación.'
+      'En la Sesión 2 pagó caro la delación de Carlitos perdiendo un dedo ante el Rey Bennardi, aunque luego resultó clave para sellar la paz entre el Rey Pacheco y el Coco prometiéndole una corona real. De vuelta en la cabaña del bosque (Sesión 3), solo encontró vestidos verdes idénticos y un rincón de telarañas en la cocina antes de descubrir junto a Velyra el pasaje subterráneo hacia el nido de las arañas.'
     ],
     highlights: [
       'Buscado en carteles como "Malaspulgas".',
       'Descubrió en la Sesión 1 que tiene un hijo adolescente llamado Lucas, desaparecido en Lafe.',
       'Perdió un dedo en la sala del trono del Rey Bennardi (Sesión 2) y selló la paz entre el Rey Pacheco y el Coco.',
-      'Empuña pistolas forjadas especialmente por LuckRa.',
-      'Co-autor de la estafa del Travesti Rabioso junto a Velyra.'
+      'Halló los vestidos verdes idénticos y las telarañas que ocultaban el pasaje bajo la cocina de la cabaña (Sesión 3).'
     ],
     relations: [
-      { targetId: 'velyra', label: 'Socio de fechorías' },
-      { targetId: 'luckra', label: 'Forjó sus pistolas' },
-      { targetId: 'eternicus', label: 'Usó su contrato falso del Coliseo' }
+      { targetId: 'velyra', label: 'Cómplice en la cabaña del bosque' },
+      { targetId: 'carlitos', label: 'Viejo conocido que lo delató' },
+      { targetId: 'rey-pacheco', label: 'Le prometió fabricar una corona real' },
+      { targetId: 'rey-bennardi', label: 'Le mandó cortar un dedo' }
     ],
     characterSheetMatch: 'chiflo'
   },
@@ -201,61 +197,60 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     race: 'Humana (Linaje WinterFlame)',
     roleClass: 'Hechicera Elemental',
     status: 'active',
-    statusLabel: 'Activa',
+    statusLabel: 'En las Montañas Nevadas',
     image: '/assets/lore/24_pyra_winterflame.webp',
     accentHex: '#f97316',
     secondaryHex: '#38bdf8',
     mood: 'frost',
-    signaturePowers: ['Fuego y Hielo ancestral', 'Entrenando Rayo y Agua', 'Golpe final anti-Grutas'],
+    signaturePowers: ['Fuego y Hielo ancestral', 'Entrenando Rayo y Agua', 'Linaje WinterFlame'],
     quote: 'Sobreviví en la nieve para volver por la cabeza de Arlot.',
-    shortSummary: 'Única heredera legítima del clan WinterFlame; escapó a los 15 años de una condena injusta tramada por su tío Arlot y se unió al grupo para consumar su venganza.',
+    shortSummary: 'Única heredera legítima del clan WinterFlame; escapó a los 15 años de una condena injusta tramada por su tío Arlot y sobrevive en las montañas nevadas perfeccionando su magia elemental.',
     fullStory: [
-      'Pyra es la única heredera del Clan WinterFlame, la rama principal nacida de la unión entre los Winter (hielo) y los Flame (fuego). Cuando su ciudad se fracturó entre ambos bandos, solo la línea WinterFlame conservó el poder capaz de derrotar a los Grutas.',
-      'A los 15 años presenció en primera persona cómo su tío Arlot asesinaba a su padre para absorber sus poderes. Arlot la inculpó ante el pueblo; siendo solo una niña, todos le creyeron a él y la condenaron a pena de muerte. Pyra logró escapar antes de la ejecución y sobrevivió sola en las montañas nevadas hasta cruzarse con El Equipo Creativo.',
-      'Emocional, bromista y voraz por aprender —llegando a descubrir que también puede canalizar rayo y agua—, lideró el asalto al castillo de Arlot junto a Borin y el grupo, cobrándose venganza al matarlo. Luego dejó atrás su pasado convenciendo a Borin de acompañarlos en nuevas aventuras.'
+      'Pyra es la única heredera del Clan WinterFlame, la rama principal nacida de la unión entre los Winter (hielo) y los Flame (fuego). Cuando su ciudad se fracturó entre ambos bandos, solo la línea WinterFlame conservó el poder capaz de enfrentar a los Grutas.',
+      'A los 15 años presenció en primera persona cómo su tío Arlot asesinaba a su padre para absorber sus poderes. Arlot la inculpó ante el pueblo; siendo solo una niña, todos le creyeron a él y la condenaron a pena de muerte. Pyra logró escapar antes de la ejecución y sobrevivió sola en las montañas nevadas.',
+      'Emocional, bromista y voraz por aprender —llegando a descubrir que también puede canalizar rayo y agua—, aguarda su momento para ajustar cuentas con su tío usurpador.'
     ],
     highlights: [
       'Única heredera del poder ancestral WinterFlame (Hielo y Fuego).',
       'Está entrenando el dominio de dos elementos nuevos: Rayo y Agua.',
-      'Vengó a su padre matando a su tío Arlot en la Aldea WinterFlame.',
-      'Estrecha amistad con Borin, a quien convenció de salir de aventura.'
+      'Sobrevivió sola en las montañas nevadas tras escapar de la condena impuesta por su tío Arlot.'
     ],
     relations: [
-      { targetId: 'arlot', label: 'Tío traidor · Venganza consumada' },
-      { targetId: 'borin', label: 'Gran amigo y aliado' },
-      { targetId: 'grutas', label: 'Su magia es clave para matarlos' },
-      { targetId: 'sieghart', label: 'Aliado en la infiltración' }
+      { targetId: 'arlot', label: 'Tío traidor · Usurpador de WinterFlame' },
+      { targetId: 'grutas', label: 'Su linaje mágico es clave contra ellos' }
     ],
     characterSheetMatch: 'pyra'
   },
   {
     id: 'eternicus',
     name: 'Eternicus Quispe',
-    title: 'El Incendiario de las Deudas de Pilotes',
+    title: 'Guerrero de la Armadura Abisal',
     group: 'party',
     isPartyMember: true,
     race: 'Aparentemente Humano',
     roleClass: 'Guerrero de Armadura Abisal',
-    status: 'imprisoned',
-    statusLabel: 'Preso en Pilotes',
+    status: 'active',
+    statusLabel: 'Activo',
     image: '/assets/lore/05_eternicus.webp',
     accentHex: '#7c3aed',
     secondaryHex: '#c084fc',
     mood: 'abyss',
-    signaturePowers: ['Espadón púrpura', 'Combate en el Coliseo', 'Colapso macroeconómico'],
-    shortSummary: 'Enigmático caballero de armadura negra y violeta que peleó en el Coliseo de Pilotes y terminó preso por prender fuego todas las deudas del reino.',
+    signaturePowers: ['Espadón púrpura', 'Armadura Abisal', 'Presencia y Aura Violeta'],
+    shortSummary: 'Enigmático caballero cubierto por una armadura negra surcada por venas violetas; combate junto a El Equipo Creativo desde el Gigante Dormido y asestó el golpe final a la araña gigante del nido subterráneo.',
     fullStory: [
-      'Oculto de pies a cabeza tras una imponente armadura negra surcada por venas de energía violeta, Eternicus Quispe —aparentemente humano bajo el yelmo— fue uno de los pilares combativos iniciales de El Equipo Creativo y luchador en el Coliseo de Pilotes.',
-      'Su nombre quedó inmortalizado tanto en el contrato falso que Chiflo y Velyra usaron para comprar el "Travesti Rabioso" como en el mayor golpe financiero de la historia de la ciudad: Eternicus prendió fuego todos los registros de deudas del Reino de Pilotes, arruinando por completo la economía y terminando tras las rejas.'
+      'Oculto de pies a cabeza tras una imponente armadura negra surcada por venas de energía violeta, Eternicus Quispe —aparentemente humano bajo el yelmo— es uno de los pilares combativos de El Equipo Creativo desde la reunión inicial en la taberna del Gigante Dormido.',
+      'Combatió junto al grupo en las cárceles subterráneas de Lafe contra los zombies y el alquimista Mirno (Sesión 1), sobrevivió a la brutal audiencia del Rey Bennardi y marchó con sus compañeros al bosque del este y al fuerte del Rey Pacheco (Sesión 2).',
+      'En la Sesión 3 descendió por la trampilla bajo la cabaña hasta la gran cueva plagada de huevos y, tras un combate feroz contra la araña gigantesca, asestó el golpe final en un momento imponente, cargado de presencia y aura, asegurando la victoria del grupo.'
     ],
     highlights: [
-      'Incendió todos los registros de deudas de Pilotes y quebró su economía.',
-      'Actualmente se encuentra preso.',
-      'Combatió en el Coliseo de Pilotes.'
+      'Miembro original de El Equipo Creativo desde la reunión en el Gigante Dormido (Sesión 1).',
+      'Combatió contra los zombies y el alquimista Mirno bajo Lafe y marchó al bosque del este.',
+      'Asestó el golpe final a la araña gigantesca del nido subterráneo, rodeado de aura (Sesión 3).'
     ],
     relations: [
-      { targetId: 'chiflo', label: 'Falsificó su contrato del Coliseo' },
-      { targetId: 'rey-bennardi', label: 'Arruinó las arcas de su reino' }
+      { targetId: 'arana-gigante', label: 'Le asestó el golpe final' },
+      { targetId: 'pablo', label: 'Reclutado en el Gigante Dormido' },
+      { targetId: 'rey-bennardi', label: 'Enemigo de la rebelión' }
     ],
     characterSheetMatch: 'eternicus'
   },
@@ -301,28 +296,27 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     group: 'rebellion',
     race: 'Humano',
     roleClass: 'Capitán de Navío · Tabernero',
-    status: 'fallen',
-    statusLabel: 'Caído en el Reino Enano',
+    status: 'active',
+    statusLabel: 'Activo · Pilotes',
     image: '/assets/lore/15_pablo.webp',
     accentHex: '#d97706',
     mood: 'tavern',
-    shortSummary: 'Dueño de la taberna "Gigante Dormido", hábil capitán de navío y líder práctico de la rebelión contra Bennardi. Murió luchando contra los Grutas y tiene una estatua en el Reino Enano.',
+    shortSummary: 'Dueño de la taberna "Gigante Dormido", hábil capitán de navío y líder práctico de la rebelión clandestina contra el Rey Bennardi.',
     fullStory: [
-      'Dueño de la taberna "Gigante Dormido" —el primer refugio de El Equipo Creativo— y un capitán de navío extraordinariamente habilidoso, Pablo fue quien recibió a Timor por recomendación de Faendal y quien transmitió al grupo su primera misión en nombre de la corona.',
-      'En secreto, Pablo era prácticamente el Jefe de la Rebelión contra la tiranía del Rey Bennardi: tenía la última palabra a la hora de actuar, liderando el movimiento junto a su gran amiga la Princesa Bennardi y el Archimago. Además, junto a su hermana crio a su sobrina Erika después de que el padre de ella la abandonara.',
-      'Durante el viaje hacia el Reino Enano, cuando el barco se averió, Pablo se quedó reparándolo mientras el grupo exploraba. Terminó cayendo heroicamente asesinado por un Gruta en el Reino Enano, donde los enanos le erigieron una estatua en gratitud eterna.'
+      'Dueño de la taberna "Gigante Dormido" —el primer refugio de El Equipo Creativo, ubicado entre Palermo y Opus— y un capitán de navío extraordinariamente habilidoso, Pablo fue quien recibió a Timor por recomendación de Faendal y quien transmitió al grupo su primera misión en nombre de la corona.',
+      'En secreto, Pablo es prácticamente el Jefe de la Rebelión contra la tiranía del Rey Bennardi: tiene la última palabra a la hora de actuar, liderando el movimiento junto a su gran amiga la Princesa Bennardi y el Archimago. Además, junto a su hermana crio a su sobrina Erika después de que el padre de ella la abandonara.',
+      'En la Sesión 2 acompañó a los aventureros en la carreta número 15 hasta el castillo real y, tras la brutal ejecución de Tommy, respaldó junto a la Princesa la incorporación oficial de El Equipo Creativo a la rebelión.'
     ],
     highlights: [
       'Dueño de la taberna "Gigante Dormido" y Jefe de la Rebelión.',
       'Tío y figura paterna de Erika.',
-      'Tiene una estatua homenaje en el Reino Enano por su ayuda contra los Grutas.'
+      'Reunió a El Equipo Creativo en la Sesión 1 y los sumó a la rebelión tras la muerte de Tommy (Sesión 2).'
     ],
     relations: [
       { targetId: 'princesa-bennardi', label: 'Amiga y co-líder rebelde' },
       { targetId: 'archimago', label: 'Co-líder de la rebelión' },
-      { targetId: 'erika', label: 'Sobrina y heredera' },
-      { targetId: 'olivar', label: 'Gran amigo' },
-      { targetId: 'grutas', label: 'Un Gruta lo mató' }
+      { targetId: 'erika', label: 'Sobrina' },
+      { targetId: 'olivar', label: 'Aliado de confianza' }
     ]
   },
   {
@@ -394,46 +388,40 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     image: '/assets/lore/16_lasuli_grembal.webp',
     accentHex: '#f97316',
     mood: 'tavern',
-    shortSummary: 'El empresario más exitoso de Pilotes —y quizás del continente—, innovador de artefactos comerciales impulsados por fuego y futuro aliado de la rebelión.',
+    shortSummary: 'El empresario más exitoso de Pilotes —y quizás del continente—, innovador de artefactos comerciales impulsados por fuego que comercializa con distintos reinos.',
     fullStory: [
-      'Humano de alrededor de cincuenta años, Lazuli Grenval es el magnate más exitoso de Pilotes y posiblemente de todo el continente. Canaliza su dominio del fuego para fabricar innovaciones comerciales y domésticas: hornos, balanzas comerciales reguladas por llama y velas de duraciones calibradas que vende a todos los reinos, incluidos los enanos.',
-      'Cuando un barco cargado de su mercadería dejó de llegar al Puerto de Pilotes, pidió ayuda a El Equipo Creativo para investigar —encargo que el grupo aprovechó además como coartada perfecta tras haber perpetrado un ataque terrorista al Puesto de Avanzada Oeste de Pilotes. En el futuro, Lazuli se sumaría junto al equipo a la rebelión.'
+      'Humano de alrededor de cincuenta años, Lazuli Grenval es el magnate más exitoso de Pilotes y posiblemente de todo el continente. Canaliza su dominio del fuego para fabricar innovaciones comerciales y domésticas: hornos, balanzas comerciales reguladas por llama y velas de duraciones calibradas que vende a todos los reinos, incluidos los enanos.'
     ],
     highlights: [
       'Magnate continental de artefactos mágicos de fuego.',
-      'Su encargo del barco desaparecido llevó al equipo rumbo al Reino Enano.',
-      'Futuro aliado de la rebelión junto a El Equipo Creativo.'
+      'Comercia con distintos reinos, incluido el Reino Enano.'
     ],
     relations: [
-      { targetId: 'rey-milei', label: 'Comercia con el Reino Enano' },
-      { targetId: 'princesa-bennardi', label: 'Futuro aliado rebelde' }
+      { targetId: 'rey-milei', label: 'Comercia con el Reino Enano' }
     ]
   },
   {
     id: 'erika',
     name: 'Erika',
-    title: 'Heredera del Gigante Dormido',
+    title: 'Sobrina del Capitán Pablo',
     group: 'rebellion',
     race: 'Humana',
-    roleClass: 'Tabernera',
+    roleClass: 'Entorno del Gigante Dormido',
     status: 'active',
     statusLabel: 'Activa en Pilotes',
     image: '/assets/lore/29_sobrina_de_pablo.webp',
     accentHex: '#fbbf24',
     mood: 'tavern',
-    shortSummary: 'Sobrina de Pablo que asumió el mando del "Gigante Dormido" llevando el collar de brújula de su tío; recela de la rebelión y confía sobre todo en Olivar.',
+    shortSummary: 'Sobrina de Pablo, criada en Pilotes por su madre y su tío; ruda por fuera pero profundamente leal y protectora con su familia.',
     fullStory: [
-      'Ruda por fuera pero profundamente vulnerable cuando se trata de su familia, Erika creció al cuidado de su madre y de su tío Pablo luego de que su padre la abandonara. Tras la muerte de Pablo en el Reino Enano, se hizo cargo de la taberna "Gigante Dormido" llevando colgada al cuello la brújula de su tío.',
-      'No está del todo de acuerdo con la rebelión contra el Rey Bennardi, pues siente que esa causa le arrebató a su tío. Con quien mantiene mejor relación dentro del grupo es con Olivar, quien también era muy cercano a Pablo, fue el primero en consolarla y es el único que ella siente capaz de entenderla.'
+      'Ruda por fuera pero profundamente sensible cuando se trata de su familia, Erika creció en Pilotes al cuidado de su madre y de su tío Pablo luego de que su padre la abandonara.'
     ],
     highlights: [
-      'Actual encargada de la taberna "Gigante Dormido".',
-      'Guarda recelo hacia la rebelión por la pérdida de Pablo.',
-      'Su vínculo más fuerte es con Olivar.'
+      'Sobrina de Pablo, dueño del "Gigante Dormido".',
+      'Criada en Pilotes por su madre y su tío.'
     ],
     relations: [
-      { targetId: 'pablo', label: 'Tío y figura paterna' },
-      { targetId: 'olivar', label: 'Único confidente en la party' }
+      { targetId: 'pablo', label: 'Tío y figura paterna' }
     ]
   },
   {
@@ -442,24 +430,20 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     title: 'La Niña Orca del Puerto',
     group: 'ally',
     race: 'Orca (niña)',
-    roleClass: 'Huérfana bajo el cuidado de Maro',
+    roleClass: 'Habitante del Puerto',
     status: 'active',
-    statusLabel: 'Viva · Orfanato de Maro',
+    statusLabel: 'Puerto de Pilotes',
     image: '/assets/lore/07_ugula.webp',
     accentHex: '#4ade80',
     mood: 'abyss',
-    shortSummary: 'Niña orca que pidió auxilio para rescatar a su madre en el Deck 2 del Puerto de Pilotes; tras la explosión del rescate, hoy vive a salvo en el orfanato de la Iglesia de Maro.',
+    shortSummary: 'Pequeña niña orca que vive junto a su madre en los callejones húmedos cercanos a los muelles del Puerto de Pilotes.',
     fullStory: [
-      'Bajo la lluvia de los callejones de Pilotes, la pequeña orca Ulga acudió al grupo pidiendo ayuda desesperada por los problemas en el puerto y el cautiverio de su madre en el Deck 2 (de los 5 decks del Puerto de Pilotes).',
-      'El Equipo Creativo "falló con éxito" haciendo volar el lugar entero junto con la madre de Ulga. A diferencia de la elfa de la Isla del H que murió olvidada en un barril de arroz, Ulga sobrevivió y hoy vive resguardada en el Orfanato de la Iglesia del Dios Maro.'
+      'Entre la lluvia y el bullicio de los callejones bajos cercanos a los cinco decks del Puerto de Pilotes vive la pequeña orca Ulga, acostumbrada a sobrevivir en una de las zonas más duras de la ciudad.'
     ],
     highlights: [
-      'Sobrevivió a la tragedia del Deck 2 del Puerto de Pilotes.',
-      'Actualmente vive en el Orfanato de la Iglesia del Dios Maro.'
+      'Niña orca oriunda del Puerto de Pilotes.'
     ],
-    relations: [
-      { targetId: 'timor', label: 'Resguardada por su Iglesia (Maro)' }
-    ]
+    relations: []
   },
   {
     id: 'luckra',
@@ -473,21 +457,16 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     image: '/assets/lore/09_luckra.webp',
     accentHex: '#ea580c',
     mood: 'tavern',
-    shortSummary: 'Herrero brillantísimo que forjó las pistolas de Chiflo, piezas de Olivar y armas de Timor; ayuda al grupo a recuperar la Espada Arcoíris que escondió su padre, Cacho Hagrim.',
+    shortSummary: 'Brillantísimo maestro herrero enano e hijo del fallecido Cacho Hagrim, antiguo herrero personal del Rey Treglia y guardián del secreto de la Espada Arcoíris.',
     fullStory: [
-      'Herrero enano de sonrisa franca y talento excepcional, LuckRa ha sido el armero de confianza de El Equipo Creativo: forjó las pistolas de Chiflo, partes de la armadura de Olivar y armas para Timor.',
-      'Su historia guarda uno de los mayores secretos del reino: su fallecido padre, Cacho Hagrim, era el herrero personal y gran amigo del Rey Treglia (el monarca anterior, caído en la Gran Guerra portando la Espada Arcoíris). Por motivos aún misteriosos, Cacho tomó la espada tras la guerra, huyó de Pilotes y la escondió en el remoto pueblo de Puente Gris. Hoy LuckRa colabora con el grupo para hallarla.'
+      'Herrero enano de sonrisa franca y talento excepcional, LuckRa es reconocido por la precisión de sus armas y piezas de forja.',
+      'Su historia guarda uno de los mayores secretos del reino: su fallecido padre, Cacho Hagrim, era el herrero personal y gran amigo del Rey Treglia (el monarca anterior, caído en la Gran Guerra portando la Espada Arcoíris). Por motivos aún misteriosos, Cacho tomó la espada tras la guerra, huyó de Pilotes y la escondió en el remoto pueblo de Puente Gris.'
     ],
     highlights: [
       'Hijo de Cacho Hagrim, amigo y herrero del difunto Rey Treglia.',
-      'Forjó las pistolas de Chiflo, armadura de Olivar y armas de Timor.',
-      'Guía al grupo tras la pista de la Espada Arcoíris en Puente Gris.'
+      'Reconocido maestro armero enano.'
     ],
-    relations: [
-      { targetId: 'chiflo', label: 'Forjó sus pistolas' },
-      { targetId: 'olivar', label: 'Forjó partes de su armadura' },
-      { targetId: 'timor', label: 'Forjó sus armas' }
-    ]
+    relations: []
   },
   {
     id: 'leo',
@@ -501,19 +480,14 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     image: '/assets/lore/25_leo.webp',
     accentHex: '#f59e0b',
     mood: 'tavern',
-    shortSummary: 'Considerado el mejor herrero que existe; perdió un duelo a puño limpio contra Olivar y equipó tanto a Olivar como a Timor con obras maestras.',
+    shortSummary: 'Semi-elfo considerado sin discusión el mejor herrero que existe; hombre curtido que respeta la fuerza real por encima del oro.',
     fullStory: [
-      'Reconocido sin discusión como el mejor herrero de todos, Leo es un semi-elfo curtido que respeta la fuerza real por encima del oro.',
-      'Tras perder un desafío a puño limpio contra Olivar, cumplió su palabra mejorando las armas del guerrero, y forjó además armadura y mazo para el paladín Timor.'
+      'Reconocido sin discusión como el mejor herrero de todos, Leo es un semi-elfo curtido capaz de forjar obras maestras de guerra, famoso por respetar la fuerza real por encima del oro.'
     ],
     highlights: [
-      'Considerado el mejor herrero de todos.',
-      'Aceptó mejorar las armas de Olivar tras perder contra él a puño limpio.'
+      'Considerado el mejor herrero de todos.'
     ],
-    relations: [
-      { targetId: 'olivar', label: 'Perdió a puño limpio · Forjó sus armas' },
-      { targetId: 'timor', label: 'Forjó su armadura y mazo' }
-    ]
+    relations: []
   },
   {
     id: 'borin',
@@ -524,56 +498,23 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     race: 'Enano',
     roleClass: 'Alquimista (convencido de ser Mago)',
     status: 'active',
-    statusLabel: 'NPC Aliado · Activo',
+    statusLabel: 'NPC · Tierras del Norte',
     image: '/assets/lore/28_borin.webp',
     accentHex: '#10b981',
     secondaryHex: '#a855f7',
     mood: 'frost',
-    signaturePowers: ['Alquimia avanzada', 'Pociones y Runas', 'Infiltración en WinterFlame'],
-    shortSummary: 'NPC alquimista enano de gran corazón y pésimas habilidades sociales, absolutamente convencido de que es un poderoso mago.',
+    signaturePowers: ['Alquimia avanzada', 'Pociones y Runas'],
+    shortSummary: 'NPC alquimista enano de gran corazón y pésimas habilidades sociales que atiende una tienda junto a su madre cerca de WinterFlame, convencido de ser un poderoso mago.',
     fullStory: [
-      'Borin apareció por primera vez atendiendo una tienda junto a su madre en tierras cercanas a WinterFlame. Todos lo conocen como "El Mago Enano", y él mismo está totalmente convencido de sus artes arcanas —sin darse cuenta jamás de que en realidad es un brillante alquimista.',
-      'Aunque sus habilidades sociales son desastrosas, es una excelente persona. Pyra y Sieghart lograron convencerlo de enfrentar a Arlot, y su ayuda resultó decisiva para que El Equipo Creativo se infiltrara en el castillo del usurpador.',
-      'Al terminar la batalla regresó a la tienda con su madre, pero Pyra —quien había formado un vínculo muy fuerte con él— lo siguió y lo convenció de dejar el negocio en manos de su madre para acompañar al grupo en sus aventuras como aliado.'
+      'Borin atiende una tienda junto a su madre en tierras cercanas a WinterFlame. Todos lo conocen como "El Mago Enano", y él mismo está totalmente convencido de sus artes arcanas —sin darse cuenta jamás de que en realidad es un brillante alquimista.',
+      'Aunque sus habilidades sociales son desastrosas, es una excelente persona con un talento inusual para pociones y runas.'
     ],
     highlights: [
       'No sabe que es alquimista; jura ser un mago consumado.',
-      'Pieza clave para infiltrarse en el castillo de Arlot.',
-      'Dejó la tienda familiar a cargo de su madre por insistencia de Pyra.'
+      'Atiende una tienda junto a su madre cerca de WinterFlame.'
     ],
-    relations: [
-      { targetId: 'pyra', label: 'Vínculo muy estrecho' },
-      { targetId: 'sieghart', label: 'Lo reclutó contra Arlot' },
-      { targetId: 'arlot', label: 'Ayudó a derrocarlo' }
-    ]
+    relations: []
   },
-  {
-    id: 'senora-cabana',
-    name: 'La Señora de la Cabaña',
-    title: 'Habitante del Claro del Bosque del Este',
-    group: 'ally',
-    race: 'Humana',
-    roleClass: 'Habitante del Bosque',
-    status: 'active',
-    statusLabel: 'Bosque del Este',
-    image: '/assets/lore/sessions/s02/señora-cabana.png',
-    accentHex: '#15803d',
-    mood: 'tavern',
-    shortSummary: 'Mujer solitaria de guantes blancos que vive en una cabaña en un claro despejado del bosque del este; distrajo a Velyra en su habitación mientras Chiflo revisaba la casa.',
-    fullStory: [
-      'Vive en una cabaña de troncos solitaria, enclavada en un claro despejado rodeado de pasto y sin árboles cerca dentro del bosque al este de Pilotes. Cuando El Equipo Creativo la interrogó en la Sesión 2 sobre las desapariciones de cazadores, pareció no saber nada relevante.',
-      'Sin embargo, Velyra y Chiflo se quedaron atrás para intentar saquear la vivienda. El plan improvisado surtió efecto de manera inesperada: la señora mostró un claro interés por Velyra y terminó llevándoselo a su habitación, encerrándose con él mientras Chiflo se escondía bajo una mesa y revisaba muebles y rincones en busca de botín.'
-    ],
-    highlights: [
-      'Reside en una cabaña despejada a la entrada del bosque del este.',
-      'Fue el blanco del improvisado robo de Velyra y Chiflo en la Sesión 2.'
-    ],
-    relations: [
-      { targetId: 'velyra', label: 'La distrajo en su habitación' },
-      { targetId: 'chiflo', label: 'Revisó su cabaña a escondidas' }
-    ]
-  },
-
   // =========================================================
   // REINO DUENDE
   // =========================================================
@@ -593,7 +534,7 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     fullStory: [
       'Pacheco gobierna el Reino Duende —un fuerte rústico de troncos oculto en el bosque al este de Pilotes— por la razón más simple e indiscutible de su cultura: es el duende más "alto". Aunque no destaca por su inteligencia ni por su talento estratégico, en la Sesión 2 se convirtió en el primer aliado oficial de la rebelión contra el Rey Bennardi.',
       'Para sellar la alianza pidió primero librarse de su mayor enemigo, el Coco. Sin embargo, al descubrirse que el conflicto se debía a que Pacheco usaba como corona una pulsera o collar mágico del antiguo maestro del Coco, Chiflo lo convenció de devolver la reliquia a cambio de fabricarle en el futuro una verdadera corona digna de un gran rey.',
-      'En su reino rige además una ley estricta: solo el rey puede tener crías, por lo que casi toda la población son hijos de Pacheco, con la única excepción del estratega Luis. Cada vez que recibe al grupo, sus súbditos despliegan conciertos de trompetas progresivamente más absurdos y extravagantes.'
+      'En su reino rige además una ley estricta: solo el rey puede tener crías, por lo que casi toda la población son hijos de Pacheco, con la única excepción del estratega Luis, y sus súbditos son famosos por desplegar estruendosos conciertos de trompetas.'
     ],
     highlights: [
       'Primer aliado formal de la rebelión contra Bennardi (Sesión 2).',
@@ -701,18 +642,18 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     race: 'Enano',
     roleClass: 'Rey del Reino Enano',
     status: 'active',
-    statusLabel: 'Aliado Activo',
+    statusLabel: 'Soberano del Norte',
     image: '/assets/lore/20_rey_milei.webp',
     accentHex: '#3b82f6',
     mood: 'frost',
-    shortSummary: 'Monarca del majestuoso castillo enano en las montañas nevadas; encargó a El Equipo Creativo erradicar la pesadilla resurgida de los Grutas.',
+    shortSummary: 'Monarca del majestuoso castillo enano en las montañas nevadas del norte, enfrentado a la pesadilla ancestral de los Grutas.',
     fullStory: [
       'Desde su fortaleza de piedra enclavada en las ventiscas de las montañas heladas, el Rey Milei gobierna al pueblo enano portando un martillo runado de resplandor azul.',
-      'Cuando El Equipo Creativo recaló en sus tierras tras averiarse su barco, el Rey Milei les encomendó la misión más peligrosa del norte: descubrir el origen y derrotar a los Grutas que amenazaban con exterminar nuevamente a los enanos.'
+      'Sobre su reino pesa la amenaza resurgida de los Grutas, bestias ancestrales que en el pasado casi extinguieron a los enanos.'
     ],
     highlights: [
-      'Encomendó al grupo derrotar a los Grutas.',
-      'Honró a Pablo con una estatua en el Reino Enano.'
+      'Monarca del Reino Enano en la cordillera norte.',
+      'Mantiene la defensa del norte frente a la amenaza de los Grutas.'
     ],
     relations: [
       { targetId: 'capitan-scaloni', label: 'Su comandante' },
@@ -734,7 +675,7 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     mood: 'frost',
     shortSummary: 'Comandante en jefe de las fuerzas militares del Reino Enano bajo el mando del Rey Milei.',
     fullStory: [
-      'De porte sereno, armadura dorada y manto carmesí, el Capitán Scaloni comanda el ejército regular del Reino Enano durante la crisis desatada por el retorno de los Grutas.'
+      'De porte sereno, armadura dorada y manto carmesí, el Capitán Scaloni comanda el ejército regular del Reino Enano en las montañas heladas.'
     ],
     highlights: [
       'Comandante máximo del ejército del Reino Enano.'
@@ -757,13 +698,13 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     image: '/assets/lore/23_la_mona.webp',
     accentHex: '#f59e0b',
     mood: 'frost',
-    shortSummary: 'Feroz y carismático suboficial del ejército enano que guio a El Equipo Creativo por las profundidades de la ciudad enana.',
+    shortSummary: 'Feroz y carismático suboficial del ejército enano, conocedor de cada pasaje de la ciudad enana en las montañas heladas.',
     fullStory: [
-      'Suboficial del ejército del Reino Enano, conocido por su melena enrulada, su casco con cuernos y su grito de batalla inconfundible. El Sargento Giménez ("La Mona") fue el encargado de conducir al Equipo Creativo a través de la ciudad enana.'
+      'Suboficial del ejército del Reino Enano, conocido por su melena enrulada, su casco con cuernos y su grito de batalla inconfundible. El Sargento Giménez ("La Mona") conoce como pocos las profundidades de la ciudad enana.'
     ],
     highlights: [
       'Suboficial del ejército enano.',
-      'Guio a la party por la ciudad enana.'
+      'Conocido por su apodo "La Mona" y su grito de batalla.'
     ],
     relations: [
       { targetId: 'rey-milei', label: 'Ejército del Rey' },
@@ -776,23 +717,20 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     title: 'La Enana del Reino Helado',
     group: 'dwarf_kingdom',
     race: 'Enana',
-    roleClass: 'Mesera · Pareja de Velyra',
+    roleClass: 'Mesera del Reino Enano',
     status: 'active',
     statusLabel: 'Activa',
     image: '/assets/lore/35_marnie.webp',
     accentHex: '#c2410c',
     mood: 'frost',
-    shortSummary: 'Orgullosa enana pelirroja de barba trenzada, mesera de un restaurante del Reino Enano que se convertiría en la novia de Velyra.',
+    shortSummary: 'Orgullosa enana pelirroja de barba trenzada que trabaja como mesera en un restaurante del Reino Enano.',
     fullStory: [
-      'Con su imponente melena pelirroja, barba trenzada y porte aguerrido, Marnie trabajaba como mesera en un restaurante del Reino Enano cuando El Equipo Creativo llegó al norte. Allí nació su historia con el tiefling Velyra Willson, convirtiéndose en su novia.'
+      'Con su imponente melena pelirroja, barba trenzada y porte aguerrido, Marnie trabaja como mesera en un restaurante de la ciudad enana en las montañas heladas.'
     ],
     highlights: [
-      'Mesera de un restaurante del Reino Enano.',
-      'Novia de Velyra Willson.'
+      'Mesera de un restaurante del Reino Enano.'
     ],
-    relations: [
-      { targetId: 'velyra', label: 'Novio' }
-    ]
+    relations: []
   },
   {
     id: 'coscu-momo',
@@ -801,22 +739,19 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     group: 'dwarf_kingdom',
     race: 'Enanos',
     roleClass: 'Guerreros Enanos',
-    status: 'fallen',
-    statusLabel: 'Caídos ante los Grutas',
+    status: 'active',
+    statusLabel: 'Centinelas del Norte',
     image: '/assets/lore/19_coscu_momo.webp',
     accentHex: '#94a3b8',
     mood: 'frost',
-    quote: 'Corran que estos están picantivich... ¡NOOOO MOMARDO QUE TE PASÓ, ANASHE!',
-    shortSummary: 'Dos guerreros enanos emboscados y masacrados por Grutas en una entrada a las cuevas del Reino Enano.',
+    shortSummary: 'Dos guerreros enanos armados con hachas de guerra que montan guardia en las entradas a las cuevas del Reino Enano.',
     fullStory: [
-      'Guardianes curtidos en la nieve y armados con hachas de guerra, Coscu y Momo fueron sorprendidos por Grutas en una de las entradas a las cuevas dentro del Reino Enano. Coscu alcanzó a advertir "Corran que estos están picantivich" y a lamentar la caída de su compañero gritando "NOOOO MOMARDO QUE TE PASÓ, ANASHE" instantes antes de que un segundo Gruta acabara también con él.'
+      'Guardianes curtidos en la nieve y armados con hachas de guerra, Coscu y Momo forman una dupla inseparable a cargo de vigilar una de las entradas a las cuevas del Reino Enano.'
     ],
     highlights: [
-      'Emboscados por Grutas en las cuevas del Reino Enano.',
-      'Sus últimas palabras quedaron grabadas en la memoria del grupo.'
+      'Centinelas de las cuevas del Reino Enano.'
     ],
     relations: [
-      { targetId: 'grutas', label: 'Asesinados por ellos' },
       { targetId: 'rey-milei', label: 'Guerreros del Reino Enano' }
     ]
   },
@@ -913,6 +848,65 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     ]
   },
   {
+    id: 'senora-cabana',
+    name: 'La Señora de la Cabaña',
+    title: 'Falsa Habitante del Claro · Araña Monstruosa',
+    group: 'antagonist',
+    race: 'Araña Monstruosa (disfrazada de humana)',
+    roleClass: 'Depredadora del Bosque',
+    status: 'defeated',
+    statusLabel: 'Derrotada · Sesión 03',
+    image: '/assets/lore/sessions/s02/señora-cabana.png',
+    accentHex: '#15803d',
+    mood: 'abyss',
+    shortSummary: 'Gran araña monstruosa oculta bajo el disfraz de una mujer de vestido verde en el claro del bosque del este; atraía cazadores para devorarlos hasta caer ante la magia láctea de Velyra.',
+    fullStory: [
+      'Habitaba una cabaña de troncos solitaria en un claro despejado del bosque al este de Pilotes, recibiendo a viajeros con guantes blancos y un vestido verde —idéntico a las decenas que guardaba en cada mueble de la casa—. Cuando El Equipo Creativo la interrogó en la Sesión 2 sobre los cazadores desaparecidos, fingió no saber nada y terminó llevándose a Velyra a la habitación mientras Chiflo revisaba la casa.',
+      'En la Sesión 3 se descubrió su verdadera naturaleza: cuando acercó su boca hacia la entrepierna de Velyra, este sintió un peligro repentino y le dio un rodillazo en la cabeza. La falsa señora abandonó su disfraz y se transformó en una gran araña monstruosa.',
+      'Velyra la derrotó combinando fuerza física y magia láctea, abriéndole un gran agujero en el pecho. Tras hallar el pasaje subterráneo oculto detrás de un mueble de cocina cubierto de telarañas, el grupo dedujo que usaba el mismo engaño para invitar y devorar a los cazadores. Antes de abandonar el nido incendiado, Velyra la descuartizó y guardó sus partes.'
+    ],
+    highlights: [
+      'Guardaba vestidos verdes idénticos en toda la cabaña y ocultaba un pasaje subterráneo tras un mueble de la cocina.',
+      'Engañaba a los cazadores del bosque del este invitándolos a su casa para devorarlos en forma de araña.',
+      'Reveló su forma de gran araña monstruosa tras un rodillazo instintivo de Velyra (Sesión 3).',
+      'Derrotada por Velyra con fuerza física y magia láctea; luego descuartizada para conservar sus partes.'
+    ],
+    relations: [
+      { targetId: 'velyra', label: 'La derrotó y guardó sus partes' },
+      { targetId: 'chiflo', label: 'Halló sus vestidos verdes y el pasaje' },
+      { targetId: 'arana-gigante', label: 'Compartían la guarida subterránea' }
+    ]
+  },
+  {
+    id: 'arana-gigante',
+    name: 'La Araña Gigante del Nido',
+    title: 'Coloso de la Cueva Subterránea',
+    group: 'antagonist',
+    race: 'Arácnido Gigantesco',
+    roleClass: 'Bestia del Nido Subterráneo',
+    status: 'defeated',
+    statusLabel: 'Derrotada · Sesión 03',
+    image: '/assets/lore/sessions/s03/arana-gigante.png',
+    accentHex: '#9f1239',
+    secondaryHex: '#7c3aed',
+    mood: 'abyss',
+    shortSummary: 'Araña gigantesca —del doble del tamaño de la falsa señora— que custodiaba una gran cueva subterránea colmada de cientos de huevos; cayó ante el golpe final de Eternicus.',
+    fullStory: [
+      'Al final del oscuro pasaje subterráneo oculto bajo la cabaña del claro se abría una gran cueva cuyo techo colgaba repleto de cientos de grandes huevos de araña. Allí acechaba una araña gigantesca, de aproximadamente el doble del tamaño de la criatura en que se había convertido la falsa señora.',
+      'En la Sesión 3 se desató un feroz combate mucho más peligroso que el de la cabaña. El Equipo Creativo logró resistir y coordinarse hasta que Eternicus asestó el golpe final, imponente y rodeado de aura. Tras vencerla, prendieron fuego toda la cueva para destruir los huevos y evitar una futura invasión en el bosque.'
+    ],
+    highlights: [
+      'Aproximadamente el doble del tamaño de la araña en que se transformó la falsa señora.',
+      'Custodiaba cientos de grandes huevos de araña colgando del techo de la cueva subterránea.',
+      'Rematada por Eternicus en un golpe final cargado de presencia y aura (Sesión 3).',
+      'Su nido subterráneo fue incendiado por el grupo para impedir una invasión.'
+    ],
+    relations: [
+      { targetId: 'senora-cabana', label: 'Misma guarida subterránea' },
+      { targetId: 'eternicus', label: 'Le asestó el golpe final' }
+    ]
+  },
+  {
     id: 'rey-bennardi',
     name: 'Rey Bennardi',
     title: 'El Monarca Tirano de Pilotes',
@@ -940,8 +934,7 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
       { targetId: 'princesa-bennardi', label: 'Hija (conspira contra él)' },
       { targetId: 'tommy', label: 'Lo zombificó y lo mató de un mazazo' },
       { targetId: 'chiflo', label: 'Le mandó cortar un dedo' },
-      { targetId: 'carlitos', label: 'Compró su delación y silencio' },
-      { targetId: 'eternicus', label: 'Le incendió las deudas' }
+      { targetId: 'carlitos', label: 'Compró su delación y silencio' }
     ]
   },
   {
@@ -951,25 +944,25 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     group: 'antagonist',
     race: 'Humano (Linaje WinterFlame)',
     roleClass: 'Hechicero Oscuro',
-    status: 'defeated',
-    statusLabel: 'Derrotado por el grupo',
+    status: 'active',
+    statusLabel: 'Usurpador en WinterFlame',
     image: '/assets/lore/27_tio_de_pyra.webp',
     accentHex: '#b91c1c',
     mood: 'frost',
-    shortSummary: 'Tío de Pyra que asesinó a su hermano para absorber sus poderes, inculpó a su sobrina y trajo de vuelta a los Grutas mediante un ritual con un ser superior.',
+    shortSummary: 'Tío de Pyra que asesinó a su hermano para absorber sus poderes, inculpó a su sobrina y gobierna desde su castillo en WinterFlame tras traer de vuelta a los Grutas.',
     fullStory: [
       'Hermano del padre de Pyra, Arlot lo asesinó delante de los ojos de la niña para absorber sus poderes ancestrales, logrando luego culparla y hacerla condenar a muerte.',
-      'Poseedor de su propia Sala de Invocación, utilizó los poderes absorbidos —y presuntamente un ritual concedido por un ser superior a él— para despertar nuevamente la plaga de los Grutas contra el Reino Enano. Cayó finalmente en un combate a muerte dentro de su castillo en la Aldea WinterFlame a manos de Pyra y El Equipo Creativo, extinguiendo el poder de los Grutas.'
+      'Poseedor de su propia Sala de Invocación en su castillo de la Aldea WinterFlame, utilizó los poderes absorbidos —y presuntamente un ritual concedido por un ser superior a él— para despertar nuevamente la plaga de los Grutas contra el Reino Enano.'
     ],
     highlights: [
       'Mató al padre de Pyra y absorbió sus poderes.',
-      'Tenía una Sala de Invocación y trajo de vuelta a los Grutas.',
-      'Derrotado a muerte en su castillo en la Aldea WinterFlame.'
+      'Posee una Sala de Invocación en su castillo de la Aldea WinterFlame.',
+      'Despertó nuevamente la plaga de los Grutas contra el Reino Enano.'
     ],
     relations: [
-      { targetId: 'pyra', label: 'Sobrina · Lo mató por venganza' },
+      { targetId: 'pyra', label: 'Sobrina · La inculpó y desterró' },
       { targetId: 'grutas', label: 'Los trajo de vuelta' },
-      { targetId: 'dios-de-la-muerte', label: 'Poseía una Sala de Invocación' }
+      { targetId: 'dios-de-la-muerte', label: 'Posee una Sala de Invocación' }
     ]
   },
   {
@@ -979,27 +972,24 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     group: 'antagonist',
     race: 'Bestias Ancestrales',
     roleClass: 'Depredadores Inmunes',
-    status: 'defeated',
-    statusLabel: 'Sin poder tras caer Arlot',
+    status: 'active',
+    statusLabel: 'Amenaza en el Norte',
     image: '/assets/lore/21_gruta.webp',
     accentHex: '#0284c7',
     mood: 'frost',
     shortSummary: 'Bestias feroces que casi extinguen a los enanos en el pasado; inmunes a armas convencionales y letales al instante por congelación.',
     fullStory: [
-      'Nadie sabe por qué atacan, pero las antiguas leyendas enanas cuentan que los Grutas casi llevaron a su pueblo a la extinción antes de ser misteriosamente erradicados. Regresaron en la era presente gracias al ritual oscuro de Arlot.',
-      'Son una pesadilla táctica: inmunes a todo ataque convencional, sus garras convierten en hielo sólido a quien hieran, matándolo en el acto —como ocurrió con Coscu, Momo y el capitán Pablo.',
-      'Solo un método ancestral podía dañarlos: ponerlos en contacto con una runa encantada con antigua magia enana (hoy perdida), bendecida por un devoto cercano a Maro, y golpearlos finalmente con magia WinterFlame. Al morir Arlot, perdieron su poder.'
+      'Nadie sabe por qué atacan, pero las antiguas leyendas enanas cuentan que los Grutas casi llevaron a su pueblo a la extinción antes de ser misteriosamente erradicados. Regresaron en el norte gracias al ritual oscuro de Arlot.',
+      'Son una pesadilla táctica: inmunes a todo ataque convencional, sus garras convierten en hielo sólido a quien hieran, matándolo en el acto.',
+      'Según las antiguas leyendas, solo un método ancestral puede dañarlos: ponerlos en contacto con una runa encantada con antigua magia enana (hoy perdida), bendecida por un devoto cercano a Maro, y golpearlos finalmente con magia WinterFlame.'
     ],
     highlights: [
       'Sus garras congelan y matan en el acto.',
-      'Debilidad triple: Runa enana antigua + Bendición de Maro + Magia WinterFlame.',
-      'Responsables de las muertes de Pablo, Coscu y Momo.'
+      'Debilidad triple: Runa enana antigua + Bendición de Maro + Magia WinterFlame.'
     ],
     relations: [
       { targetId: 'arlot', label: 'Los despertó mediante ritual' },
-      { targetId: 'pablo', label: 'Mataron al capitán Pablo' },
-      { targetId: 'coscu-momo', label: 'Emboscados en las cuevas' },
-      { targetId: 'pyra', label: 'Su magia era el ingrediente final' }
+      { targetId: 'pyra', label: 'El poder WinterFlame es el ingrediente final' }
     ]
   },
   {
@@ -1017,18 +1007,17 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     quote: 'odacobin anseb',
     shortSummary: 'Deidad opuesta a Maro a la que sirven Velyra y Sieghart; desciende envuelto en llamas ante quien pronuncie "odacobin anseb".',
     fullStory: [
-      'Contraparte oscura del dios Maro, el Dios de la Muerte se manifiesta como una figura pálida y agrietada flotando entre maderas en llamas cada vez que alguien pronuncia las palabras mágicas de invocación "odacobin anseb" —un secreto conocido únicamente por sus subordinados Sieghart y Velyra.',
-      'Sus Salas de Invocación, marcadas por pentagramas de sangre y cráneos colosales, aparecieron en tres sitios ominosos: la Isla del Gordo H, el castillo de Arlot en WinterFlame, y el sótano del "Travesti Rabioso" donde Chiflo y Velyra realizan sacrificios en su nombre.'
+      'Contraparte oscura del dios Maro, el Dios de la Muerte se manifiesta como una figura pálida y agrietada flotando entre maderas en llamas cada vez que alguien pronuncia las palabras mágicas de invocación "odacobin anseb" —un secreto conocido por sus subordinados Sieghart y Velyra.',
+      'Sus Salas de Invocación, marcadas por pentagramas de sangre y cráneos colosales, se alzan en sitios ominosos del continente como el castillo de Arlot en WinterFlame.'
     ],
     highlights: [
       'Invocado mediante las palabras secretas "odacobin anseb".',
-      'Patrón oscuro de Sieghart y Velyra.',
-      'Tres Salas de Invocación conocidas: Isla del Gordo H, Arlot y Travesti Rabioso.'
+      'Patrón oscuro de Sieghart y Velyra.'
     ],
     relations: [
       { targetId: 'velyra', label: 'Subordinado' },
       { targetId: 'sieghart', label: 'Subordinado' },
-      { targetId: 'arlot', label: 'Tenía una Sala de Invocación' }
+      { targetId: 'arlot', label: 'Posee una Sala de Invocación' }
     ]
   }
 ]
@@ -1299,6 +1288,109 @@ export const CHRONICLE_SESSIONS: ChronicleSession[] = [
         locationName: 'Empalizada del Fuerte · Reino Duende'
       }
     ]
+  },
+  {
+    id: 'sesion-03',
+    number: 3,
+    actNumber: 1,
+    actTitle: 'Acto I · Pilotes, la Corona y el Bosque del Este',
+    dateLabel: 'Sesión 03 · El Nido del Bosque',
+    title: 'La cueva de las arañas',
+    subtitle: 'Vestidos verdes idénticos en la cabaña, la transformación monstruosa de la señora, un pasaje subterráneo hacia cientos de huevos y el golpe final de Eternicus antes del incendio.',
+    coverImage: '/assets/lore/sessions/s03/cover_cueva_aranas.jpg',
+    status: 'complete',
+    mood: 'abyss',
+    summary: 'En la cabaña del claro, la falsa señora se transforma en una gran araña monstruosa que Velyra derrota con fuerza física y magia láctea. Reunidos bajo la casa a través de un pasaje subterráneo, El Equipo Creativo enfrenta una araña gigantesca en una cueva repleta de huevos: Eternicus asesta el golpe final rodeado de aura, incendian el nido y dan por resuelto el problema de los cazadores desaparecidos en esa zona del bosque.',
+    beats: [
+      {
+        id: 's3-b1',
+        eyebrow: 'Sesión 03 · Escena I',
+        title: 'Vestidos Verdes y Telarañas en la Cabaña',
+        narrative: [
+          'La sesión retoma exactamente donde había quedado la anterior. En la cabaña del bosque, Velyra se encontraba recostado sobre la cama mientras la supuesta señora de la casa se había colocado encima suyo. Con una actitud seductora, ella le dijo que iba a darle muchos besitos e ir bajando de a poco. Mientras tanto, en otra parte de la casa, Chiflo seguía revisando muebles y cajones en busca de cualquier objeto de valor que pudiera robar.',
+          'Sin embargo, la búsqueda de Chiflo no estaba dando los resultados que esperaba. A medida que abría muebles y compartimientos, se encontraba una y otra vez con lo mismo: vestidos verdes idénticos al que llevaba puesto la señora. La repetición del detalle ya resultaba extraña, pero las cosas se volvieron todavía más sospechosas cuando encontró, en uno de los muebles de la cocina, un rincón completamente cubierto de telarañas.'
+        ],
+        image: '/assets/lore/sessions/s03/cabana_vestidos_verdes.jpg',
+        imageCaption: 'Armarios colmados de vestidos verdes idénticos y un mueble de cocina invadido por telarañas en la cabaña del claro.',
+        mood: 'tavern',
+        featuredEntityIds: ['velyra', 'chiflo', 'senora-cabana'],
+        locationName: 'Interior de la Cabaña · Bosque del Este'
+      },
+      {
+        id: 's3-b2',
+        eyebrow: 'Sesión 03 · Escena II',
+        title: 'El Rodillazo y la Verdadera Forma de la Señora',
+        narrative: [
+          'Al mismo tiempo, en la habitación, la situación tomó un giro inesperado. Velyra vio que la mujer acercaba su boca hacia su entrepierna, pero en vez de sentir deseo sintió un peligro repentino y enorme, como si algo no estuviera bien. Reaccionó por puro instinto: le dio un rodillazo en la cabeza. Fue entonces cuando la verdad salió a la luz. La señora abandonó su disfraz y reveló su forma real, transformándose en una gran araña monstruosa.',
+          'Mientras en la habitación estallaba el combate, Chiflo escuchó los golpes y ruidos, pero interpretó que Velyra simplemente estaba distrayendo muy bien a la mujer. Aprovechando eso, decidió meterse también en la habitación para revisar si allí había objetos de valor. Para su decepción, tampoco encontró tesoros: solo más vestidos verdes.',
+          'Por su parte, Velyra enfrentó a la criatura y, gracias a su fuerza física combinada con su magia láctea, logró derrotarla, abriéndole un gran agujero en el pecho.'
+        ],
+        image: '/assets/lore/sessions/s03/senora_arana.jpg',
+        imageCaption: 'La falsa señora abandona su disfraz y se transforma en una gran araña monstruosa antes de caer ante la fuerza física y la magia láctea de Velyra.',
+        mood: 'abyss',
+        featuredEntityIds: ['velyra', 'senora-cabana', 'chiflo'],
+        locationName: 'Habitación de la Cabaña · Bosque del Este'
+      },
+      {
+        id: 's3-b3',
+        eyebrow: 'Sesión 03 · Escena III',
+        title: 'El Pasaje Bajo la Cocina y el Reencuentro',
+        narrative: [
+          'Tras la pelea, tanto Velyra como Chiflo relacionaron el hallazgo de las telarañas en la cocina con algo más grande. Investigando mejor, descubrieron que aquel mueble ocultaba la entrada a un pasaje subterráneo y oscuro.',
+          'Poco después llegaron al lugar los demás integrantes del grupo, que también habían vuelto a la cabaña para buscarlos. Ellos, por su parte, encontraron una trampilla que conducía al mismo pasaje subterráneo. Así fue como todos terminaron reuniéndose bajo la casa y comenzaron a avanzar juntos por aquel oscuro recorrido.',
+          'Mientras exploraban, fueron atando cabos. Empezaron a sospechar que la supuesta señora había utilizado con los cazadores el mismo engaño que había intentado usar con ellos: invitarlos a comer o a quedarse en su casa, para luego devorarlos en su verdadera forma de araña. De esa manera, el misterio de las desapariciones en el bosque parecía empezar a resolverse.'
+        ],
+        image: '/assets/lore/sessions/s03/pasaje_subterraneo.jpg',
+        imageCaption: 'El oscuro pasaje subterráneo que nacía detrás del mueble de la cocina y se conectaba con la trampilla bajo la cabaña.',
+        mood: 'abyss',
+        featuredEntityIds: ['velyra', 'chiflo', 'olivar', 'timor', 'sieghart', 'eternicus', 'senora-cabana'],
+        locationName: 'Pasaje Subterráneo · Bajo la Cabaña'
+      },
+      {
+        id: 's3-b4',
+        eyebrow: 'Sesión 03 · Escena IV',
+        title: 'Cientos de Huevos y la Araña Gigantesca',
+        narrative: [
+          'El pasaje finalmente los condujo a una gran cueva subterránea. Allí se encontraron con una visión inquietante: del techo colgaban cientos de grandes huevos de araña, lo que dejaba en claro que el peligro era mucho mayor de lo que pensaban.',
+          'Pero eso no era todo. En la cueva también los esperaba una araña gigantesca, de aproximadamente el doble del tamaño de la araña en que se había convertido la falsa señora.'
+        ],
+        image: '/assets/lore/sessions/s03/arana-gigante.png',
+        imageCaption: 'La enorme araña del nido subterráneo —del doble del tamaño de la falsa señora— bajo cientos de grandes huevos colgando del techo.',
+        mood: 'abyss',
+        featuredEntityIds: ['arana-gigante', 'velyra', 'chiflo', 'olivar', 'timor', 'sieghart', 'eternicus'],
+        locationName: 'Gran Cueva Subterránea · Nido de Arañas'
+      },
+      {
+        id: 's3-b5',
+        eyebrow: 'Sesión 03 · Escena V',
+        title: 'El Golpe Final de Eternicus',
+        narrative: [
+          'Se desató entonces un feroz combate. La criatura demostró ser mucho más peligrosa que la anterior, pero el grupo logró resistir y coordinarse hasta imponerse.',
+          'El golpe final lo dio Eternicus, en un momento particularmente imponente, cargado de presencia y aura, rematando a la bestia y asegurando la victoria del grupo.'
+        ],
+        image: '/assets/lore/sessions/s03/eternicus-aura.jpeg',
+        imagePosition: 'top',
+        imageCaption: 'Eternicus en el momento del golpe final, imponente y rodeado de aura violeta.',
+        mood: 'abyss',
+        featuredEntityIds: ['eternicus', 'arana-gigante', 'olivar', 'timor', 'sieghart', 'velyra', 'chiflo'],
+        locationName: 'Gran Cueva Subterránea · Combate Final'
+      },
+      {
+        id: 's3-b6',
+        eyebrow: 'Sesión 03 · Epílogo',
+        title: 'La Cueva en Llamas y el Nido Destruido',
+        narrative: [
+          'Tras derrotar a la araña gigante, algunos de los integrantes decidieron que no podían dejar intacto aquel lugar. Ante la amenaza que representaban los huevos, tomaron la decisión de prender fuego toda la cueva, buscando evitar una futura invasión de arañas que pudiera extenderse por el bosque o incluso alcanzar zonas habitadas.',
+          'Antes de retirarse, Velyra además descuartizó a la araña que había sido la señora y guardó sus partes, posiblemente como trofeo, prueba o material para futuros usos.',
+          'Con la cueva en llamas y el nido de arañas destruido, el grupo daba por resuelto el problema de los cazadores desaparecidos en aquella zona del bosque.'
+        ],
+        image: '/assets/lore/sessions/s03/cueva_en_llamas.jpg',
+        imageCaption: 'La cueva subterránea ardiendo en llamas mientras se consume el nido de huevos en el bosque del este.',
+        mood: 'ash',
+        featuredEntityIds: ['velyra', 'senora-cabana', 'arana-gigante', 'chiflo', 'olivar', 'timor', 'sieghart', 'eternicus'],
+        locationName: 'Cueva en Llamas · Bosque del Este'
+      }
+    ]
   }
 ]
 
@@ -1313,7 +1405,7 @@ export const CHRONICLE_PLACES: ChroniclePlace[] = [
     keyFacts: [
       'Palermo es el sector más adinerado; el Gigante Dormido está entre Palermo y Opus.',
       'La carreta número 15 conecta los distritos hasta el Castillo del Rey Bennardi.',
-      'El Puerto posee 5 decks; el Deck 2 explotó en el rescate de la madre de Ulga.',
+      'El Puerto posee 5 decks comerciales y muelles costeros.',
       'Lafe es la peor zona de la ciudad, hogar original de Tommy Vercetti.'
     ],
     relatedEntityIds: ['rey-bennardi', 'princesa-bennardi', 'pablo', 'erika', 'lazuli-grenval', 'luckra', 'carlitos']
@@ -1328,9 +1420,25 @@ export const CHRONICLE_PLACES: ChroniclePlace[] = [
     keyFacts: [
       'Primer aliado formal de la rebelión contra el Rey Bennardi (Sesión 2).',
       'Gobernado por el Rey Pacheco por ser el duende más alto; solo él y Luis pueden tener crías.',
-      'Hogar de Micho y Tito, del escuadrón de élite de 4 colores y territorio vecino del Coco.'
+      'Hogar de Micho y Tito, del escuadrón de élite de 4 colores y territorio vecino del Coco.',
+      'El misterio de los cazadores desaparecidos en esta zona quedó resuelto tras destruir el nido subterráneo de arañas bajo la cabaña del claro (Sesión 3).'
     ],
-    relatedEntityIds: ['rey-pacheco', 'micho-tito', 'el-coco', 'elite-pacheco', 'senora-cabana']
+    relatedEntityIds: ['rey-pacheco', 'micho-tito', 'el-coco', 'elite-pacheco', 'senora-cabana', 'arana-gigante']
+  },
+  {
+    id: 'cueva-aranas',
+    name: 'La Cabaña del Claro y la Cueva de las Arañas',
+    region: 'Bosque al Este de Pilotes',
+    image: '/assets/lore/sessions/s03/cueva_en_llamas.jpg',
+    mood: 'abyss',
+    description: 'Cabaña solitaria en un claro despejado del bosque del este que ocultaba, tras un mueble de la cocina y una trampilla, un pasaje subterráneo hacia una gran cueva repleta de cientos de huevos de araña.',
+    keyFacts: [
+      'La falsa señora atraía allí a los cazadores para devorarlos tras revelar su forma de araña monstruosa.',
+      'Sus muebles contenían una y otra vez vestidos verdes idénticos y un rincón cubierto de telarañas en la cocina.',
+      'En la cueva subterránea acechaba una araña gigantesca del doble de tamaño bajo cientos de huevos en el techo.',
+      'Incendiada por El Equipo Creativo en la Sesión 3 para destruir el nido e impedir una invasión.'
+    ],
+    relatedEntityIds: ['senora-cabana', 'arana-gigante', 'velyra', 'chiflo', 'eternicus']
   },
   {
     id: 'reino-enano',
@@ -1338,13 +1446,13 @@ export const CHRONICLE_PLACES: ChroniclePlace[] = [
     region: 'Cordillera Norte',
     image: '/assets/lore/18_reino_enano.webp',
     mood: 'frost',
-    description: 'Imponente fortaleza de piedra azotada por ventiscas perpetuas, hogar de los enanos del Rey Milei, su ejército y la estatua en homenaje al capitán Pablo.',
+    description: 'Imponente fortaleza de piedra azotada por ventiscas perpetuas, hogar de los enanos del Rey Milei y su ejército en las montañas heladas.',
     keyFacts: [
       'Defendido por el Capitán Scaloni y el Sargento Giménez ("La Mona").',
-      'Sus cuevas fueron escenario de las muertes de Coscu, Momo y Pablo.',
-      'Allí trabajaba Marnie, novia de Velyra.'
+      'Sus entradas a las cuevas son custodiadas por guerreros enanos como Coscu y Momo.',
+      'En la ciudad enana trabaja Marnie y mantiene comercio con Pilotes a través de Lazuli Grenval.'
     ],
-    relatedEntityIds: ['rey-milei', 'capitan-scaloni', 'sargento-gimenez', 'marnie', 'coscu-momo', 'pablo']
+    relatedEntityIds: ['rey-milei', 'capitan-scaloni', 'sargento-gimenez', 'marnie', 'coscu-momo']
   },
   {
     id: 'puente-gris',
