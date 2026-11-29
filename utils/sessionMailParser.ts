@@ -126,7 +126,15 @@ export function detectMentionedEntityIds(text: string): string[] {
     arlot: ['arlot'],
     grutas: ['gruta', 'grutas'],
     mirno: ['mirno'],
-    'dios-de-la-muerte': ['dios de la muerte', 'odacobin']
+    'dios-de-la-muerte': ['dios de la muerte', 'odacobin'],
+    'orco-maleante': ['orco de la cueva', 'gran orco', 'orco'],
+    'mago-elfico': ['mago élfico', 'mago elfico', 'mago elfo'],
+    'mujer-de-negro': [
+      'mujer de negro',
+      'mujer vestida de negro',
+      'mujer en negro',
+      'misteriosa mujer'
+    ]
   }
 
   for (const entity of CHRONICLE_ENTITIES) {
@@ -396,7 +404,10 @@ function normalizeImageExtension(fileName: string): string {
 const IMAGE_STEM_ALIAS_GROUPS: string[][] = [
   ['aranagigante', 'arananido', 'aranaenorme', 'enormearana', 'arana'],
   ['eternicusaura', 'eternicusgolpefinal', 'eternicus'],
-  ['senoracabana', 'senoraarana']
+  ['senoracabana', 'senoraarana'],
+  ['luckra', 'herreroluckra'],
+  ['velyraarmaduraarana', 'armaduraarana', 'velyraarmadura', 'armaduraaraña'],
+  ['maleantescueva', 'tresmaleantes', 'maleantes']
 ]
 
 function normalizeImageStem(fileName: string): string {

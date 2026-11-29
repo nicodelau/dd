@@ -191,6 +191,36 @@ const pilotesBestiary: BestiaryPreset[] = [
     vulnerabilities: ['fuego']
   },
   {
+    label: 'Orco de la Cueva (2×2)',
+    name: 'Orco de la Cueva',
+    hpMax: 72,
+    armorClass: 16,
+    initiative: 1,
+    tokenSize: 2,
+    tokenColor: '#3f6212',
+    avatar: '/assets/lore/sessions/s04/maleantes-cueva.jpg'
+  },
+  {
+    label: 'Mago Élfico',
+    name: 'Mago Élfico',
+    hpMax: 40,
+    armorClass: 13,
+    initiative: 3,
+    tokenSize: 1,
+    tokenColor: '#2563eb',
+    avatar: '/assets/lore/sessions/s04/maleantes-cueva.jpg'
+  },
+  {
+    label: 'Mujer de Negro',
+    name: 'Mujer de Negro',
+    hpMax: 58,
+    armorClass: 14,
+    initiative: 4,
+    tokenSize: 1,
+    tokenColor: '#111827',
+    avatar: '/assets/lore/sessions/s04/mujer_humo_dagas.jpg'
+  },
+  {
     label: 'El Coco (2×2)',
     name: 'El Coco',
     hpMax: 55,

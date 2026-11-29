@@ -234,4 +234,74 @@ Eternicus dio el golpe final.
     expect(beatImages).toContain('/assets/lore/sessions/s03/arana-gigante.png')
     expect(beatImages).toContain('/assets/lore/sessions/s03/eternicus-aura.jpeg')
   })
+
+  it('parses Session 4 email quirks: wrapped captions, Gmail [image: ...] tags, and new thief entities', () => {
+    const parsed = parseSessionMail({
+      subject: '[Sesion 4][El acero del cielo]',
+      body: `SESION: 4
+TITULO: El acero del cielo
+ACCION: nueva
+
+INFORMACION DE LA SESION:
+
+El grupo informó a *Pablo* y al rey *Benardi*. *Eternicus* no estaba con ellos. Conocieron a *Luckra* y *Velyra* recibió una armadura de araña.
+
+   - luckra.png: LuckRa, el herrero enano de cabello castaño rojizo y barba
+   frondosa
+
+   - velyra-armadura-arana.jpg: Velyra vistiendo su armadura hecha con
+   partes de araña
+
+En las cuevas enfrentaron a un gran orco, un mago élfico y una mujer vestida de negro.
+
+   - maleantes-cueva.jpg: los tres maleantes de la cueva: el orco, el mago
+   élfico y la mujer de negro
+
+IMAGENES:
+
+   - [image: luckra.png]
+   - [image: velyra-armadura-arana.jpg]
+   - [image: maleantes-cueva.jpg]`
+    })
+
+    expect(parsed.sessionNumber).toBe(4)
+    expect(parsed.title).toBe('El acero del cielo')
+    expect(parsed.images).toHaveLength(3)
+    expect(parsed.images[0].fileName).toBe('luckra.png')
+    expect(parsed.images[0].caption).toBe('LuckRa, el herrero enano de cabello castaño rojizo y barba frondosa')
+    expect(parsed.images[1].fileName).toBe('velyra-armadura-arana.jpg')
+    expect(parsed.images[2].fileName).toBe('maleantes-cueva.jpg')
+
+    const session = buildChronicleSessionFromMail(parsed, {
+      imageUrlMap: {
+        'luckra.png': '/assets/lore/sessions/s04/luckra.png',
+        'velyra-armadura-arana.jpg': '/assets/lore/sessions/s04/velyra-armadura-arana.jpg',
+        'maleantes-cueva.jpg': '/assets/lore/sessions/s04/maleantes-cueva.jpg'
+      }
+    })
+
+    expect(session.id).toBe('sesion-04')
+    const beatImages = session.beats.map(b => b.image)
+    expect(beatImages).toContain('/assets/lore/sessions/s04/luckra.png')
+    expect(beatImages).toContain('/assets/lore/sessions/s04/maleantes-cueva.jpg')
+
+    const allMentioned = new Set(session.beats.flatMap(b => b.featuredEntityIds))
+    expect(Array.from(allMentioned)).toEqual(
+      expect.arrayContaining(['pablo', 'rey-bennardi', 'eternicus', 'luckra', 'velyra', 'orco-maleante', 'mago-elfico', 'mujer-de-negro'])
+    )
+  })
+
+  it('resolves Session 4 image aliases when filenames do not match the uploaded keys exactly', () => {
+    const urlMap = {
+      'luckra.png': '/assets/lore/sessions/s04/luckra.png',
+      'velyra-armadura-arana.jpg': '/assets/lore/sessions/s04/velyra-armadura-arana.jpg',
+      'maleantes-cueva.jpg': '/assets/lore/sessions/s04/maleantes-cueva.jpg'
+    }
+
+    expect(resolveMailImageUrl('herrero-luckra.png', urlMap)).toBe('/assets/lore/sessions/s04/luckra.png')
+    expect(resolveMailImageUrl('armadura-arana.png', urlMap)).toBe('/assets/lore/sessions/s04/velyra-armadura-arana.jpg')
+    expect(resolveMailImageUrl('tres-maleantes.png', urlMap)).toBe('/assets/lore/sessions/s04/maleantes-cueva.jpg')
+    expect(resolveMailImageUrl('velyra-armadura-arana.jpeg', urlMap)).toBe('/assets/lore/sessions/s04/velyra-armadura-arana.jpg')
+  })
+
 })
