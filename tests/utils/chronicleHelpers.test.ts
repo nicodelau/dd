@@ -130,19 +130,59 @@ describe('chronicleHelpers & Pilotes Chronicle dataset', () => {
     expect(CHRONICLE_PLACES.some(p => p.id === 'cueva-aranas')).toBe(true)
   })
 
-  it('keeps character canon aligned to Session 3 without leaking post-Session 3 events', () => {
+  it('contains the full Session 4 narrative ("El acero del cielo") with all 8 beats, thieves, and lake caves place', () => {
+    const s4 = CHRONICLE_SESSIONS.find(s => s.id === 'sesion-04')
+    expect(s4).toBeDefined()
+    expect(s4?.number).toBe(4)
+    expect(s4?.status).toBe('complete')
+    expect(s4?.title).toBe('El acero del cielo')
+    expect(s4?.beats).toHaveLength(8)
+    expect(s4?.coverImage).toBe('/assets/lore/sessions/s04/cover_acero_cielo.jpg')
+
+    const beatImages = s4?.beats.map(b => b.image) || []
+    expect(beatImages).toContain('/assets/lore/sessions/s04/luckra.png')
+    expect(beatImages).toContain('/assets/lore/sessions/s04/velyra-armadura-arana.jpg')
+    expect(beatImages).toContain('/assets/lore/sessions/s04/maleantes-cueva.jpg')
+    expect(beatImages).toContain('/assets/lore/sessions/s04/lingote_acero_cielo.jpg')
+
+    const epilogue = s4?.beats.find(b => b.id === 's4-b8')
+    expect(epilogue?.narrative.join(' ')).toMatch(/permanece en poder del grupo/)
+    expect(epilogue?.narrative.join(' ')).not.toMatch(/devolvi|se lo entregaron a LuckRa|regresaron a la herrer/i)
+
+    expect(findChronicleEntityById('orco-maleante')?.status).toBe('defeated')
+    expect(findChronicleEntityById('mago-elfico')?.status).toBe('defeated')
+    const mujer = findChronicleEntityById('mujer-de-negro')
+    expect(mujer?.group).toBe('antagonist')
+    expect(mujer?.status).toBe('active')
+    expect(mujer?.statusLabel).toMatch(/Huyó maltrecha/)
+
+    expect(CHRONICLE_PLACES.some(p => p.id === 'cuevas-del-lago')).toBe(true)
+  })
+
+  it('keeps character canon aligned to Session 4 without leaking later events or inventing Eternicus\' departure', () => {
     const eternicus = findChronicleEntityById('eternicus')!
-    expect(eternicus.status).toBe('active')
-    expect(eternicus.statusLabel).toBe('Activo')
+    expect(eternicus.status).toBe('missing')
+    expect(eternicus.statusLabel).toBe('Apartado del grupo · Sesión 4')
     const eternicusText = [
       eternicus.title,
       eternicus.shortSummary,
       ...eternicus.fullStory,
       ...eternicus.highlights
     ].join(' ').toLowerCase()
+    expect(eternicusText).toMatch(/cartel/)
+    expect(eternicusText).toMatch(/sin dar explicaciones/)
     expect(eternicusText).not.toMatch(/preso|rejas|deudas|coliseo|fuga/)
 
-    // Tommy remains fallen from Session 2; Pablo, Arlot, Grutas, and Coscu & Momo remain active as of Session 3
+    const luckra = findChronicleEntityById('luckra')!
+    expect(luckra.image).toBe('/assets/lore/sessions/s04/luckra.png')
+    const luckraText = [luckra.shortSummary, ...luckra.fullStory, ...luckra.highlights].join(' ')
+    expect(luckraText).toMatch(/acero del cielo/)
+    expect(luckraText).toMatch(/armadura de araña/)
+    expect(luckraText).toMatch(/sin habérselo devuelto/)
+    expect(luckraText.toLowerCase()).not.toMatch(/espada arcoir/)
+
+    expect(findChronicleEntityById('velyra')?.signaturePowers).toContain('Armadura de Araña')
+    expect(findChronicleEntityById('sieghart')?.signaturePowers).toContain('Bastón mágico del mago élfico')
     expect(findChronicleEntityById('tommy')?.status).toBe('fallen')
     expect(findChronicleEntityById('pablo')?.status).toBe('active')
     expect(findChronicleEntityById('arlot')?.status).toBe('active')

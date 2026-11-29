@@ -23,25 +23,28 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     secondaryHex: '#e9d5ff',
     mood: 'abyss',
     deityOrPatron: 'Dios de la Muerte',
-    signaturePowers: ['Magia Láctea', 'Aprendiz de Sangre Negra', 'Invocación "odacobin anseb"', 'Vínculo con Loan'],
+    signaturePowers: ['Magia Láctea', 'Aprendiz de Sangre Negra', 'Invocación "odacobin anseb"', 'Vínculo con Loan', 'Armadura de Araña'],
     quote: 'odacobin anseb',
-    shortSummary: 'Tiefling subordinado del Dios de la Muerte que domina el poder de la leche mientras estudia la sangre negra, acompañado por el espíritu de un niño llamado Loan; derrotó a la falsa señora de la cabaña.',
+    shortSummary: 'Tiefling subordinado del Dios de la Muerte que domina el poder de la leche mientras estudia la sangre negra, acompañado por el espíritu de un niño llamado Loan; derrotó a la falsa señora de la cabaña y ahora viste una armadura forjada con sus restos.',
     fullStory: [
       'Velyra Willson es un mago lácteo tiefling ligado al Dios de la Muerte, de quien guarda —junto a Sieghart— las palabras prohibidas de invocación: "odacobin anseb". De mirada cansada y presencia sombría, lleva colgado un medallón naranja brillante donde habita Loan, un espíritu infantil que lo acompaña en su camino.',
       'Reclutado en los orígenes de El Equipo Creativo para hacer los trabajos sucios del Reino de Pilotes, combatió bajo Lafe contra los zombies y el alquimista Mirno y sobrevivió a la sangrienta audiencia ante el Rey Bennardi antes de sumarse a la rebelión.',
-      'En el bosque del este formó dupla improvisada con Chiflo para saquear la cabaña del claro (Sesión 2). Cuando la supuesta señora se acercó a su entrepierna en la cama, Velyra sintió un peligro repentino y le dio un rodillazo instintivo que reveló su forma de gran araña monstruosa: la derrotó combinando fuerza física y magia láctea, abriéndole un gran agujero en el pecho, y antes de dejar la cueva en llamas la descuartizó y guardó sus partes (Sesión 3).'
+      'En el bosque del este formó dupla improvisada con Chiflo para saquear la cabaña del claro (Sesión 2). Cuando la supuesta señora se acercó a su entrepierna en la cama, Velyra sintió un peligro repentino y le dio un rodillazo instintivo que reveló su forma de gran araña monstruosa: la derrotó combinando fuerza física y magia láctea, abriéndole un gran agujero en el pecho, y antes de dejar la cueva en llamas la descuartizó y guardó sus partes (Sesión 3).',
+      'En la Sesión 4 entregó esas partes al herrero enano LuckRa, que le fabricó una llamativa armadura de araña. Más tarde, en la cueva de la derecha más allá del lago, cansado de un hombre desnudo y alterado que no respondía, le disparó tres proyectiles de magia láctea al pecho y lo mató en el acto.'
     ],
     highlights: [
       'Domina la Magia Láctea y está aprendiendo el poder de la Sangre Negra.',
       'Conoce la invocación secreta del Dios de la Muerte ("odacobin anseb").',
       'Derrotó a la araña monstruosa de la cabaña con fuerza física y magia láctea (Sesión 3).',
-      'Descuartizó a la araña que había sido la señora y guardó sus partes antes de retirarse.'
+      'Descuartizó a la araña que había sido la señora y, en la Sesión 4, LuckRa le forjó con esas partes una armadura de araña.',
+      'En la cueva de la derecha mató de tres proyectiles de magia láctea a un hombre desnudo que no respondía (Sesión 4).'
     ],
     relations: [
       { targetId: 'dios-de-la-muerte', label: 'Subordinado' },
       { targetId: 'sieghart', label: 'Hermano de culto' },
       { targetId: 'chiflo', label: 'Cómplice en la cabaña del bosque' },
-      { targetId: 'senora-cabana', label: 'La derrotó y guardó sus partes' }
+      { targetId: 'senora-cabana', label: 'La derrotó y guardó sus partes' },
+      { targetId: 'luckra', label: 'Le forjó la armadura de araña' }
     ],
     characterSheetMatch: 'velyra'
   },
@@ -60,24 +63,27 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     secondaryHex: '#d6c5a3',
     mood: 'abyss',
     deityOrPatron: 'Dios de la Muerte',
-    signaturePowers: ['Magia de Huesos', 'Cuervos y Ratas Esqueléticas', 'Clon Óseo', 'Invocación "odacobin anseb"'],
+    signaturePowers: ['Magia de Huesos', 'Cuervos y Ratas Esqueléticas', 'Clon Óseo', 'Invocación "odacobin anseb"', 'Bastón mágico del mago élfico'],
     quote: 'Recé a Maro mientras me llevaban a la hoguera, pero nadie respondió...',
-    shortSummary: 'Antiguo semi-elfo de una familia de sanadores quemada viva por su propia aldea; renació como esqueleto tras recitar un libro prohibido en las llamas.',
+    shortSummary: 'Antiguo semi-elfo de una familia de sanadores quemada viva por su propia aldea; renació como esqueleto tras recitar un libro prohibido en las llamas. En la Sesión 4 tomó el bastón mágico del mago élfico derrotado en las cuevas del lago.',
     fullStory: [
       'Antes de ser hueso y ceniza, Sieghart era un semi-elfo que vivía en una aldea apartada junto a sus padres y su hermana, dedicados a la magia curativa. Un día, su mejor amigo —el hijo del jefe del pueblo— cayó gravemente enfermo y la aldea obligó a su familia a salvarlo. Cuando el joven murió pese a sus esfuerzos, la furia se desató: una noche los atraparon y los fueron quemando vivos uno por uno.',
       'Cuando llegó su turno, Sieghart rezó con desesperación al dios Maro, pero el silencio fue absoluto. Entonces recordó un pasaje de un libro prohibido de su padre y lo pronunció justo al ser arrojado al fuego. Mientras su carne se derretía, la tierra tembló y legiones de esqueletos brotaron del suelo masacrando a toda la aldea.',
-      'Al despertar era ya un esqueleto solitario vagando por el bosque. Hoy sirve al Dios de la Muerte con un dominio aterrador sobre los huesos —invocando cuervos esqueléticos, ratas y hasta un clon de sí mismo—. Se unió a El Equipo Creativo desde el Gigante Dormido, arrastró a Carlitos del cuello en El Travesti Rabioso para sacarle información sobre Lafe y combatió junto al grupo desde las prisiones de Mirno hasta la cueva de las arañas.'
+      'Al despertar era ya un esqueleto solitario vagando por el bosque. Hoy sirve al Dios de la Muerte con un dominio aterrador sobre los huesos —invocando cuervos esqueléticos, ratas y hasta un clon de sí mismo—. Se unió a El Equipo Creativo desde el Gigante Dormido, arrastró a Carlitos del cuello en El Travesti Rabioso para sacarle información sobre Lafe y combatió junto al grupo desde las prisiones de Mirno hasta la cueva de las arañas.',
+      'En la Sesión 4, tras el combate en las cuevas del lago, tomó para sí el bastón mágico del mago élfico vencido.'
     ],
     highlights: [
       'Sobrevivió a la hoguera renaciendo como no-muerto tras recitar el libro prohibido.',
       'Sus invocaciones incluyen cuervos de hueso, ratas esqueléticas y un clon propio.',
       'Comparte con Velyra el secreto de "odacobin anseb".',
-      'Arrastró a Carlitos dentro de la clausurada taberna El Travesti Rabioso en la Sesión 1.'
+      'Arrastró a Carlitos dentro de la clausurada taberna El Travesti Rabioso en la Sesión 1.',
+      'Tomó el bastón mágico del mago élfico derrotado en las cuevas del lago (Sesión 4).'
     ],
     relations: [
       { targetId: 'dios-de-la-muerte', label: 'Subordinado' },
       { targetId: 'velyra', label: 'Hermano de culto' },
-      { targetId: 'carlitos', label: 'Lo interrogó a la fuerza en Lafe' }
+      { targetId: 'carlitos', label: 'Lo interrogó a la fuerza en Lafe' },
+      { targetId: 'mago-elfico', label: 'Tomó su bastón mágico' }
     ],
     characterSheetMatch: 'sieghart'
   },
@@ -172,19 +178,22 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     fullStory: [
       'Con su propio cartel de "WANTED — MALASPULGAS" colgado a sus espaldas mientras brinda con cerveza, Chiflo es la encarnación del caos callejero dentro de El Equipo Creativo. Borracho, putañero y dueño de una lengua rápida, pelea combinando armas blancas de alcance con pistolas.',
       'Llegó al "Gigante Dormido" casi por casualidad, pero en la primera sesión su pasado en Lafe salió a la luz de golpe: primero reconoció a su viejo compañero de tragos Carlitos dentro de la clausurada taberna "El Travesti Rabioso", y luego una mujer de Lafe con quien había tenido una relación años atrás le reveló que tienen un hijo adolescente llamado Lucas, desaparecido entre las víctimas del alquimista Mirno.',
-      'En la Sesión 2 pagó caro la delación de Carlitos perdiendo un dedo ante el Rey Bennardi, aunque luego resultó clave para sellar la paz entre el Rey Pacheco y el Coco prometiéndole una corona real. De vuelta en la cabaña del bosque (Sesión 3), solo encontró vestidos verdes idénticos y un rincón de telarañas en la cocina antes de descubrir junto a Velyra el pasaje subterráneo hacia el nido de las arañas.'
+      'En la Sesión 2 pagó caro la delación de Carlitos perdiendo un dedo ante el Rey Bennardi, aunque luego resultó clave para sellar la paz entre el Rey Pacheco y el Coco prometiéndole una corona real. De vuelta en la cabaña del bosque (Sesión 3), solo encontró vestidos verdes idénticos y un rincón de telarañas en la cocina antes de descubrir junto a Velyra el pasaje subterráneo hacia el nido de las arañas.',
+      'En la Sesión 4 se acercó a una puerta fuera de lugar en las cuevas del lago para escuchar voces al otro lado, y tras el combate le cortó la cabeza al orco derrotado con la intención de usarla como mochila o trofeo.'
     ],
     highlights: [
       'Buscado en carteles como "Malaspulgas".',
       'Descubrió en la Sesión 1 que tiene un hijo adolescente llamado Lucas, desaparecido en Lafe.',
       'Perdió un dedo en la sala del trono del Rey Bennardi (Sesión 2) y selló la paz entre el Rey Pacheco y el Coco.',
-      'Halló los vestidos verdes idénticos y las telarañas que ocultaban el pasaje bajo la cocina de la cabaña (Sesión 3).'
+      'Halló los vestidos verdes idénticos y las telarañas que ocultaban el pasaje bajo la cocina de la cabaña (Sesión 3).',
+      'Cortó la cabeza del orco de la cueva para usarla como mochila o trofeo (Sesión 4).'
     ],
     relations: [
       { targetId: 'velyra', label: 'Cómplice en la cabaña del bosque' },
       { targetId: 'carlitos', label: 'Viejo conocido que lo delató' },
       { targetId: 'rey-pacheco', label: 'Le prometió fabricar una corona real' },
-      { targetId: 'rey-bennardi', label: 'Le mandó cortar un dedo' }
+      { targetId: 'rey-bennardi', label: 'Le mandó cortar un dedo' },
+      { targetId: 'orco-maleante', label: 'Le cortó la cabeza como trofeo' }
     ],
     characterSheetMatch: 'chiflo'
   },
@@ -229,23 +238,25 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     isPartyMember: true,
     race: 'Aparentemente Humano',
     roleClass: 'Guerrero de Armadura Abisal',
-    status: 'active',
-    statusLabel: 'Activo',
+    status: 'missing',
+    statusLabel: 'Apartado del grupo · Sesión 4',
     image: '/assets/lore/05_eternicus.webp',
     accentHex: '#7c3aed',
     secondaryHex: '#c084fc',
     mood: 'abyss',
     signaturePowers: ['Espadón púrpura', 'Armadura Abisal', 'Presencia y Aura Violeta'],
-    shortSummary: 'Enigmático caballero cubierto por una armadura negra surcada por venas violetas; combate junto a El Equipo Creativo desde el Gigante Dormido y asestó el golpe final a la araña gigante del nido subterráneo.',
+    shortSummary: 'Enigmático caballero cubierto por una armadura negra surcada por venas violetas; asestó el golpe final a la araña gigante del nido y, de camino al castillo en la Sesión 4, arrancó un cartel y se separó del grupo por un tiempo, sin dar explicaciones.',
     fullStory: [
       'Oculto de pies a cabeza tras una imponente armadura negra surcada por venas de energía violeta, Eternicus Quispe —aparentemente humano bajo el yelmo— es uno de los pilares combativos de El Equipo Creativo desde la reunión inicial en la taberna del Gigante Dormido.',
       'Combatió junto al grupo en las cárceles subterráneas de Lafe contra los zombies y el alquimista Mirno (Sesión 1), sobrevivió a la brutal audiencia del Rey Bennardi y marchó con sus compañeros al bosque del este y al fuerte del Rey Pacheco (Sesión 2).',
-      'En la Sesión 3 descendió por la trampilla bajo la cabaña hasta la gran cueva plagada de huevos y, tras un combate feroz contra la araña gigantesca, asestó el golpe final en un momento imponente, cargado de presencia y aura, asegurando la victoria del grupo.'
+      'En la Sesión 3 descendió por la trampilla bajo la cabaña hasta la gran cueva plagada de huevos y, tras un combate feroz contra la araña gigantesca, asestó el golpe final en un momento imponente, cargado de presencia y aura, asegurando la victoria del grupo.',
+      'En la Sesión 4, de camino al Castillo Real para informar al rey, vio un cartel pegado en una pared, lo arrancó y se fue en otra dirección sin que nadie lo advirtiera a tiempo. Se separó del grupo por un tiempo, sin dar explicaciones.'
     ],
     highlights: [
       'Miembro original de El Equipo Creativo desde la reunión en el Gigante Dormido (Sesión 1).',
       'Combatió contra los zombies y el alquimista Mirno bajo Lafe y marchó al bosque del este.',
-      'Asestó el golpe final a la araña gigantesca del nido subterráneo, rodeado de aura (Sesión 3).'
+      'Asestó el golpe final a la araña gigantesca del nido subterráneo, rodeado de aura (Sesión 3).',
+      'En la Sesión 4 arrancó un cartel del muro y se separó del grupo por un tiempo, sin dar explicaciones.'
     ],
     relations: [
       { targetId: 'arana-gigante', label: 'Le asestó el golpe final' },
@@ -305,18 +316,22 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     fullStory: [
       'Dueño de la taberna "Gigante Dormido" —el primer refugio de El Equipo Creativo, ubicado entre Palermo y Opus— y un capitán de navío extraordinariamente habilidoso, Pablo fue quien recibió a Timor por recomendación de Faendal y quien transmitió al grupo su primera misión en nombre de la corona.',
       'En secreto, Pablo es prácticamente el Jefe de la Rebelión contra la tiranía del Rey Bennardi: tiene la última palabra a la hora de actuar, liderando el movimiento junto a su gran amiga la Princesa Bennardi y el Archimago. Además, junto a su hermana crio a su sobrina Erika después de que el padre de ella la abandonara.',
-      'En la Sesión 2 acompañó a los aventureros en la carreta número 15 hasta el castillo real y, tras la brutal ejecución de Tommy, respaldó junto a la Princesa la incorporación oficial de El Equipo Creativo a la rebelión.'
+      'En la Sesión 2 acompañó a los aventureros en la carreta número 15 hasta el castillo real y, tras la brutal ejecución de Tommy, respaldó junto a la Princesa la incorporación oficial de El Equipo Creativo a la rebelión.',
+      'En la Sesión 4 recibió en el Gigante Dormido el informe de la misión del bosque —la cabaña, el nido destruido y la nueva alianza con los duendes y el Coco— y, tras la audiencia con Bennardi, les explicó el encargo privado de un herrero. Él se quedó en la taberna mientras el resto partía hacia la herrería de LuckRa.'
     ],
     highlights: [
       'Dueño de la taberna "Gigante Dormido" y Jefe de la Rebelión.',
       'Tío y figura paterna de Erika.',
-      'Reunió a El Equipo Creativo en la Sesión 1 y los sumó a la rebelión tras la muerte de Tommy (Sesión 2).'
+      'Reunió a El Equipo Creativo en la Sesión 1 y los sumó a la rebelión tras la muerte de Tommy (Sesión 2).',
+      'En la Sesión 4 recibió el informe de la alianza con duendes y el Coco, y les transmitió el encargo de LuckRa.'
     ],
     relations: [
       { targetId: 'princesa-bennardi', label: 'Amiga y co-líder rebelde' },
       { targetId: 'archimago', label: 'Co-líder de la rebelión' },
       { targetId: 'erika', label: 'Sobrina' },
-      { targetId: 'olivar', label: 'Aliado de confianza' }
+      { targetId: 'olivar', label: 'Aliado de confianza' },
+      { targetId: 'luckra', label: 'Le encaminó el encargo del herrero' },
+      { targetId: 'el-coco', label: 'Nuevo aliado informado en la Sesión 4' }
     ]
   },
   {
@@ -448,25 +463,31 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
   {
     id: 'luckra',
     name: 'LuckRa',
-    title: 'Herrero Enano e Hijo de Cacho Hagrim',
+    title: 'Herrero Enano de Pilotes',
     group: 'ally',
     race: 'Enano',
     roleClass: 'Maestro Herrero',
     status: 'active',
-    statusLabel: 'Activo',
-    image: '/assets/lore/09_luckra.webp',
+    statusLabel: 'En su herrería · Pilotes',
+    image: '/assets/lore/sessions/s04/luckra.png',
     accentHex: '#ea580c',
     mood: 'tavern',
-    shortSummary: 'Brillantísimo maestro herrero enano e hijo del fallecido Cacho Hagrim, antiguo herrero personal del Rey Treglia y guardián del secreto de la Espada Arcoíris.',
+    shortSummary: 'Herrero enano de cabello castaño claro, casi rojizo, y barba frondosa, que pasa la mayor parte de su vida en el taller. En la Sesión 4 encargó al grupo recuperar un lingote de acero del cielo y forjó para Velyra una armadura con partes de araña.',
     fullStory: [
-      'Herrero enano de sonrisa franca y talento excepcional, LuckRa es reconocido por la precisión de sus armas y piezas de forja.',
-      'Su historia guarda uno de los mayores secretos del reino: su fallecido padre, Cacho Hagrim, era el herrero personal y gran amigo del Rey Treglia (el monarca anterior, caído en la Gran Guerra portando la Espada Arcoíris). Por motivos aún misteriosos, Cacho tomó la espada tras la guerra, huyó de Pilotes y la escondió en el remoto pueblo de Puente Gris.'
+      'LuckRa es un enano de cabello castaño claro, casi rojizo, y barba frondosa, maestro herrero que parece pasar la mayor parte de su vida dentro de su taller en Pilotes.',
+      'En la Sesión 4 El Equipo Creativo lo conoció por un encargo privado que el rey había dejado en una carta para Pablo: un cliente le había pedido trabajar un material sumamente extraño y valioso, un lingote de acero del cielo, robado por tres maleantes vistos dirigiéndose al bosque tras cruzar el lago. Aprovechando la visita, Velyra le entregó las partes de araña de la Sesión 3 y LuckRa le fabricó en el acto una llamativa armadura de araña.',
+      'El grupo partió a recuperar el lingote; al cierre de la Sesión 4 lo tiene en su poder, todavía dentro de las cuevas del lago, sin habérselo devuelto aún a LuckRa.'
     ],
     highlights: [
-      'Hijo de Cacho Hagrim, amigo y herrero del difunto Rey Treglia.',
-      'Reconocido maestro armero enano.'
+      'Herrero enano de cabello castaño rojizo y barba frondosa, casi siempre en su taller.',
+      'Encargó al grupo recuperar un lingote de acero del cielo robado por tres maleantes (Sesión 4).',
+      'Forjó para Velyra una armadura con las partes de la araña de la cabaña (Sesión 4).'
     ],
-    relations: []
+    relations: [
+      { targetId: 'velyra', label: 'Le forjó la armadura de araña' },
+      { targetId: 'pablo', label: 'El encargo llegó a través de su carta' },
+      { targetId: 'mujer-de-negro', label: 'Una de las ladronas de su lingote, aún prófuga' }
+    ]
   },
   {
     id: 'leo',
@@ -907,7 +928,98 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     ]
   },
   {
+    id: 'orco-maleante',
+    name: 'El Orco de la Cueva',
+    title: 'Maleante de la Maza',
+    group: 'antagonist',
+    race: 'Orco',
+    roleClass: 'Guerrero',
+    status: 'defeated',
+    statusLabel: 'Derrotado · Sesión 4',
+    image: '/assets/lore/sessions/s04/maleantes-cueva.jpg',
+    accentHex: '#3f6212',
+    mood: 'abyss',
+    signaturePowers: ['Maza enorme'],
+    shortSummary: 'Gran orco armado con una enorme maza, uno de los tres maleantes que habían robado el lingote de acero del cielo; cayó en las cuevas del lago y Chiflo le cortó la cabeza como trofeo.',
+    fullStory: [
+      'El orco era uno de los tres maleantes que, según un conocido de LuckRa, habían robado un lingote de acero del cielo y se habían dirigido al bosque cruzando el lago.',
+      'En la Sesión 4 salió junto a sus compañeros de una puerta común, fuera de lugar, en una cámara de cueva iluminada por un agujero en el techo. Armado con una enorme maza, combatió al grupo hasta caer. Después de su muerte, Chiflo le cortó la cabeza con la intención de usarla como mochila o trofeo.'
+    ],
+    highlights: [
+      'Uno de los tres ladrones del lingote de acero del cielo.',
+      'Combatía con una enorme maza.',
+      'Derrotado en la Sesión 4; Chiflo le cortó la cabeza como trofeo.'
+    ],
+    relations: [
+      { targetId: 'mago-elfico', label: 'Compañero maleante' },
+      { targetId: 'mujer-de-negro', label: 'Compañera maleante' },
+      { targetId: 'chiflo', label: 'Le cortó la cabeza' },
+      { targetId: 'luckra', label: 'Le robaron el lingote que le habían encargado' }
+    ]
+  },
+  {
+    id: 'mago-elfico',
+    name: 'El Mago Élfico',
+    title: 'Maleante del Bastón Azul',
+    group: 'antagonist',
+    race: 'Elfo',
+    roleClass: 'Mago',
+    status: 'defeated',
+    statusLabel: 'Derrotado · Sesión 4',
+    image: '/assets/lore/sessions/s04/maleantes-cueva.jpg',
+    accentHex: '#2563eb',
+    mood: 'abyss',
+    signaturePowers: ['Bastón mágico'],
+    shortSummary: 'Mago élfico de cabello algo largo y bastón mágico, uno de los tres maleantes del lingote; fue el primero en caer en las cuevas del lago y Sieghart tomó su bastón.',
+    fullStory: [
+      'De cabello algo largo y vestido con túnicas oscuras, el mago élfico empuñaba un bastón mágico rematado en un cristal azulado. Junto a un orco y una mujer de negro, había robado el lingote de acero del cielo que un cliente encargó trabajar a LuckRa.',
+      'En la Sesión 4 fue el primero de los tres en caer, tras varios esfuerzos del grupo. Sieghart tomó para sí el bastón mágico del enemigo vencido.'
+    ],
+    highlights: [
+      'Uno de los tres ladrones del lingote de acero del cielo.',
+      'Primero en caer durante el combate de la Sesión 4.',
+      'Su bastón mágico quedó en manos de Sieghart.'
+    ],
+    relations: [
+      { targetId: 'orco-maleante', label: 'Compañero maleante' },
+      { targetId: 'mujer-de-negro', label: 'Compañera maleante' },
+      { targetId: 'sieghart', label: 'Tomó su bastón mágico' },
+      { targetId: 'luckra', label: 'Le robaron el lingote que le habían encargado' }
+    ]
+  },
+  {
+    id: 'mujer-de-negro',
+    name: 'La Mujer de Negro',
+    title: 'Maleante de las Dagas Flotantes',
+    group: 'antagonist',
+    race: 'Humana',
+    roleClass: 'Invocadora de Dagas',
+    status: 'active',
+    statusLabel: 'Huyó maltrecha · Sesión 4',
+    image: '/assets/lore/sessions/s04/mujer_humo_dagas.jpg',
+    accentHex: '#111827',
+    secondaryHex: '#e5e7eb',
+    mood: 'abyss',
+    signaturePowers: ['Dagas flotantes', 'Cortinas de humo'],
+    shortSummary: 'Mujer de cabello oscuro, vestida de negro, con un aire provocativo y peligroso; la más difícil de los tres maleantes. Herida de gravedad, escapó entre una cortina de humo cuyo origen el grupo no llegó a comprender.',
+    fullStory: [
+      'De cabello oscuro y vestida de negro, con un aire provocativo y peligroso, era una de los tres maleantes que habían robado el lingote de acero del cielo y se habían refugiado en las cuevas del lago.',
+      'Durante el combate de la Sesión 4 demostró habilidades extrañas, capaces de invocar y controlar dagas flotantes, y generaba pantallas de humo cuyo origen el grupo no llegó a comprender. Aunque la hirieron gravemente y la dejaron al borde de la derrota, aprovechó una de esas cortinas de humo para desaparecer. Se fue maltrecha, con muy poca vida, pero logró escapar. Qué hará en el futuro sigue siendo una incógnita.'
+    ],
+    highlights: [
+      'Una de los tres ladrones del lingote de acero del cielo.',
+      'Invoca y controla dagas flotantes y genera cortinas de humo de origen desconocido.',
+      'Huyó gravemente herida en la Sesión 4; el lingote quedó en poder del grupo.'
+    ],
+    relations: [
+      { targetId: 'orco-maleante', label: 'Compañero maleante, caído' },
+      { targetId: 'mago-elfico', label: 'Compañero maleante, caído' },
+      { targetId: 'luckra', label: 'Le robaron el lingote que le habían encargado' }
+    ]
+  },
+  {
     id: 'rey-bennardi',
+
     name: 'Rey Bennardi',
     title: 'El Monarca Tirano de Pilotes',
     group: 'antagonist',
@@ -922,13 +1034,15 @@ export const CHRONICLE_ENTITIES: ChronicleEntity[] = [
     fullStory: [
       'Sentado en el trono de Pilotes con armadura imperial y medallas militares, el Rey Bennardi es un elfo tiránico que gobierna con mano de hierro. Tiene una sola hija —la Princesa Bennardi— y hasta hoy nada se sabe sobre el paradero o destino de la reina.',
       'Encargó a personas de confianza armar un grupo clandestino capaz de encargarse de los "platos sucios" sin manchar a la corona. Cuando el grupo le llevó la poción verde de Lafe en la Sesión 2 rodeado de cincuenta guardias, aprovechó la delación de Carlitos para negarles la paga, mandó cortar un dedo a Chiflo y, ante un insulto de Tommy, lo hizo beber la poción zombi antes de destrozarle la cabeza de un mazazo a dos manos.',
-      'Sin que él lo advirtiera públicamente, el Archimago presenció algo decisivo durante aquella audiencia: su corona reaccionó con una magia especial al entrar El Equipo Creativo, revelando que uno de los sobrevivientes es heredero legítimo al trono.'
+      'Sin que él lo advirtiera públicamente, el Archimago presenció algo decisivo durante aquella audiencia: su corona reaccionó con una magia especial al entrar El Equipo Creativo, revelando que uno de los sobrevivientes es heredero legítimo al trono.',
+      'En la Sesión 4 recibió el informe de que las arañas responsables de la desaparición de los cazadores habían sido eliminadas. Escuchó con poco interés, comentó que ya había mandado a sus guardias a distribuir panfletos presentando al grupo como aventureros pagos —para darles una imagen más pública y evitar sospechas de un círculo privado al servicio directo del rey— y, como ya se había vuelto costumbre, no les dio ninguna recompensa. Les dijo que el nuevo encargo estaba en una carta para Pablo, en su taberna.'
     ],
     highlights: [
       'Ordenó el reclutamiento secreto de El Equipo Creativo.',
       'Le mandó cortar un dedo a Chiflo y mató a Tommy zombificado de un mazazo en la Sesión 2.',
       'Su corona reaccionó mágicamente ante El Equipo Creativo, señalando a un heredero legítimo.',
-      'Blanco principal de la rebelión liderada por su hija, Pablo y El Archimago.'
+      'Blanco principal de la rebelión liderada por su hija, Pablo y El Archimago.',
+      'En la Sesión 4 los hizo presentar como aventureros pagos en panfletos y volvió a negarles la recompensa.'
     ],
     relations: [
       { targetId: 'princesa-bennardi', label: 'Hija (conspira contra él)' },
@@ -1391,8 +1505,140 @@ export const CHRONICLE_SESSIONS: ChronicleSession[] = [
         locationName: 'Cueva en Llamas · Bosque del Este'
       }
     ]
+  },
+  {
+    id: 'sesion-04',
+    number: 4,
+    actNumber: 1,
+    actTitle: 'Acto I · Pilotes, la Corona y el Bosque del Este',
+    dateLabel: 'Sesión 04 · El Acero del Cielo',
+    title: 'El acero del cielo',
+    subtitle: 'El informe al rey sin recompensa, la partida silenciosa de Eternicus, la herrería de LuckRa, dos cuevas más allá del lago y un lingote recobrado mientras una mujer de negro huye entre el humo.',
+    coverImage: '/assets/lore/sessions/s04/cover_acero_cielo.jpg',
+    status: 'complete',
+    mood: 'abyss',
+    summary: 'El Equipo Creativo informa a Pablo y al Rey Bennardi de que el nido de arañas fue destruido y de que los duendes y el Coco se sumaron a la rebelión. Eternicus arranca un cartel y se separa del grupo por un tiempo, sin explicaciones. El rey, con poco interés y sin pagarles, los hace presentar como aventureros pagos y los deriva a LuckRa, que les encarga recuperar un lingote de acero del cielo y forja para Velyra una armadura de araña. Tras cruzar el lago, exploran dos cuevas: en la de la derecha Velyra mata a un hombre desnudo y alterado; en la de la izquierda derrotan a un orco y a un mago élfico, la mujer de negro escapa herida, y el grupo recupera el lingote, que permanece en su poder al cerrar la sesión dentro de la cueva.',
+    beats: [
+      {
+        id: 's4-b1',
+        eyebrow: 'Sesión 04 · Escena I',
+        title: 'El Informe en el Gigante Dormido',
+        narrative: [
+          'Tras la derrota de las arañas y el incendio de la casa donde se ocultaban, el grupo dio por resuelto el problema de los cazadores desaparecidos del bosque. Sabiendo ya que aquellas criaturas eran las responsables de las desapariciones, los aventureros regresaron a la ciudad con la intención de informar a Pablo de que habían cumplido la misión encomendada por el rey. Además, llevaban otra noticia importante: habían conseguido nuevos aliados para la rebelión, nada menos que los duendes y el Coco.',
+          'Una vez en la taberna de Pablo, le contaron todo lo sucedido en el bosque: la cabaña, la falsa señora, el nido de arañas, la destrucción del lugar y la nueva alianza obtenida. Después de eso, decidieron presentarse nuevamente ante el rey Bennardi para comunicarle que la misión estaba completa.'
+        ],
+        image: '/assets/lore/sessions/s04/taberna_informe.jpg',
+        imageCaption: 'Pablo escucha en el Gigante Dormido el informe de la misión del bosque y la noticia de que los duendes y el Coco se sumaron a la rebelión.',
+        mood: 'tavern',
+        featuredEntityIds: ['pablo', 'el-coco', 'rey-pacheco', 'velyra', 'chiflo', 'olivar', 'timor', 'sieghart', 'eternicus'],
+        locationName: 'Taberna del Gigante Dormido · Pilotes'
+      },
+      {
+        id: 's4-b2',
+        eyebrow: 'Sesión 04 · Escena II',
+        title: 'El Cartel y la Audiencia sin Recompensa',
+        narrative: [
+          'Sin embargo, al llegar al castillo, notaron una ausencia: Eternicus no estaba con ellos. En el camino se había separado del grupo sin que nadie lo advirtiera. Lo único que había ocurrido antes de su desaparición era que vio un cartel pegado en una pared, lo arrancó y se fue en otra dirección, sin dar explicaciones.',
+          'El resto del grupo se presentó igualmente ante el rey. Allí le informaron que el problema del bosque había sido resuelto y que las arañas responsables de la desaparición de los cazadores habían sido eliminadas. Bennardi escuchó el informe y, sin mostrar demasiado interés, les comentó que había mandado a sus guardias a distribuir panfletos en su nombre, mostrándolos como un grupo de aventureros pagos. Según explicó, buscaba darles una imagen más pública y evitar que se sospechara que se trataba de un círculo selecto y privado al servicio directo del rey.',
+          'A continuación, les informó que ya tenían un nuevo encargo. Les dijo que había dejado los detalles en una carta para Pablo, en su taberna. Como ya se había vuelto costumbre, no les dio ninguna recompensa por la misión cumplida.'
+        ],
+        image: '/assets/lore/sessions/s04/eternicus_cartel.jpg',
+        imagePosition: 'top',
+        imageCaption: 'Eternicus arranca un cartel de un muro y se aleja en otra dirección, separándose del grupo por un tiempo sin dar explicaciones.',
+        mood: 'abyss',
+        featuredEntityIds: ['eternicus', 'rey-bennardi', 'pablo', 'velyra', 'chiflo', 'olivar', 'timor', 'sieghart'],
+        locationName: 'Calles de Pilotes y Castillo Real'
+      },
+      {
+        id: 's4-b3',
+        eyebrow: 'Sesión 04 · Escena III',
+        title: 'LuckRa y el Lingote Robado',
+        narrative: [
+          'Sin muchas opciones, el grupo se retiró y volvió a la taberna. Allí, Pablo les explicó el nuevo trabajo: un herrero necesitaba hablar con ellos por un asunto privado, pero insistía en hacerlo únicamente en persona. Pablo se quedó en la taberna, mientras los demás partían hacia la herrería para entrevistarse con él.',
+          'Al llegar, conocieron a LuckRa, un enano de cabello castaño claro, casi rojizo, y barba frondosa, que parecía pasar la mayor parte de su vida dentro de su taller. LuckRa les contó que un cliente suyo le había encargado trabajar con un material sumamente extraño y valioso: un lingote de acero del cielo. Según lo que había averiguado, aquel lingote había sido robado por un grupo de tres maleantes, y un conocido suyo aseguraba haberlos visto dirigirse hacia el bosque, cruzando el lago.'
+        ],
+        image: '/assets/lore/sessions/s04/luckra.png',
+        imageCaption: 'LuckRa, el herrero enano de cabello castaño rojizo y barba frondosa, en su taller, donde encarga al grupo recuperar el lingote de acero del cielo.',
+        mood: 'tavern',
+        featuredEntityIds: ['luckra', 'pablo', 'velyra', 'chiflo', 'olivar', 'timor', 'sieghart'],
+        locationName: 'Herrería de LuckRa · Pilotes'
+      },
+      {
+        id: 's4-b4',
+        eyebrow: 'Sesión 04 · Escena IV',
+        title: 'La Armadura de Araña',
+        narrative: [
+          'Aprovechando la ocasión, Velyra le entregó a LuckRa las partes de araña que había conservado de la sesión anterior, pidiéndole que le fabricara con ellas una armadura personalizada. El resultado fue inmediato: una llamativa armadura de araña, confeccionada con los restos de la criatura.',
+          'Aceptado el trabajo, el grupo entero partió hacia el bosque.'
+        ],
+        image: '/assets/lore/sessions/s04/velyra-armadura-arana.jpg',
+        imageCaption: 'Velyra vistiendo la armadura de araña que LuckRa forjó con las partes de la criatura de la cabaña.',
+        mood: 'abyss',
+        featuredEntityIds: ['velyra', 'luckra', 'senora-cabana'],
+        locationName: 'Herrería de LuckRa · Pilotes'
+      },
+      {
+        id: 's4-b5',
+        eyebrow: 'Sesión 04 · Escena V',
+        title: 'La Cueva de la Derecha',
+        narrative: [
+          'Tras cruzar el lago, encontraron dos entradas cercanas: dos cuevas distintas. Decidieron comenzar explorando la cueva de la derecha, un sitio oscuro y silencioso, donde al avanzar empezaron a escuchar sonidos extraños, parecidos a aplausos.',
+          'Lo que encontraron dentro fue una escena perturbadora: un hombre completamente desnudo, en un estado claramente alterado, realizando un acto aberrante con un lobo macho sin vida. El grupo intentó llamarle la atención y hablarle, pero el hombre no parecía registrar su presencia ni responder a ningún intento de diálogo. Cansado de la situación, Velyra intervino y le disparó tres proyectiles de su magia láctea al pecho, matándolo en el acto.',
+          'La reacción del resto fue de confusión y cierto reproche. Algunos consideraban que quizás podrían haber intentado interrogarlo o entender qué hacía allí antes de matarlo. Sin sacar mucho más de aquella cueva, decidieron salir y volver a la entrada para inspeccionar la otra: la cueva de la izquierda.'
+        ],
+        image: '/assets/lore/sessions/s04/cuevas_del_lago.jpg',
+        imageCaption: 'Tras cruzar el lago, dos bocas de cueva se abren en la ladera: la de la derecha, oscura y silenciosa; la de la izquierda, con un resplandor más profundo.',
+        mood: 'abyss',
+        featuredEntityIds: ['velyra', 'chiflo', 'olivar', 'timor', 'sieghart'],
+        locationName: 'Cueva de la Derecha · Más Allá del Lago'
+      },
+      {
+        id: 's4-b6',
+        eyebrow: 'Sesión 04 · Escena VI',
+        title: 'La Puerta en la Cueva y los Tres Maleantes',
+        narrative: [
+          'Esa segunda cueva los llevó hasta una gran cámara abierta en su parte superior. Un enorme agujero en el techo dejaba entrar la luz del sol, iluminando el recinto desde arriba. En una de las paredes de piedra había una puerta común, algo totalmente fuera de lugar en una cueva como esa. Desde el otro lado se escuchaban voces, y Chiflo se acercó para poner la oreja y tratar de escuchar la conversación.',
+          'Pero entonces alguno de los aventureros hizo ruido, y quienes estaban del otro lado se dieron cuenta de que no estaban solos.',
+          'La puerta se abrió y salieron tres personas: un gran orco armado con una enorme maza, un mago élfico de cabello algo largo y bastón mágico, y una mujer de cabello oscuro, vestida de negro, con un aire provocativo y peligroso. Así comenzó un nuevo combate.'
+        ],
+        image: '/assets/lore/sessions/s04/maleantes-cueva.jpg',
+        imageCaption: 'Los tres maleantes de la cueva: el orco de la maza, el mago élfico del bastón y la mujer de negro.',
+        mood: 'abyss',
+        featuredEntityIds: ['orco-maleante', 'mago-elfico', 'mujer-de-negro', 'chiflo', 'velyra', 'sieghart', 'olivar', 'timor'],
+        locationName: 'Cámara del Techo Abierto · Cueva de la Izquierda'
+      },
+      {
+        id: 's4-b7',
+        eyebrow: 'Sesión 04 · Escena VII',
+        title: 'El Bastón, el Trofeo y la Huida entre el Humo',
+        narrative: [
+          'La pelea fue dura, pero el grupo logró imponerse. El primero en caer fue el mago élfico, a quien derrotaron tras varios esfuerzos. Luego, Sieghart tomó para sí el bastón mágico del enemigo vencido. También lograron derrotar al orco, y después de su muerte Chiflo le cortó la cabeza con la intención de usarla como una especie de mochila o trofeo.',
+          'La más difícil de neutralizar fue la mujer vestida de negro. Durante el combate demostró habilidades extrañas, capaces de invocar y controlar dagas flotantes. Además, generaba pantallas de humo cuyo origen no llegaron a comprender. Aunque el grupo la hirió gravemente y la dejó al borde de la derrota, ella consiguió aprovechar una de esas cortinas de humo para desaparecer. Se fue maltrecha, con muy poca vida, pero logró escapar.'
+        ],
+        image: '/assets/lore/sessions/s04/mujer_humo_dagas.jpg',
+        imageCaption: 'La mujer de negro, gravemente herida, invoca dagas flotantes y desaparece entre una cortina de humo mientras yacen el orco y el mago élfico.',
+        mood: 'ash',
+        featuredEntityIds: ['mujer-de-negro', 'mago-elfico', 'orco-maleante', 'sieghart', 'chiflo', 'velyra', 'olivar', 'timor'],
+        locationName: 'Cámara del Techo Abierto · Combate'
+      },
+      {
+        id: 's4-b8',
+        eyebrow: 'Sesión 04 · Epílogo',
+        title: 'El Lingote de Acero del Cielo',
+        narrative: [
+          'Después del combate, los aventureros entraron en la habitación de la que habían salido los tres maleantes. Allí encontraron un cofre o caja de madera que guardaba justamente aquello que habían ido a buscar: el preciado lingote de acero del cielo.',
+          'Con el objeto recuperado —que permanece en poder del grupo— y la amenaza inmediata neutralizada, al menos en parte, daban por cumplida la misión encomendada por LuckRa, todavía dentro de la cueva, con la incógnita abierta de qué haría en el futuro la misteriosa mujer que había conseguido huir.'
+        ],
+        image: '/assets/lore/sessions/s04/lingote_acero_cielo.jpg',
+        imageCaption: 'Un cofre de madera abierto en la habitación de la cueva guarda el lingote de acero del cielo, que queda en poder del grupo.',
+        mood: 'abyss',
+        featuredEntityIds: ['luckra', 'mujer-de-negro', 'velyra', 'sieghart', 'chiflo', 'olivar', 'timor'],
+        locationName: 'Habitación del Cofre · Cuevas del Lago'
+      }
+    ]
   }
 ]
+
 
 export const CHRONICLE_PLACES: ChroniclePlace[] = [
   {
@@ -1421,9 +1667,10 @@ export const CHRONICLE_PLACES: ChroniclePlace[] = [
       'Primer aliado formal de la rebelión contra el Rey Bennardi (Sesión 2).',
       'Gobernado por el Rey Pacheco por ser el duende más alto; solo él y Luis pueden tener crías.',
       'Hogar de Micho y Tito, del escuadrón de élite de 4 colores y territorio vecino del Coco.',
-      'El misterio de los cazadores desaparecidos en esta zona quedó resuelto tras destruir el nido subterráneo de arañas bajo la cabaña del claro (Sesión 3).'
+      'El misterio de los cazadores desaparecidos en esta zona quedó resuelto tras destruir el nido subterráneo de arañas bajo la cabaña del claro (Sesión 3).',
+      'Más allá del lago se abren las dos cuevas donde el grupo recuperó el lingote de acero del cielo (Sesión 4).'
     ],
-    relatedEntityIds: ['rey-pacheco', 'micho-tito', 'el-coco', 'elite-pacheco', 'senora-cabana', 'arana-gigante']
+    relatedEntityIds: ['rey-pacheco', 'micho-tito', 'el-coco', 'elite-pacheco', 'senora-cabana', 'arana-gigante', 'orco-maleante', 'mujer-de-negro']
   },
   {
     id: 'cueva-aranas',
@@ -1441,7 +1688,23 @@ export const CHRONICLE_PLACES: ChroniclePlace[] = [
     relatedEntityIds: ['senora-cabana', 'arana-gigante', 'velyra', 'chiflo', 'eternicus']
   },
   {
+    id: 'cuevas-del-lago',
+    name: 'Las Cuevas del Lago',
+    region: 'Bosque al Este de Pilotes',
+    image: '/assets/lore/sessions/s04/cover_acero_cielo.jpg',
+    mood: 'abyss',
+    description: 'Dos entradas de cueva cercanas, más allá del lago en el bosque del este. La de la derecha es oscura y silenciosa; la de la izquierda abre a una gran cámara con un agujero en el techo y una puerta común, fuera de lugar, en la roca.',
+    keyFacts: [
+      'Los tres maleantes que robaron el lingote de acero del cielo se refugiaron allí tras cruzar el lago.',
+      'En la cueva de la derecha el grupo halló a un hombre desnudo y alterado cometiendo un acto aberrante con un lobo macho sin vida; Velyra lo mató de tres proyectiles de magia láctea.',
+      'En la cueva de la izquierda, una cámara iluminada por un agujero en el techo esconde una puerta de madera y, tras ella, el cofre del lingote.',
+      'Al cierre de la Sesión 4 el lingote sigue en poder del grupo, todavía dentro de la cueva; la mujer de negro huyó maltrecha.'
+    ],
+    relatedEntityIds: ['orco-maleante', 'mago-elfico', 'mujer-de-negro', 'luckra', 'velyra', 'sieghart', 'chiflo']
+  },
+  {
     id: 'reino-enano',
+
     name: 'Reino Enano de las Montañas Heladas',
     region: 'Cordillera Norte',
     image: '/assets/lore/18_reino_enano.webp',
